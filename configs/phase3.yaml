@@ -1,0 +1,43 @@
+project:
+  name: BhashaProbe
+  phase: 3
+  seed: 42
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: main
+  device: auto
+  max_input_tokens: 2048
+  dtype: auto
+  enable_thinking: false
+
+generation:
+  do_sample: false
+  max_new_tokens:
+    translation: 256
+    qa: 96
+    summarization: 160
+
+datasets:
+  flores_root: data/raw/flores200
+  indicgenbench_root: data/raw/indicgenbench
+  samanantar_root: data/processed/translation/samanantar
+
+evaluation:
+  development_split: dev
+  final_split: devtest
+  max_examples: 100
+
+languages:
+  en:
+    name: English
+    flores_code: eng_Latn
+  hi:
+    name: Hindi
+    flores_code: hin_Deva
+  bn:
+    name: Bengali
+    flores_code: ben_Beng
+
+output:
+  root: results/phase3

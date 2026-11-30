@@ -1,0 +1,19 @@
+# Dataset files
+data/raw/
+data/processed/
+
+# Model weights
+models/base/
+models/adapters/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Experiment outputs
+*.log
+# Phase 5 generated data and checkpoints
+venv/
+data/processed/phase5/
+results/phase5/
