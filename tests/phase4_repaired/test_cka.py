@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from _helpers import ROOT
+from ._helpers import ROOT
 import cka_lib as ck
 
 

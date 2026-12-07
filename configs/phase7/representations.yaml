@@ -1,0 +1,22 @@
+# Phase 7 representation extraction on FLORES-200 dev (997 sentences, 3-way aligned).
+# Base-model representations are REUSED from Phase 4 repaired (not re-extracted):
+#   results/phase4_repaired/representations/flores_dev_n997
+# Adapters are resolved from run_metadata.json (condition, seed, 200k budget,
+# tokens_consumed >= budget), never from directory names.
+extraction:
+  script: scripts/phase4_repaired/extract_representations.py
+  split: dev
+  max_length: 512
+  pooling: mean over text tokens, EOS marker excluded, float32
+  model_mode: eval (LoRA dropout off)
+  dtype: auto            # fp16 on MPS, as in Phase 5 training/evaluation
+conditions: [en, hi, bn, multi]
+seeds_first: [42]        # validated first
+seeds_extend: [123, 2026]
+adapter:
+  kind: final
+  token_budget: 200000
+output_root: results/phase7/representations
+estimated_cost:
+  seconds_per_run: 1150  # Phase 4 repaired base extraction took 1131 s on the M4
+  bytes_per_run: 1133230464  # 3 x 997 x 37 x 2560 x 4 bytes

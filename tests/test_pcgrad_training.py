@@ -1,6 +1,6 @@
 """Phase 6B PCGrad training tests (tiny random Qwen3 on CPU; no downloads).
 
-Run:  venv/bin/python -B -m unittest tests/test_pcgrad_training.py -v
+Run:  venv/bin/python -B -m pytest tests/test_pcgrad_training.py -v
 """
 import copy
 import importlib.util
@@ -13,11 +13,11 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-for p in (ROOT / "tests" / "phase6", ROOT / "scripts" / "phase6", ROOT / "scripts" / "phase4_repaired"):
+for p in (ROOT / "scripts" / "phase6", ROOT / "scripts" / "phase4_repaired"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from _helpers import synthetic_pool, tiny_base  # noqa: E402  (tests/phase6/_helpers.py)
+from tests.phase6._helpers import synthetic_pool, tiny_base  # noqa: E402
 import train_pcgrad as tp  # noqa: E402
 from pcgrad import pcgrad_project  # noqa: E402
 from p4r_common import seed_all  # noqa: E402

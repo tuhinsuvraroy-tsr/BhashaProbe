@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from _helpers import ROOT
+from ._helpers import ROOT
 from analyze_gradients import ProvenanceError, load_verified_run, analyze
 from p4r_common import LANGS, finalize_output_dir, new_output_dir, sha256_file
 

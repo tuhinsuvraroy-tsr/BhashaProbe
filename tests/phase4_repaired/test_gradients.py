@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import torch
 
-from _helpers import (ROOT, FakeTokenizer, load_phase5_train_module, synthetic_examples,
+from ._helpers import (ROOT, FakeTokenizer, load_phase5_train_module, synthetic_examples,
                       tiny_model)
 import gradients_lib as gl
 from p4r_common import (LANGS, Stream, phase5_lora_config, seed_all, tokenize_texts)

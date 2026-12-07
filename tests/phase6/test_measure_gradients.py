@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from _helpers import (HEAD_DIM, HEADS, HIDDEN, KV_HEADS, LAYERS, ROOT, load_adapter,
+from ._helpers import (HEAD_DIM, HEADS, HIDDEN, KV_HEADS, LAYERS, ROOT, load_adapter,
                       save_trained_like_adapter, synthetic_pool)
 import gradient_conflict_lib as gc
 

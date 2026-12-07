@@ -49,10 +49,18 @@ htmlcov/
 !/data/processed/**/
 !/data/processed/phase5/SHA256SUMS
 !/data/processed/phase5/preparation_report.json
+!/data/processed/phase7/*/MANIFEST.json
 *.pre_leakage_audit
 
 # Dataset rows copied into the leakage reports (summary.json stays tracked)
 /reports/data_quality/leakage/**/*.jsonl
+# Near-duplicate pairs with sentence text (the id/score CSV stays tracked)
+/reports/data_integrity/*_with_text.csv
+
+# Interrupted evaluation writes and PaperOrchestra working directories
+*.partial
+/paper_workspace/cache/
+/paper_workspace/refinement/
 
 # -----------------------------------------------------------------------------
 # Model weights and tokenizer copies

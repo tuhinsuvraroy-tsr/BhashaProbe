@@ -1,3 +1,16 @@
+"""LEGACY tests of the ORIGINAL Phase 4 implementation in src/analysis/.
+
+The original Phase 4 code was superseded by scripts/phase4_repaired/ (tested in
+tests/phase4_repaired/).  These tests are kept unchanged as a record of the
+original implementation's known gaps and are excluded from the default run.
+Run them explicitly with:  venv/bin/python -B -m pytest -m legacy
+Known result (2026-12-07): test_phase4_numerics.py has 5 failures because the
+original linear_cka() does not validate non-finite, degenerate or mismatched input.
+"""
+import pytest
+
+pytestmark = pytest.mark.legacy
+
 import unittest
 import numpy as np
 
