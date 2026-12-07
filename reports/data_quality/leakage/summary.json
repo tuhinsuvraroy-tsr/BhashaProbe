@@ -1,0 +1,15 @@
+{
+  "method": "SHA-256 of NFC- and whitespace-normalized exact English text",
+  "limitation": "Does not detect paraphrases, near-duplicates, or semantic equivalence.",
+  "samanantar_training_files": 2,
+  "samanantar_training_examples": 15997,
+  "evaluation_text_units_compared": 55520,
+  "overlap_records": 0,
+  "unique_samanantar_examples_to_exclude": 0,
+  "overlaps_by_evaluation_dataset": {},
+  "filtered_training_files": [],
+  "applied_exclusions_to_original_training_files": false,
+  "notes": [
+    "XQuAD files were inspected but not hash-compared: their local context/question fields are Hindi or Bengali translations, not English source passages."
+  ]
+}

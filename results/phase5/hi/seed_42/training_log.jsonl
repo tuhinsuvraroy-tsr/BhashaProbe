@@ -1,0 +1,8 @@
+{"event": "validation", "tokens": 50064, "tokens_by_language": {"hi": 50064}, "validation_nll": {"hi": 1.3725736044165815}, "lr": 0.00010833333333333333, "elapsed_seconds": 1813.7537381649017}
+{"event": "validation", "tokens": 100136, "tokens_by_language": {"hi": 100136}, "validation_nll": {"hi": 1.3190555396887362}, "lr": 4.166666666666667e-06, "elapsed_seconds": 4355.420266151428}
+{"event": "complete", "tokens": 100136, "tokens_by_language": {"hi": 100136}, "elapsed_seconds": 4357.149274110794}
+{"event": "validation", "tokens": 50064, "tokens_by_language": {"hi": 50064}, "validation_nll": {"hi": 1.3585380901364976}, "lr": 0.00015625, "elapsed_seconds": 681.096531867981}
+{"event": "validation", "tokens": 100136, "tokens_by_language": {"hi": 100136}, "validation_nll": {"hi": 1.2891975159875952}, "lr": 0.00010625000000000001, "elapsed_seconds": 1782.9119327068329}
+{"event": "validation", "tokens": 150041, "tokens_by_language": {"hi": 150041}, "validation_nll": {"hi": 1.273946301375911}, "lr": 5.6250000000000005e-05, "elapsed_seconds": 4404.194828987122}
+{"event": "validation", "tokens": 200006, "tokens_by_language": {"hi": 200006}, "validation_nll": {"hi": 1.2696874476950875}, "lr": 6.25e-06, "elapsed_seconds": 7380.402149915695}
+{"event": "complete", "tokens": 200006, "tokens_by_language": {"hi": 200006}, "elapsed_seconds": 7381.69637298584}

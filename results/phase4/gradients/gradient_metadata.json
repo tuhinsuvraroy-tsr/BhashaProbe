@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": null,
+  "device": "mps",
+  "selected_layer": 35,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "lora_rank": 4,
+  "lora_alpha": 8,
+  "lora_dropout": 0.0,
+  "seed": 2026,
+  "number_of_examples": 64,
+  "batch_size": 8,
+  "max_length": 96,
+  "loss": "causal language modelling next-token loss",
+  "normalization": "mean of per-example token-averaged losses; then mean over examples in each batch",
+  "adapter_updates": 0,
+  "trainable_parameter_names": [
+    "base_model.model.model.layers.35.self_attn.q_proj.lora_A.default.weight",
+    "base_model.model.model.layers.35.self_attn.q_proj.lora_B.default.weight",
+    "base_model.model.model.layers.35.self_attn.v_proj.lora_A.default.weight",
+    "base_model.model.model.layers.35.self_attn.v_proj.lora_B.default.weight"
+  ],
+  "trainable_parameter_count": 40960,
+  "number_of_gradient_batches": 8
+}

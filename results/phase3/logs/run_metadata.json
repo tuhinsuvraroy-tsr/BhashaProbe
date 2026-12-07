@@ -1,0 +1,22 @@
+{
+  "project": "BhashaProbe",
+  "phase": 3,
+  "timestamp_utc": "2026-11-21T23:44:20.112978+00:00",
+  "model_id": "Qwen/Qwen3-4B",
+  "model_commit_hash": null,
+  "tokenizer_name": "Qwen/Qwen3-4B",
+  "tokenizer_commit_hash": null,
+  "device": "mps",
+  "dtype": "torch.float16",
+  "python_version": "3.14.6",
+  "pytorch_version": "2.15.0",
+  "transformers_version": "5.23.0",
+  "generation": {
+    "do_sample": false,
+    "enable_thinking": false,
+    "translation_max_new_tokens": 256,
+    "qa_max_new_tokens": 96,
+    "summarization_max_new_tokens": 160
+  },
+  "prompt_protocol": "BhashaProbe Phase 3 initial prompts"
+}

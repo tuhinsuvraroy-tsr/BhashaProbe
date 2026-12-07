@@ -1,0 +1,23 @@
+{
+  "num_hidden_states": 37,
+  "pairs": {
+    "en_hi": {
+      "mean_same_layer_cka": 0.4150432793830969,
+      "std_same_layer_cka": 0.055432828677361344,
+      "layer_0_cka": 0.6465984098389554,
+      "final_layer_cka": 0.5478308676395982
+    },
+    "en_bn": {
+      "mean_same_layer_cka": 0.3722222075690968,
+      "std_same_layer_cka": 0.04535676845610479,
+      "layer_0_cka": 0.4503333320502565,
+      "final_layer_cka": 0.570916281703833
+    },
+    "hi_bn": {
+      "mean_same_layer_cka": 0.6822253750274861,
+      "std_same_layer_cka": 0.08617101849447215,
+      "layer_0_cka": 0.4465912114886214,
+      "final_layer_cka": 0.6815501568640865
+    }
+  }
+}

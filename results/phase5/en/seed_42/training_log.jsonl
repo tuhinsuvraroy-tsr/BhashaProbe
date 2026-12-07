@@ -1,0 +1,10 @@
+{"event": "validation", "tokens": 5002, "tokens_by_language": {"en": 5002}, "validation_nll": {"en": 4.609531894308435}, "lr": 0.00017777777777777779, "elapsed_seconds": 171.38836312294006}
+{"event": "validation", "tokens": 10015, "tokens_by_language": {"en": 10015}, "validation_nll": {"en": 4.470999048623603}, "lr": 0.00011111111111111112, "elapsed_seconds": 325.27524423599243}
+{"event": "validation", "tokens": 15001, "tokens_by_language": {"en": 15001}, "validation_nll": {"en": 4.398761030741288}, "lr": 4.4444444444444447e-05, "elapsed_seconds": 463.51346039772034}
+{"event": "validation", "tokens": 20005, "tokens_by_language": {"en": 20005}, "validation_nll": {"en": 4.381641626405432}, "lr": 0.0, "elapsed_seconds": 609.6178891658783}
+{"event": "complete", "tokens": 20005, "tokens_by_language": {"en": 20005}, "elapsed_seconds": 610.8835892677307}
+{"event": "validation", "tokens": 50006, "tokens_by_language": {"en": 50006}, "validation_nll": {"en": 3.8138432778610625}, "lr": 0.00015416666666666668, "elapsed_seconds": 2082.2622368335724}
+{"event": "validation", "tokens": 100015, "tokens_by_language": {"en": 100015}, "validation_nll": {"en": 3.6519314355452064}, "lr": 0.00010208333333333333, "elapsed_seconds": 3331.8987329006195}
+{"event": "validation", "tokens": 150023, "tokens_by_language": {"en": 150023}, "validation_nll": {"en": 3.582990984651251}, "lr": 5.208333333333334e-05, "elapsed_seconds": 4575.764972925186}
+{"event": "validation", "tokens": 200039, "tokens_by_language": {"en": 200039}, "validation_nll": {"en": 3.5569771770928535}, "lr": 0.0, "elapsed_seconds": 5828.288702964783}
+{"event": "complete", "tokens": 200039, "tokens_by_language": {"en": 200039}, "elapsed_seconds": 5829.409188985825}

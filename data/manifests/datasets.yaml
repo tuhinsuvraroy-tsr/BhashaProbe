@@ -1,0 +1,70 @@
+
+project: BhashaProbe
+
+languages:
+  - en
+  - hi
+  - bn
+
+datasets:
+
+  samanantar:
+    repository: ai4bharat/samanantar
+    source: https://huggingface.co/datasets/ai4bharat/samanantar
+    version: main
+    license: CC-BY-NC-4.0
+
+    purpose: training
+
+    configurations:
+      - hi
+      - bn
+
+    sample_per_language: 10000
+
+    fields:
+      source: src
+      target: tgt
+
+    splits:
+      train: 0.80
+      validation: 0.10
+      test: 0.10
+
+  flores200:
+    repository: facebook/flores
+    source: https://huggingface.co/datasets/facebook/flores
+    license: CC-BY-SA-4.0
+
+    purpose: evaluation
+
+    language_pairs:
+      - eng_Latn-hin_Deva
+      - eng_Latn-ben_Beng
+
+    splits:
+      - dev
+      - devtest
+
+  indicgenbench:
+    repository: google-research-datasets/indic-gen-bench
+    source: https://github.com/google-research-datasets/indic-gen-bench
+
+    purpose: evaluation_only
+
+    tasks:
+      - crosssum_in
+      - xquad_in
+      - xorqa_in
+
+    languages:
+      - hi
+      - bn
+
+    splits:
+      - dev
+      - test
+
+    training_usage: prohibited
+
+    license_review_required: true

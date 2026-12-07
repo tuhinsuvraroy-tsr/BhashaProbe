@@ -1,0 +1,42 @@
+[
+  {
+    "num_tokens": 3999,
+    "num_characters": 18979,
+    "mean_nll": 3.9421019928250858,
+    "perplexity": 51.52679650447053,
+    "tokens_per_character": 0.21070657041993782,
+    "characters_per_token": 4.74593648412103,
+    "language": "en",
+    "dataset": "en-hi"
+  },
+  {
+    "num_tokens": 15997,
+    "num_characters": 17605,
+    "mean_nll": 1.3870842915300563,
+    "perplexity": 4.003160969949439,
+    "tokens_per_character": 0.9086623118432263,
+    "characters_per_token": 1.1005188472838656,
+    "language": "hi",
+    "dataset": "en-hi"
+  },
+  {
+    "num_tokens": 2895,
+    "num_characters": 13591,
+    "mean_nll": 4.204667328058747,
+    "perplexity": 66.99830550216947,
+    "tokens_per_character": 0.2130086086380693,
+    "characters_per_token": 4.694645941278066,
+    "language": "en",
+    "dataset": "en-bn"
+  },
+  {
+    "num_tokens": 13473,
+    "num_characters": 12982,
+    "mean_nll": 1.4002095286895533,
+    "perplexity": 4.056049736602067,
+    "tokens_per_character": 1.037821599137267,
+    "characters_per_token": 0.9635567431158614,
+    "language": "bn",
+    "dataset": "en-bn"
+  }
+]

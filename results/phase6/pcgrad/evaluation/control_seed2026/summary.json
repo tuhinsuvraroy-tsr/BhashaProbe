@@ -1,0 +1,38 @@
+{
+  "method": "control",
+  "seed": 2026,
+  "adapter": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase6/pcgrad/control/seed_2026/final_200007_tokens",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "max_length": 512,
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 95056.81994068623,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.4414691698593907,
+      "perplexity": 31.23281078164758,
+      "bits_per_byte": 1.0381692309464567
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 148688.760543108,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.2192500311035415,
+      "perplexity": 3.3846484005041018,
+      "bits_per_byte": 0.6357189055944987
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 157711.27107042074,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.1367807047278677,
+      "perplexity": 3.1167185598959524,
+      "bits_per_byte": 0.6526026710691585
+    }
+  }
+}

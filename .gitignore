@@ -1,19 +1,100 @@
-# Dataset files
-data/raw/
-data/processed/
+# =============================================================================
+# BhashaProbe .gitignore
+#
+# Policy: commit code, configs, tests, documentation, small metadata and
+# summary results. Keep out datasets, copies of dataset text, model weights,
+# large arrays, backups, scratch runs and local environment files.
+# =============================================================================
 
-# Model weights
-models/base/
-models/adapters/
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-
-# Experiment outputs
-*.log
-# Phase 5 generated data and checkpoints
+# -----------------------------------------------------------------------------
+# Python, environments and tooling
+# -----------------------------------------------------------------------------
 venv/
-data/processed/phase5/
-results/phase5/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+
+# -----------------------------------------------------------------------------
+# Datasets (Samanantar, FLORES-200, IndicGenBench): downloaded or derived.
+# Recreate with scripts/data/*.py and scripts/phase5/prepare_phase5.py.
+# The manifests and checksum files stay tracked so the data can be verified.
+# -----------------------------------------------------------------------------
+/data/raw/
+/data/processed/**
+!/data/processed/**/
+!/data/processed/phase5/SHA256SUMS
+!/data/processed/phase5/preparation_report.json
+*.pre_leakage_audit
+
+# Dataset rows copied into the leakage reports (summary.json stays tracked)
+/reports/data_quality/leakage/**/*.jsonl
+
+# -----------------------------------------------------------------------------
+# Model weights and tokenizer copies
+# Each adapter directory keeps adapter_config.json and run_metadata.json only.
+# -----------------------------------------------------------------------------
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+/results/**/*_tokens/tokenizer.json
+/results/**/*_tokens/tokenizer_config.json
+/results/**/*_tokens/chat_template.jinja
+/results/**/*_tokens/README.md
+
+# -----------------------------------------------------------------------------
+# Large numerical arrays (representations: up to 360 MB each; gradients: 31 MB)
+# Small CKA result matrices and bootstrap/permutation arrays stay tracked.
+# -----------------------------------------------------------------------------
+*.npy
+*.npz
+!/results/*/cka/**/*.npy
+
+# -----------------------------------------------------------------------------
+# Per-sentence outputs that contain dataset text (FLORES, IndicGenBench).
+# Summaries, metrics and metadata next to them stay tracked.
+# -----------------------------------------------------------------------------
+/results/**/*_per_example.jsonl
+/results/phase3/predictions/
+/results/phase4/representations/aligned_examples.jsonl
+/results/phase4_repaired/representations/**/sentences.jsonl
+
+# -----------------------------------------------------------------------------
+# Backups, smoke tests and interrupted runs
+# -----------------------------------------------------------------------------
+/backups/
+/results/phase4/backups/
+/results/phase6/pcgrad/smoke/
+*.staging-*/
+*.tar
+*.tar.gz
+*.tgz
+*.zip

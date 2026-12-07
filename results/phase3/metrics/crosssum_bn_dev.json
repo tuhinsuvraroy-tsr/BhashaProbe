@@ -1,0 +1,8 @@
+{
+  "task": "crosssum",
+  "language": "bn",
+  "split": "dev",
+  "num_examples": 20,
+  "rouge_l_f1": 0.05764865723905571,
+  "tokenization": "whitespace"
+}

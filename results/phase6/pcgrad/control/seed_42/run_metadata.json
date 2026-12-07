@@ -1,0 +1,323 @@
+{
+  "phase": "6B",
+  "created_utc": "2026-12-06T00:10:38.009222+00:00",
+  "argv": [
+    "scripts/phase6/train_pcgrad.py",
+    "--method",
+    "control",
+    "--seed",
+    "42"
+  ],
+  "method": "control",
+  "seed": 42,
+  "smoke_updates": null,
+  "config_file": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/configs/phase6/pcgrad.yaml",
+  "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+  "config": {
+    "model": {
+      "id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "dtype": "auto",
+      "gradient_checkpointing": true
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "optimizer": {
+      "name": "adamw",
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "clip_grad_norm": 1.0
+    },
+    "schedule": {
+      "warmup_ratio": 0.03
+    },
+    "training": {
+      "token_budget": 200000,
+      "tokens_per_update": 2048,
+      "max_length": 512,
+      "languages": [
+        "en",
+        "hi",
+        "bn"
+      ],
+      "stream_seed_stride": 1009,
+      "train_truncation": "truncate"
+    },
+    "data": {
+      "dir": "data/processed/phase5",
+      "phase5_reference_root": "results/phase5/multi"
+    },
+    "validation": {
+      "every_tokens": 50000,
+      "limit_examples": 128,
+      "at_start": true
+    },
+    "pcgrad": {
+      "implementation": "scripts/phase6/pcgrad.py",
+      "order_seed": "per_update",
+      "aggregation": "token_weighted",
+      "eps": 1e-12
+    },
+    "safety": {
+      "verify_state_every_update": true,
+      "on_nonfinite": "raise"
+    },
+    "experiment": {
+      "seeds": [
+        42,
+        123,
+        2026
+      ],
+      "methods": [
+        "control",
+        "pcgrad"
+      ],
+      "output_root": "results/phase6/pcgrad"
+    }
+  },
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "model_dtype": "torch.float16",
+  "adapter_param_dtypes": [
+    "torch.float32"
+  ],
+  "pcgrad_source_sha256": "181f537cf09cc92b29ba464d359f5301869762609a5086854a0dfd2259d27917",
+  "aggregation": "token-weighted sum_l (N_l/N) g_l; projection only for method=pcgrad",
+  "data_sha256": {
+    "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+    "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+    "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+    "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+    "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+    "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+  },
+  "tokenization": {
+    "train_en": {
+      "input_sentences": 15929,
+      "kept": 15929,
+      "excluded": 0,
+      "truncated": 0,
+      "empty": 0,
+      "excluded_text_tokens": 0,
+      "truncated_tokens_dropped": 0,
+      "predicted_tokens": 296118
+    },
+    "validation_en": {
+      "input_sentences": 1942,
+      "kept": 1942,
+      "excluded": 0,
+      "truncated": 0,
+      "empty": 0,
+      "excluded_text_tokens": 0,
+      "truncated_tokens_dropped": 0,
+      "predicted_tokens": 35857
+    },
+    "train_hi": {
+      "input_sentences": 7986,
+      "kept": 7986,
+      "excluded": 0,
+      "truncated": 15,
+      "empty": 0,
+      "excluded_text_tokens": 0,
+      "truncated_tokens_dropped": 2661,
+      "predicted_tokens": 680985
+    },
+    "validation_hi": {
+      "input_sentences": 989,
+      "kept": 989,
+      "excluded": 0,
+      "truncated": 3,
+      "empty": 0,
+      "excluded_text_tokens": 0,
+      "truncated_tokens_dropped": 313,
+      "predicted_tokens": 83908
+    },
+    "train_bn": {
+      "input_sentences": 8009,
+      "kept": 8009,
+      "excluded": 0,
+      "truncated": 15,
+      "empty": 0,
+      "excluded_text_tokens": 0,
+      "truncated_tokens_dropped": 2064,
+      "predicted_tokens": 551577
+    },
+    "validation_bn": {
+      "input_sentences": 963,
+      "kept": 963,
+      "excluded": 0,
+      "truncated": 0,
+      "empty": 0,
+      "excluded_text_tokens": 0,
+      "truncated_tokens_dropped": 0,
+      "predicted_tokens": 67990
+    }
+  },
+  "update_plan_sha256": "97d49c8134016aae5e825f5b87dce6ad24ae3e6fb27acbbeee502fc53c9110aa",
+  "phase5_replay_check": {
+    "phase5_final": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase5/multi/seed_42/final_200093_tokens",
+    "checks": [
+      {
+        "check": "final_total_tokens",
+        "replay": 200093,
+        "phase5": 200093,
+        "match": true
+      },
+      {
+        "check": "final_tokens_by_language",
+        "replay": {
+          "en": 66630,
+          "hi": 66699,
+          "bn": 66764
+        },
+        "phase5": {
+          "en": 66630,
+          "hi": 66699,
+          "bn": 66764
+        },
+        "match": true
+      },
+      {
+        "check": "validation_points",
+        "replay": [
+          [
+            50023,
+            {
+              "en": 16670,
+              "hi": 16662,
+              "bn": 16691
+            }
+          ],
+          [
+            100108,
+            {
+              "en": 33274,
+              "hi": 33562,
+              "bn": 33272
+            }
+          ],
+          [
+            150064,
+            {
+              "en": 49960,
+              "hi": 50030,
+              "bn": 50074
+            }
+          ],
+          [
+            200093,
+            {
+              "en": 66630,
+              "hi": 66699,
+              "bn": 66764
+            }
+          ]
+        ],
+        "phase5": [
+          [
+            50023,
+            {
+              "en": 16670,
+              "hi": 16662,
+              "bn": 16691
+            }
+          ],
+          [
+            100108,
+            {
+              "en": 33274,
+              "hi": 33562,
+              "bn": 33272
+            }
+          ],
+          [
+            150064,
+            {
+              "en": 49960,
+              "hi": 50030,
+              "bn": 50074
+            }
+          ],
+          [
+            200093,
+            {
+              "en": 66630,
+              "hi": 66699,
+              "bn": 66764
+            }
+          ]
+        ],
+        "match": true
+      }
+    ],
+    "all_match": true
+  },
+  "training_stats": {
+    "conflicts": {
+      "en_hi": 55,
+      "en_bn": 56,
+      "hi_bn": 7
+    },
+    "pairs_measured": {
+      "en_hi": 95,
+      "en_bn": 95,
+      "hi_bn": 95
+    },
+    "projections": 0,
+    "updates": 95,
+    "clipped_updates": 0,
+    "optimizer_steps": 95,
+    "planned_updates": 95,
+    "schedule_total_updates": 98,
+    "warmup_updates": 2,
+    "tokens_by_language": {
+      "en": 66630,
+      "hi": 66699,
+      "bn": 66764
+    },
+    "total_tokens": 200093,
+    "initial_lora_sha256": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+    "final_lora_sha256": "bb80ce1f7d7813c7ca8f9d95c84b19b92226daa19ff3cd1e76b2d7e1d5e374ca",
+    "conflict_fraction": {
+      "en_hi": 0.5789473684210527,
+      "en_bn": 0.5894736842105263,
+      "hi_bn": 0.07368421052631578
+    },
+    "seconds": 8555.143021821976
+  },
+  "adapter_dir": "final_200093_tokens",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git": {
+    "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+    "phase4_repaired_scripts_uncommitted": true
+  },
+  "elapsed_seconds": 8591.508827924728,
+  "artifacts": {
+    "update_plan.jsonl": {
+      "sha256": "200a952eb0b7db026ee1ab8d12efdb094c9be9f393598baff6d0c71f633727fc"
+    },
+    "update_log.jsonl": {
+      "sha256": "ed2cff4148617fc85f51439d5e4609efd58ad00f5697b27cb33a990ac5560d29"
+    },
+    "training_log.jsonl": {
+      "sha256": "e8204d9a08bcb2d8d75967d6599cbd0e0e7ba3635704bbb109c43941387634d7"
+    },
+    "final_200093_tokens/adapter_model.safetensors": {
+      "sha256": "61af5f662550dde9bd073c813aef16814bea9acea3ea6552cd4b2fb2e39fcf2c"
+    }
+  }
+}

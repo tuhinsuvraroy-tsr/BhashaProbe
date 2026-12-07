@@ -1,0 +1,38 @@
+[
+  {
+    "source_language": "en",
+    "target_language": "hi",
+    "num_examples": 100,
+    "sacrebleu": 14.794942926776146,
+    "chrf++": 38.05499873134556,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  {
+    "source_language": "hi",
+    "target_language": "en",
+    "num_examples": 100,
+    "sacrebleu": 29.424981406234387,
+    "chrf++": 56.09011051756835,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  {
+    "source_language": "en",
+    "target_language": "bn",
+    "num_examples": 100,
+    "sacrebleu": 5.577630282241328,
+    "chrf++": 32.61236419974735,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  },
+  {
+    "source_language": "bn",
+    "target_language": "en",
+    "num_examples": 100,
+    "sacrebleu": 22.4908955136814,
+    "chrf++": 51.16739038943636,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0"
+  }
+]

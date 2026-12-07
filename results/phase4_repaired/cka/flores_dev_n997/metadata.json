@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-12-06T20:02:17.774836+00:00",
+  "elapsed_seconds": 123.7462797164917,
+  "argv": [
+    "scripts/phase4_repaired/compute_cka.py",
+    "--rep-dir",
+    "results/phase4_repaired/representations/flores_dev_n997"
+  ],
+  "representation_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase4_repaired/representations/flores_dev_n997",
+  "representation_metadata": {
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_dtype": "torch.float16",
+    "pooling_dtype": "float32",
+    "pooling": "mean over text tokens (EOS marker excluded)",
+    "format": "Phase 5: [EOS] + text, no truncation (over-length excluded)",
+    "n_examples": 997,
+    "n_hidden_states": 37,
+    "hidden_size": 2560
+  },
+  "representation_artifacts": {
+    "en.npy": {
+      "sha256": "cd65c7b42f69c14553d3ea25d91b3ec960e712e77209389f880fe270b1cb30bd"
+    },
+    "hi.npy": {
+      "sha256": "27fad9f282d1b6b6e3b147beedeb3fc082401e9d7344428a5226e1daaf6504a1"
+    },
+    "bn.npy": {
+      "sha256": "8297bd4eebad104c4ea4058d3202975c7c1c76cf22b9f85faaea1fff1b6615c4"
+    },
+    "sentences.jsonl": {
+      "sha256": "0fb8939702f55ec7c9b736ba3afee790a4dff350bbbf5bea346c5f72aea214ad"
+    }
+  },
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git": {
+    "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+    "phase4_repaired_scripts_uncommitted": true
+  },
+  "artifacts": {
+    "bootstrap_samples.npy": {
+      "sha256": "1dc352848835e913abb76082c38c37ec50f6f05d5fc0562db254d9ec8898c273"
+    },
+    "cross_layer_cka_en_bn.npy": {
+      "sha256": "488b0d3ddf50b481b1fa89633d4e814cf0cdcfee7e9364a288a0d5558a575f66"
+    },
+    "cross_layer_cka_en_hi.npy": {
+      "sha256": "059011ff7d87b062446d030fd5889b3009816b84d62029f51fed699bb4152123"
+    },
+    "cross_layer_cka_hi_bn.npy": {
+      "sha256": "c2eafc661e76aa7f2eb30b6fff5a15a286acdc8a7cfa9bf1bad1934fed832a32"
+    },
+    "pair_differences.csv": {
+      "sha256": "f628a3404d11acfaa6dfc7933b06d267cd323581638966d4fdcf3d4bd108cc3f"
+    },
+    "permutation_null.npy": {
+      "sha256": "91a34a56b36bc61392a33a86709d344d02e2f45415200ba84adfe7968092a4ef"
+    },
+    "same_layer_cka.csv": {
+      "sha256": "abe135c179195a0999382f946a1a175221baaa82a4c2d02eef4acab1d3762f6f"
+    },
+    "summary.json": {
+      "sha256": "f30ec49517b22b8037c457ed33b5bc6d0186d9dcaf9bc6a19fbfa28b2526c42a"
+    }
+  }
+}

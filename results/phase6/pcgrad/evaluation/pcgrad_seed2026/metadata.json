@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-06T12:24:03.744658+00:00",
+  "elapsed_seconds": 1119.9102537631989,
+  "argv": [
+    "scripts/phase6/evaluate_pcgrad.py",
+    "evaluate",
+    "--method",
+    "pcgrad",
+    "--seed",
+    "2026"
+  ],
+  "run_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase6/pcgrad/pcgrad/seed_2026",
+  "adapter_sha256": "421ced40527116d59fbd98418404ff1726cfad81047700c6cc35fbc2024670f8",
+  "phase5_scorer": "scripts/phase5/evaluate_transfer.py:score",
+  "phase5_scorer_sha256": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+  "eval_data_sha256": {
+    "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+    "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+    "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git": {
+    "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+    "phase4_repaired_scripts_uncommitted": true
+  }
+}

@@ -1,0 +1,57 @@
+# BhashaProbe Phase 6B: PCGrad vs ordinary multilingual LoRA fine-tuning.
+# Every value that differs from Phase 5 is marked; everything else reproduces
+# scripts/phase5/train_lora.py (multilingual condition).
+
+model:
+  id: Qwen/Qwen3-4B
+  revision: 1cfa9a7208912126459214e8b04321603b3df60c
+  dtype: auto                # Phase 5: fp16 on MPS, bf16/fp16 on CUDA, fp32 on CPU
+  gradient_checkpointing: true
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]   # all 36 layers (no layers_to_transform)
+
+optimizer:
+  name: adamw
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  clip_grad_norm: 1.0
+
+schedule:                    # Phase 5 linear warm-up + linear decay
+  warmup_ratio: 0.03         # warmup_updates = max(1, int(total_updates * ratio))
+  # total_updates = ceil(token_budget / tokens_per_update), as in Phase 5
+
+training:
+  token_budget: 200000       # total predicted tokens across EN+HI+BN (not per language)
+  tokens_per_update: 2048
+  max_length: 512
+  languages: [en, hi, bn]
+  stream_seed_stride: 1009   # Phase 5 multilingual streams: seed + i*1009
+  train_truncation: truncate # Phase 5 behaviour for training data (counts reported)
+
+data:
+  dir: data/processed/phase5
+  phase5_reference_root: results/phase5/multi   # replay is verified against these logs
+
+validation:
+  every_tokens: 50000        # Phase 5 crossing points; evaluated at the identical model state
+  limit_examples: 128        # first 128 validation sentences per language (Phase 5)
+  at_start: true             # NEW: step-0 validation (not in Phase 5)
+
+pcgrad:
+  implementation: scripts/phase6/pcgrad.py   # pcgrad_project(), unmodified
+  order_seed: per_update     # seed = run_seed * 1000003 + update_index (randomised, reproducible)
+  aggregation: token_weighted  # sum_l (N_l/N) g_l'; equals Phase 5 when nothing is projected
+  eps: 1.0e-12
+
+safety:
+  verify_state_every_update: true   # LoRA weights hashed before/after the 3 gradient passes
+  on_nonfinite: raise
+
+experiment:
+  seeds: [42, 123, 2026]
+  methods: [control, pcgrad]
+  output_root: results/phase6/pcgrad

@@ -1,0 +1,26 @@
+{
+  "condition": "bn",
+  "seed": 123,
+  "model_id": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "max_length": 512,
+  "token_budget_requested": 200000,
+  "tokens_consumed": 200060,
+  "tokens_by_language": {
+    "bn": 200060
+  },
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "all_layers": true
+  },
+  "learning_rate": 0.0002,
+  "tokens_per_update": 2048
+}

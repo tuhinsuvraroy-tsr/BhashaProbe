@@ -1,0 +1,8 @@
+{
+  "task": "xquad",
+  "language": "bn",
+  "split": "dev",
+  "num_examples": 20,
+  "exact_match": 0.1,
+  "token_f1": 0.38202380952380954
+}

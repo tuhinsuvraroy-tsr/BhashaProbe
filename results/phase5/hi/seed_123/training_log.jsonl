@@ -1,0 +1,5 @@
+{"event": "validation", "tokens": 50000, "tokens_by_language": {"hi": 50000}, "validation_nll": {"hi": 1.3560636789649916}, "lr": 0.00015625, "elapsed_seconds": 664.9180319309235}
+{"event": "validation", "tokens": 100111, "tokens_by_language": {"hi": 100111}, "validation_nll": {"hi": 1.286741343214366}, "lr": 0.00010625000000000001, "elapsed_seconds": 1526.3737239837646}
+{"event": "validation", "tokens": 150012, "tokens_by_language": {"hi": 150012}, "validation_nll": {"hi": 1.2725428153325697}, "lr": 5.6250000000000005e-05, "elapsed_seconds": 2302.4270281791687}
+{"event": "validation", "tokens": 200075, "tokens_by_language": {"hi": 200075}, "validation_nll": {"hi": 1.2674916462425225}, "lr": 6.25e-06, "elapsed_seconds": 3244.7215061187744}
+{"event": "complete", "tokens": 200075, "tokens_by_language": {"hi": 200075}, "elapsed_seconds": 3247.062199831009}

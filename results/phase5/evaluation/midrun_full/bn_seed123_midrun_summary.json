@@ -1,0 +1,55 @@
+{
+  "condition": "bn",
+  "seed": 123,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 98656.60806417465,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.571797113217286,
+      "perplexity": 35.58047787746323,
+      "bits_per_byte": 1.0774845506685358,
+      "bpb_improvement_vs_base": 0.1446726756837139,
+      "paired_bootstrap_95ci": [
+        0.13955938955237304,
+        0.1500064780992123
+      ],
+      "positive_fraction": 0.9901185770750988
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 166497.95858222246,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.3652857178885165,
+      "perplexity": 3.9168420039598373,
+      "bits_per_byte": 0.711862144973101,
+      "bpb_improvement_vs_base": 0.19263850777834113,
+      "paired_bootstrap_95ci": [
+        0.1865982053117204,
+        0.1985902943025999
+      ],
+      "positive_fraction": 0.991106719367589
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 159227.3519088626,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.1477085948669232,
+      "perplexity": 3.1509644950212503,
+      "bits_per_byte": 0.658876150434385,
+      "bpb_improvement_vs_base": 0.2304767969891126,
+      "paired_bootstrap_95ci": [
+        0.22464932075107963,
+        0.23646207217118678
+      ],
+      "positive_fraction": 1.0
+    }
+  }
+}

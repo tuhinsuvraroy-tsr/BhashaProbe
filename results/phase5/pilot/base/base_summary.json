@@ -1,0 +1,37 @@
+{
+  "condition": "base",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "languages": {
+    "en": {
+      "n": 50,
+      "total_nll_nats": 5975.500296592712,
+      "predicted_tokens": 1526,
+      "utf8_bytes": 7146,
+      "mean_nll_per_token": 3.9157931170332323,
+      "perplexity": 50.188861370774994,
+      "bits_per_byte": 1.2063846410194285
+    },
+    "hi": {
+      "n": 50,
+      "total_nll_nats": 11386.746623158455,
+      "predicted_tokens": 6766,
+      "utf8_bytes": 18711,
+      "mean_nll_per_token": 1.6829362434464166,
+      "perplexity": 5.381333701972293,
+      "bits_per_byte": 0.8779649877125677
+    },
+    "bn": {
+      "n": 50,
+      "total_nll_nats": 11433.150866866112,
+      "predicted_tokens": 7788,
+      "utf8_bytes": 19560,
+      "mean_nll_per_token": 1.4680471066854277,
+      "perplexity": 4.340749836975834,
+      "bits_per_byte": 0.8432796552844117
+    }
+  }
+}

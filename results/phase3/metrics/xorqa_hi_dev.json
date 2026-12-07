@@ -1,0 +1,8 @@
+{
+  "task": "xorqa",
+  "language": "hi",
+  "split": "dev",
+  "num_examples": 20,
+  "exact_match": 0.0,
+  "token_f1": 0.05
+}

@@ -1,0 +1,24 @@
+{
+  "source": "existing processed Samanantar; FLORES devtest",
+  "counts": {
+    "train_en": 15929,
+    "validation_en": 1942,
+    "flores_devtest_en": 1012,
+    "train_hi": 7986,
+    "validation_hi": 989,
+    "flores_devtest_hi": 1012,
+    "train_bn": 8009,
+    "validation_bn": 963,
+    "flores_devtest_bn": 1012
+  },
+  "exact_eval_overlap_removed_from_train": {
+    "en": 0,
+    "hi": 0,
+    "bn": 0
+  },
+  "train_validation_overlap_removed": {
+    "en": 0,
+    "hi": 0,
+    "bn": 0
+  }
+}

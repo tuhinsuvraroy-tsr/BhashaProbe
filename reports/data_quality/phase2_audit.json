@@ -1,0 +1,130 @@
+[
+  {
+    "dataset": "en-hi",
+    "split": "train",
+    "rows": 7988,
+    "mean_target_script_ratio": 0.9896
+  },
+  {
+    "dataset": "en-hi",
+    "split": "validation",
+    "rows": 989,
+    "mean_target_script_ratio": 0.9877
+  },
+  {
+    "dataset": "en-hi",
+    "split": "test",
+    "rows": 1023,
+    "mean_target_script_ratio": 0.9894
+  },
+  {
+    "dataset": "en-bn",
+    "split": "train",
+    "rows": 8010,
+    "mean_target_script_ratio": 0.9965
+  },
+  {
+    "dataset": "en-bn",
+    "split": "validation",
+    "rows": 963,
+    "mean_target_script_ratio": 0.9979
+  },
+  {
+    "dataset": "en-bn",
+    "split": "test",
+    "rows": 1027,
+    "mean_target_script_ratio": 0.9966
+  },
+  {
+    "dataset": "FLORES-200/en-hi",
+    "split": "dev",
+    "rows": 997
+  },
+  {
+    "dataset": "FLORES-200/en-hi",
+    "split": "devtest",
+    "rows": 1012
+  },
+  {
+    "dataset": "FLORES-200/en-bn",
+    "split": "dev",
+    "rows": 997
+  },
+  {
+    "dataset": "FLORES-200/en-bn",
+    "split": "devtest",
+    "rows": 1012
+  },
+  {
+    "dataset": "IndicGenBench/crosssum_in",
+    "file": "crosssum_english-bn_dev.json",
+    "rows": 153,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/crosssum_in",
+    "file": "crosssum_english-hi_dev.json",
+    "rows": 463,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/crosssum_in",
+    "file": "crosssum_english-hi_test.json",
+    "rows": 481,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/crosssum_in",
+    "file": "crosssum_english-bn_test.json",
+    "rows": 155,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xquad_in",
+    "file": "xquad_bn_test.json",
+    "rows": 1190,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xquad_in",
+    "file": "xquad_hi_test.json",
+    "rows": 1190,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xquad_in",
+    "file": "xquad_hi_dev.json",
+    "rows": 111,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xquad_in",
+    "file": "xquad_bn_dev.json",
+    "rows": 111,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xorqa_in",
+    "file": "xorqa_hi_dev.json",
+    "rows": 499,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xorqa_in",
+    "file": "xorqa_bn_dev.json",
+    "rows": 500,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xorqa_in",
+    "file": "xorqa_hi_test.json",
+    "rows": 539,
+    "canary_present": true
+  },
+  {
+    "dataset": "IndicGenBench/xorqa_in",
+    "file": "xorqa_bn_test.json",
+    "rows": 539,
+    "canary_present": true
+  }
+]

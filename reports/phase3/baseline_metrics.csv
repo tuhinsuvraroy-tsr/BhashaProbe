@@ -1,0 +1,15 @@
+file,task,language,split,num_examples,rouge_l_f1,tokenization,num_tokens,num_characters,mean_nll,perplexity,tokens_per_character,characters_per_token,dataset,source_language,target_language,sacrebleu,chrf++,bleu_signature,chrf_signature,exact_match,token_f1
+crosssum_bn_dev.json,crosssum,bn,dev,20.0,0.05764865723905571,whitespace,,,,,,,,,,,,,,,
+crosssum_hi_dev.json,crosssum,hi,dev,20.0,0.11988658061551472,whitespace,,,,,,,,,,,,,,,
+language_model_diagnostics.json,,en,,,,,3999.0,18979.0,3.9421019928250858,51.52679650447053,0.21070657041993782,4.74593648412103,en-hi,,,,,,,,
+language_model_diagnostics.json,,hi,,,,,15997.0,17605.0,1.3870842915300563,4.003160969949439,0.9086623118432263,1.1005188472838656,en-hi,,,,,,,,
+language_model_diagnostics.json,,en,,,,,2895.0,13591.0,4.204667328058747,66.99830550216947,0.2130086086380693,4.694645941278066,en-bn,,,,,,,,
+language_model_diagnostics.json,,bn,,,,,13473.0,12982.0,1.4002095286895533,4.056049736602067,1.037821599137267,0.9635567431158614,en-bn,,,,,,,,
+translation_dev.json,,,,100.0,,,,,,,,,,en,hi,14.794942926776146,38.05499873134556,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,
+translation_dev.json,,,,100.0,,,,,,,,,,hi,en,29.424981406234387,56.09011051756835,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,
+translation_dev.json,,,,100.0,,,,,,,,,,en,bn,5.577630282241328,32.61236419974735,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,
+translation_dev.json,,,,100.0,,,,,,,,,,bn,en,22.4908955136814,51.16739038943636,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0,,
+xorqa_bn_dev.json,xorqa,bn,dev,20.0,,,,,,,,,,,,,,,,0.0,0.01666666666666667
+xorqa_hi_dev.json,xorqa,hi,dev,20.0,,,,,,,,,,,,,,,,0.0,0.05
+xquad_bn_dev.json,xquad,bn,dev,20.0,,,,,,,,,,,,,,,,0.1,0.38202380952380954
+xquad_hi_dev.json,xquad,hi,dev,20.0,,,,,,,,,,,,,,,,0.0,0.2828910109498345
