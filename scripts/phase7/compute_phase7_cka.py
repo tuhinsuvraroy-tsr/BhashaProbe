@@ -22,6 +22,13 @@ HSIC in float64; debiased CKA (unbiased HSIC, Song et al. 2012 / Nguyen et al.
 (max-T FWER over layers x pairs) is produced by scripts/phase4_repaired/
 compute_cka.py, which this script calls for every run (--within).
 
+Sensitivity (--exclude-dims): linear CKA is dominated by any hidden dimension
+with a very large variance.  Qwen3-4B has such outlier channels (e.g. dimension
+4 at hidden states 17-35, driven by a handful of sentences).  --exclude-dims
+removes the listed hidden dimensions from every representation (base and
+adapters alike) before any Gram matrix is formed.  Choose them from the BASE
+model only (scripts/phase7/outlier_dimensions.py), never from adapter results.
+
 CKA is descriptive.  It does not establish that representation similarity
 causes transfer.
 
@@ -78,12 +85,29 @@ def check_alignment(base, run, run_dir):
                                  f"({bmeta.get(k)!r} vs {rmeta.get(k)!r})")
 
 
-def layer_gram(reps, lang, layer, context):
-    x = ck.validate_matrix(np.asarray(reps[lang][:, layer, :], dtype=np.float32), lang, context)
+def layer_matrix(reps, lang, layer, keep=None):
+    x = np.asarray(reps[lang][:, layer, :], dtype=np.float32)
+    return x if keep is None else x[:, keep]
+
+
+def layer_gram(reps, lang, layer, context, keep=None):
+    x = ck.validate_matrix(layer_matrix(reps, lang, layer, keep), lang, context)
     return ck.gram(x)
 
 
-def analyse_run(base, run, W, label):
+def keep_mask(n_dims, exclude):
+    """Boolean mask of hidden dimensions to keep (None when nothing is excluded)."""
+    if not exclude:
+        return None
+    bad = [d for d in exclude if not 0 <= d < n_dims]
+    if bad:
+        raise ValueError(f"--exclude-dims out of range [0, {n_dims}): {bad}")
+    keep = np.ones(n_dims, dtype=bool)
+    keep[list(exclude)] = False
+    return keep
+
+
+def analyse_run(base, run, W, label, keep=None):
     """Return per-layer rows for one adapter run."""
     _, breps, _ = base
     rmeta, rreps, _ = run
@@ -91,8 +115,8 @@ def analyse_run(base, run, W, label):
     cross, change, same = [], [], []
     for layer in range(n_states):
         ctx = f"{label} hidden state {layer}"
-        kb = {l: layer_gram(breps, l, layer, ctx + " base") for l in LANGS}
-        ka = {l: layer_gram(rreps, l, layer, ctx) for l in LANGS}
+        kb = {l: layer_gram(breps, l, layer, ctx + " base", keep) for l in LANGS}
+        ka = {l: layer_gram(rreps, l, layer, ctx, keep) for l in LANGS}
         cb = {l: ck.center_gram(kb[l]) for l in LANGS}
         ca = {l: ck.center_gram(ka[l]) for l in LANGS}
         for a, b in PAIRS:
@@ -119,7 +143,7 @@ def analyse_run(base, run, W, label):
     return cross, change, same
 
 
-def sanity_checks(base, run, layers=None):
+def sanity_checks(base, run, layers=None, keep=None):
     """Numerical checks on real data: self-similarity, symmetry, centring."""
     _, breps, _ = base
     rmeta, rreps, _ = run
@@ -127,8 +151,8 @@ def sanity_checks(base, run, layers=None):
     layers = layers or sorted({0, last // 2, last})
     out = []
     for layer in layers:
-        x = np.asarray(breps["en"][:, layer, :], dtype=np.float32)
-        y = np.asarray(rreps["hi"][:, layer, :], dtype=np.float32)
+        x = layer_matrix(breps, "en", layer, keep)
+        y = layer_matrix(rreps, "hi", layer, keep)
         kc = ck.center_gram(ck.gram(x))
         out.append({"hidden_state": layer,
                     "self_cka": ck.linear_cka(x, x),
@@ -211,8 +235,14 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0, help="Bootstrap RNG seed (shared by all runs).")
     ap.add_argument("--within", action="store_true",
                     help="Also run compute_cka.py (permutation null, cross-layer) for every run.")
+    ap.add_argument("--exclude-dims", default="",
+                    help="Comma-separated hidden dimensions removed before CKA (sensitivity analysis; "
+                         "choose them from the base model with outlier_dimensions.py).")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
+    exclude = sorted({int(x) for x in args.exclude_dims.split(",") if x.strip()})
+    if exclude and args.within:
+        raise SystemExit("--within runs compute_cka.py on all dimensions; do not combine it with --exclude-dims.")
     t0 = time.time()
     base = load_rep_dir(args.base_dir)
     runs = discover_runs(args.rep_root)
@@ -220,9 +250,11 @@ def main(argv=None):
         raise SystemExit(f"No adapter representation directories under {args.rep_root}")
     for cond, seed, d in runs:
         check_alignment(base, load_rep_dir(d), d)
-    out_final = (args.output_dir or PHASE7_RESULTS / "cka" / f"analysis_{len(runs)}runs").resolve()
+    keep = keep_mask(base[0]["array_shape"][2], exclude)
+    suffix = f"_excl_dims_{'_'.join(map(str, exclude))}" if exclude else ""
+    out_final = (args.output_dir or PHASE7_RESULTS / "cka" / f"analysis_{len(runs)}runs{suffix}").resolve()
     print(json.dumps({"base": relative(args.base_dir), "runs": [[c, s, relative(d)] for c, s, d in runs],
-                      "output": relative(out_final)}, indent=2))
+                      "excluded_hidden_dims": exclude, "output": relative(out_final)}, indent=2))
     if args.dry_run:
         return 0
     staging = new_output_dir(out_final)
@@ -233,12 +265,12 @@ def main(argv=None):
         cross_all, change_all, same_all, sanity, provenance = [], [], [], [], []
         for cond, seed, d in runs:
             run = load_rep_dir(d)
-            cross, change, same = analyse_run(base, run, W, f"{cond}/seed_{seed}")
+            cross, change, same = analyse_run(base, run, W, f"{cond}/seed_{seed}", keep)
             tag = {"condition": cond, "seed": seed}
             cross_all += [{**tag, **r} for r in cross]
             change_all += [{**tag, "band": band_of(r["hidden_state"]), **r} for r in change]
             same_all += [{**tag, **r} for r in same]
-            sanity += [{**tag, **r} for r in sanity_checks(base, run)]
+            sanity += [{**tag, **r} for r in sanity_checks(base, run, keep=keep)]
             adapter = run[0].get("adapter") or {}
             provenance.append({**tag, "representation_dir": relative(d),
                                "adapter_dir": relative(adapter.get("adapter_dir", "")),
@@ -277,6 +309,8 @@ def main(argv=None):
             "base_representations": relative(args.base_dir),
             "base_representation_sha256": {k: v["sha256"] for k, v in base[0]["artifacts"].items()},
             "n_sentences": n, "n_documents": len(set(groups)), "n_hidden_states": base[0]["array_shape"][1],
+            "excluded_hidden_dims": exclude,
+            "n_dims_used": int(keep.sum()) if keep is not None else base[0]["array_shape"][2],
             "estimators": {"linear_cka": "centred Gram matrices, float64 HSIC",
                            "debiased_cka": "unbiased HSIC (point estimate only)",
                            "bootstrap": f"{args.n_boot} FLORES-document resamples, seed {args.seed}, "

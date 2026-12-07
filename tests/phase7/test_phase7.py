@@ -171,6 +171,78 @@ class TestPhase7CKA(unittest.TestCase):
             p7cka.main(["--base-dir", str(self.base_dir), "--rep-root", str(self.root / "reps"),
                         "--output-dir", str(self.root / "o2"), "--dry-run"])
 
+    def test_exclude_dims_removes_outlier_channel(self):
+        """An injected high-variance dimension dominates CKA; excluding it restores the clean value."""
+        import cka_lib as ck
+        rng = np.random.default_rng(1)
+        clean = {l: v.copy() for l, v in self.base.items()}
+        spiked = {l: v.copy() for l, v in self.base.items()}
+        # dimension 2 of EN gets a huge, sentence-specific spike unrelated to the other languages
+        spiked["en"][:3, :, 2] += 500.0 * rng.normal(size=(3, self.L))
+        base_dir = make_rep_dir(self.root / "spiked_base", spiked, self.docs)
+        make_rep_dir(self.root / "reps_s/hi/seed_1", spiked, self.docs, adapter={"adapter_dir": "z"})
+        keep = p7cka.keep_mask(self.d, [2])
+        for layer in range(self.L):
+            with_spike = ck.linear_cka(spiked["en"][:, layer].astype(np.float32), spiked["hi"][:, layer].astype(np.float32))
+            excl = ck.linear_cka(spiked["en"][:, layer, keep].astype(np.float32), spiked["hi"][:, layer, keep].astype(np.float32))
+            ref = ck.linear_cka(clean["en"][:, layer, keep].astype(np.float32), clean["hi"][:, layer, keep].astype(np.float32))
+            self.assertLess(with_spike, 0.5 * ref)
+            self.assertAlmostEqual(excl, ref, places=6)
+        out = self.root / "excl"
+        p7cka.main(["--base-dir", str(base_dir), "--rep-root", str(self.root / "reps_s"),
+                    "--output-dir", str(out), "--n-boot", "20", "--exclude-dims", "2"])
+        summ = json.loads((out / "summary.json").read_text())
+        self.assertEqual(summ["excluded_hidden_dims"], [2])
+        self.assertEqual(summ["n_dims_used"], self.d - 1)
+        import csv
+        change = list(csv.DictReader(open(out / "cross_language_cka_change.csv")))
+        for r in change:
+            layer = int(r["hidden_state"])
+            a, b = r["pair"].split("_")
+            expected = ck.linear_cka(spiked[a][:, layer, keep].astype(np.float32), spiked[b][:, layer, keep].astype(np.float32))
+            self.assertAlmostEqual(float(r["base_cka"]), expected, places=9)
+
+    def test_exclude_dims_validation(self):
+        self.assertIsNone(p7cka.keep_mask(6, []))
+        with self.assertRaises(ValueError):
+            p7cka.keep_mask(6, [6])
+        with self.assertRaises(SystemExit):
+            p7cka.main(["--base-dir", str(self.base_dir), "--rep-root", str(self.root / "reps"),
+                        "--exclude-dims", "1", "--within", "--dry-run"])
+
+
+class TestOutlierDimensions(unittest.TestCase):
+    def test_flags_only_high_variance_dimension(self):
+        import outlier_dimensions as od
+        rng = np.random.default_rng(2)
+        n, L, d = 40, 2, 50
+        reps = {l: rng.normal(size=(n, L, d)) for l in pc.LANGS}
+        reps["en"][:4, 1, 7] += 60.0       # concentrated in 4 sentences, layer 1 only
+        flagged = od.flag_dimensions(reps, threshold=0.05)
+        self.assertEqual(sorted(flagged), [7])
+        occ = flagged[7]
+        self.assertEqual([(o["language"], o["hidden_state"]) for o in occ], [("en", 1)])
+        c = reps["en"][:, 1, 7] - reps["en"][:, 1, 7].mean()
+        expected = np.sort(c ** 2)[::-1][:5].sum() / (c ** 2).sum()
+        self.assertAlmostEqual(occ[0]["top5_sentence_share_of_dim_variance"], expected, places=12)
+        self.assertGreater(expected, 0.85)
+        self.assertEqual(sorted(occ[0]["top5_positions"][:4]), [0, 1, 2, 3])
+        shares = od.variance_shares(reps["hi"][:, 0, :])
+        self.assertAlmostEqual(float(shares.sum()), 1.0, places=12)
+
+    def test_refuses_adapter_representations_and_overwrite(self):
+        import outlier_dimensions as od
+        rng = np.random.default_rng(3)
+        reps = {l: rng.normal(size=(6, 2, 4)) for l in pc.LANGS}
+        with tempfile.TemporaryDirectory() as t:
+            ad = make_rep_dir(Path(t) / "ad", reps, [f"d{i}" for i in range(6)], adapter={"adapter_dir": "x"})
+            with self.assertRaises(SystemExit):
+                od.main(["--rep-dir", str(ad), "--out", str(Path(t) / "o.json")])
+            base = make_rep_dir(Path(t) / "base", reps, [f"d{i}" for i in range(6)])
+            od.main(["--rep-dir", str(base), "--out", str(Path(t) / "o.json")])
+            with self.assertRaises(FileExistsError):
+                od.main(["--rep-dir", str(base), "--out", str(Path(t) / "o.json")])
+
 
 class TestTransferDecomposition(unittest.TestCase):
     def test_total_and_specific_transfer(self):

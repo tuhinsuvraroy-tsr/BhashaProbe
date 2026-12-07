@@ -1,0 +1,36 @@
+{
+  "control": "word_shuffled",
+  "seed": 20261207,
+  "source_dir": "data/processed/phase5",
+  "description": "For each language, every Phase 5 training sentence has its whitespace-separated\nwords permuted with a seeded RNG (per-sentence seed derived from the sentence\nid).  Validation files are copied unchanged so validation NLL stays comparable.\nThe FLORES evaluation data are never read or written.",
+  "files": {
+    "train/bn.jsonl": "724f1c32dd82487d7a24e8427b14955d93c409d9a63de6b3e962db39eb38d9ce",
+    "train/en.jsonl": "bfd2c114ef9bf43f8ae797020ee1c54f77aeecb070669dfdc0c2229183e735b1",
+    "train/hi.jsonl": "13b3361ac79adb2223e712ad384b92ae62d07b84fc6066e0e690daf476ac7d51",
+    "validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c",
+    "validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+    "validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0"
+  },
+  "sources": {
+    "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+    "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+    "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04"
+  },
+  "stats": {
+    "en": {
+      "sentences": 15929,
+      "sentences_changed": 15903,
+      "words_total": 222098
+    },
+    "hi": {
+      "sentences": 7986,
+      "sentences_changed": 7974,
+      "words_total": 143884
+    },
+    "bn": {
+      "sentences": 8009,
+      "sentences_changed": 7954,
+      "words_total": 80792
+    }
+  }
+}

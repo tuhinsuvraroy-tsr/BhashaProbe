@@ -1,0 +1,512 @@
+{
+  "created_utc": "2026-12-07T11:43:49.726680+00:00",
+  "code_commit": "b1473b68511ed27e790a128aa4b39eb3dc8518ce",
+  "code_provenance_note": "Runs recorded HEAD 54802fb (code untracked at the time). The code was committed in b1473b6; every listed file is byte-identical to that commit and was last modified before the runs that used it (see last_modified_utc vs run_started_utc_approx).",
+  "code": {
+    "scripts/phase6/train_pcgrad.py": {
+      "sha256_disk": "60dfb45badfb23075a723f4f8775f76fd645a1a90ebef68fa04e061f477b9c5e",
+      "sha256_in_commit": "60dfb45badfb23075a723f4f8775f76fd645a1a90ebef68fa04e061f477b9c5e",
+      "last_modified_utc": "2026-12-05T21:38:12.559197+00:00",
+      "identical_to_commit": true
+    },
+    "scripts/phase6/pcgrad.py": {
+      "sha256_disk": "181f537cf09cc92b29ba464d359f5301869762609a5086854a0dfd2259d27917",
+      "sha256_in_commit": "181f537cf09cc92b29ba464d359f5301869762609a5086854a0dfd2259d27917",
+      "last_modified_utc": "2026-12-02T11:18:25.127384+00:00",
+      "identical_to_commit": true
+    },
+    "scripts/phase6/evaluate_pcgrad.py": {
+      "sha256_disk": "a72696ba8c15eed0f781ceeedd00ff962f776b966d1776fe3308e16cab4a0945",
+      "sha256_in_commit": "a72696ba8c15eed0f781ceeedd00ff962f776b966d1776fe3308e16cab4a0945",
+      "last_modified_utc": "2026-12-03T14:31:18.019238+00:00",
+      "identical_to_commit": true
+    },
+    "scripts/phase6/measure_gradients.py": {
+      "sha256_disk": "c02bc2b2ce4f91921f5c349d44eac3be03a255134d573b19ecfbe883fa2dc9c8",
+      "sha256_in_commit": "c02bc2b2ce4f91921f5c349d44eac3be03a255134d573b19ecfbe883fa2dc9c8",
+      "last_modified_utc": "2026-12-02T12:05:20.020506+00:00",
+      "identical_to_commit": true
+    },
+    "scripts/phase6/gradient_conflict_lib.py": {
+      "sha256_disk": "6d0ab10652345a73d641ceb48d4936d0276b083d43f73c1e5a6df13deccda0b8",
+      "sha256_in_commit": "6d0ab10652345a73d641ceb48d4936d0276b083d43f73c1e5a6df13deccda0b8",
+      "last_modified_utc": "2026-12-02T11:25:18.451281+00:00",
+      "identical_to_commit": true
+    },
+    "scripts/phase4_repaired/p4r_common.py": {
+      "sha256_disk": "655629de5a72f7cbb0e1d9ed9b62d2d626ed09130f238156dd10c955b979066b",
+      "sha256_in_commit": "655629de5a72f7cbb0e1d9ed9b62d2d626ed09130f238156dd10c955b979066b",
+      "last_modified_utc": "2026-12-02T10:28:12.324888+00:00",
+      "identical_to_commit": true
+    },
+    "scripts/phase4_repaired/cka_lib.py": {
+      "sha256_disk": "8a03ac9daf2dec32631ceafa2b08655db018b917400fbc66da8c475232c6cb01",
+      "sha256_in_commit": "8a03ac9daf2dec32631ceafa2b08655db018b917400fbc66da8c475232c6cb01",
+      "last_modified_utc": "2026-12-02T10:31:57.458339+00:00",
+      "identical_to_commit": true
+    },
+    "configs/phase6/pcgrad.yaml": {
+      "sha256_disk": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "sha256_in_commit": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "last_modified_utc": "2026-12-03T14:27:34.173302+00:00",
+      "identical_to_commit": true
+    }
+  },
+  "gradient_measurement_6A": {
+    "dir": "results/phase6/gradients",
+    "checkpoint": "results/phase5/multi/seed_42/final_200093_tokens",
+    "adapter_sha256": "e9f6e7ae7e7605b21fbbc7d6a31a09dbe28b4bfef2e0c6501190ecde0fc2f698",
+    "seconds": 79937.6102900505,
+    "started_utc_approx": "2026-12-02T12:10:32.414056+00:00",
+    "software": {
+      "python": "3.14.6",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "numpy": "2.5.5",
+      "torch": "2.15.0",
+      "transformers": "5.23.0",
+      "peft": "0.22.0"
+    },
+    "peak_memory": "not measured"
+  },
+  "comparison": "results/phase6/pcgrad/evaluation/comparison/comparison.json",
+  "runs": [
+    {
+      "method": "control",
+      "seed": 42,
+      "run_dir": "results/phase6/pcgrad/control/seed_42",
+      "config_file": "configs/phase6/pcgrad.yaml",
+      "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "model_dtype": "torch.float16",
+      "device": "mps",
+      "data_sha256": {
+        "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+        "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+        "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+        "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+        "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+        "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+      },
+      "update_plan_sha256": "97d49c8134016aae5e825f5b87dce6ad24ae3e6fb27acbbeee502fc53c9110aa",
+      "adapter": "results/phase6/pcgrad/control/seed_42/final_200093_tokens",
+      "adapter_sha256": "61af5f662550dde9bd073c813aef16814bea9acea3ea6552cd4b2fb2e39fcf2c",
+      "initial_lora_sha256": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+      "final_lora_sha256": "bb80ce1f7d7813c7ca8f9d95c84b19b92226daa19ff3cd1e76b2d7e1d5e374ca",
+      "tokens_by_language": {
+        "en": 66630,
+        "hi": 66699,
+        "bn": 66764
+      },
+      "total_tokens": 200093,
+      "optimizer_updates": 95,
+      "planned_updates": 95,
+      "schedule_total_updates": 98,
+      "warmup_updates": 2,
+      "training_seconds": 8555.143021821976,
+      "run_started_utc_approx": "2026-12-05T21:47:26.500394+00:00",
+      "run_finished_utc": "2026-12-06T00:10:38.009222+00:00",
+      "software": {
+        "python": "3.14.6",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.22.0"
+      },
+      "git_recorded_at_run_time": {
+        "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+        "phase4_repaired_scripts_uncommitted": true
+      },
+      "peak_memory": "not measured",
+      "evaluation": {
+        "dir": "results/phase6/pcgrad/evaluation/control_seed42",
+        "adapter_sha256_checked": "61af5f662550dde9bd073c813aef16814bea9acea3ea6552cd4b2fb2e39fcf2c",
+        "matches_training_adapter": true,
+        "scorer": "scripts/phase5/evaluate_transfer.py:score",
+        "scorer_file_sha256_at_eval": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+        "eval_data_sha256": {
+          "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+          "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+          "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+        },
+        "max_length": 512,
+        "corpus_bpb": {
+          "en": 1.0335511272677003,
+          "hi": 0.6358400790526093,
+          "bn": 0.6529692250299362
+        },
+        "n": {
+          "en": 1012,
+          "hi": 1012,
+          "bn": 1012
+        },
+        "seconds": 1135.108374118805
+      }
+    },
+    {
+      "method": "control",
+      "seed": 123,
+      "run_dir": "results/phase6/pcgrad/control/seed_123",
+      "config_file": "configs/phase6/pcgrad.yaml",
+      "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "model_dtype": "torch.float16",
+      "device": "mps",
+      "data_sha256": {
+        "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+        "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+        "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+        "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+        "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+        "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+      },
+      "update_plan_sha256": "6fd4181fa80bb23c4d3a9f2b6103b021666b004666041a3f770664f7ea455acd",
+      "adapter": "results/phase6/pcgrad/control/seed_123/final_200138_tokens",
+      "adapter_sha256": "3228fe8c7aa9f176568e8e4f3616eec89ffd6294aa6993353b7da39642409aab",
+      "initial_lora_sha256": "bd28c2dfb2843121806706382c05ac973e0057c656d49f7871839dbfea2e3e34",
+      "final_lora_sha256": "b3d3d74decbeb19b89abd9e6b35eb278766e198bf9a41ec6ecab277db7346686",
+      "tokens_by_language": {
+        "en": 66648,
+        "hi": 66665,
+        "bn": 66825
+      },
+      "total_tokens": 200138,
+      "optimizer_updates": 96,
+      "planned_updates": 96,
+      "schedule_total_updates": 98,
+      "warmup_updates": 2,
+      "training_seconds": 4155.697628974915,
+      "run_started_utc_approx": "2026-12-06T01:39:02.626302+00:00",
+      "run_finished_utc": "2026-12-06T02:48:43.820794+00:00",
+      "software": {
+        "python": "3.14.6",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.22.0"
+      },
+      "git_recorded_at_run_time": {
+        "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+        "phase4_repaired_scripts_uncommitted": true
+      },
+      "peak_memory": "not measured",
+      "evaluation": {
+        "dir": "results/phase6/pcgrad/evaluation/control_seed123",
+        "adapter_sha256_checked": "3228fe8c7aa9f176568e8e4f3616eec89ffd6294aa6993353b7da39642409aab",
+        "matches_training_adapter": true,
+        "scorer": "scripts/phase5/evaluate_transfer.py:score",
+        "scorer_file_sha256_at_eval": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+        "eval_data_sha256": {
+          "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+          "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+          "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+        },
+        "max_length": 512,
+        "corpus_bpb": {
+          "en": 1.0360063120576453,
+          "hi": 0.6356537805948996,
+          "bn": 0.6531045436388254
+        },
+        "n": {
+          "en": 1012,
+          "hi": 1012,
+          "bn": 1012
+        },
+        "seconds": 1123.2251777648926
+      }
+    },
+    {
+      "method": "control",
+      "seed": 2026,
+      "run_dir": "results/phase6/pcgrad/control/seed_2026",
+      "config_file": "configs/phase6/pcgrad.yaml",
+      "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "model_dtype": "torch.float16",
+      "device": "mps",
+      "data_sha256": {
+        "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+        "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+        "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+        "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+        "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+        "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+      },
+      "update_plan_sha256": "0df708d9eda4a956f212f052e58b206ed37c5380fa0ab664a2572c24ccb23690",
+      "adapter": "results/phase6/pcgrad/control/seed_2026/final_200007_tokens",
+      "adapter_sha256": "fb417c790daf77ee7d14d903765c7c90478e48cdc7197f08bbabe16f7d230cea",
+      "initial_lora_sha256": "14f11ef86ab2794a6a390672aa77ce4fc7565fcab6638da479575569c5d5feb6",
+      "final_lora_sha256": "70722edf38ab10b3eedb634437c6f1695321b6c8f609367ef776c1c331688019",
+      "tokens_by_language": {
+        "en": 66638,
+        "hi": 66690,
+        "bn": 66679
+      },
+      "total_tokens": 200007,
+      "optimizer_updates": 96,
+      "planned_updates": 96,
+      "schedule_total_updates": 98,
+      "warmup_updates": 2,
+      "training_seconds": 5203.365229845047,
+      "run_started_utc_approx": "2026-12-06T03:58:11.066968+00:00",
+      "run_finished_utc": "2026-12-06T05:25:19.151951+00:00",
+      "software": {
+        "python": "3.14.6",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.22.0"
+      },
+      "git_recorded_at_run_time": {
+        "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+        "phase4_repaired_scripts_uncommitted": true
+      },
+      "peak_memory": "not measured",
+      "evaluation": {
+        "dir": "results/phase6/pcgrad/evaluation/control_seed2026",
+        "adapter_sha256_checked": "fb417c790daf77ee7d14d903765c7c90478e48cdc7197f08bbabe16f7d230cea",
+        "matches_training_adapter": true,
+        "scorer": "scripts/phase5/evaluate_transfer.py:score",
+        "scorer_file_sha256_at_eval": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+        "eval_data_sha256": {
+          "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+          "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+          "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+        },
+        "max_length": 512,
+        "corpus_bpb": {
+          "en": 1.0381692309464567,
+          "hi": 0.6357189055944987,
+          "bn": 0.6526026710691585
+        },
+        "n": {
+          "en": 1012,
+          "hi": 1012,
+          "bn": 1012
+        },
+        "seconds": 1125.3913688659668
+      }
+    },
+    {
+      "method": "pcgrad",
+      "seed": 42,
+      "run_dir": "results/phase6/pcgrad/pcgrad/seed_42",
+      "config_file": "configs/phase6/pcgrad.yaml",
+      "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "model_dtype": "torch.float16",
+      "device": "mps",
+      "data_sha256": {
+        "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+        "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+        "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+        "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+        "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+        "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+      },
+      "update_plan_sha256": "97d49c8134016aae5e825f5b87dce6ad24ae3e6fb27acbbeee502fc53c9110aa",
+      "adapter": "results/phase6/pcgrad/pcgrad/seed_42/final_200093_tokens",
+      "adapter_sha256": "810ae598234ab8e8c304bda214ac747cf446c564b790c1b38b128ea31445cb4f",
+      "initial_lora_sha256": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+      "final_lora_sha256": "32867ce64afc6f3f485513df2b02e4db23e188e30b3fe5cecceab411f208d931",
+      "tokens_by_language": {
+        "en": 66630,
+        "hi": 66699,
+        "bn": 66764
+      },
+      "total_tokens": 200093,
+      "optimizer_updates": 95,
+      "planned_updates": 95,
+      "schedule_total_updates": 98,
+      "warmup_updates": 2,
+      "training_seconds": 5267.839510917664,
+      "run_started_utc_approx": "2026-12-06T00:10:44.163024+00:00",
+      "run_finished_utc": "2026-12-06T01:38:57.902730+00:00",
+      "software": {
+        "python": "3.14.6",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.22.0"
+      },
+      "git_recorded_at_run_time": {
+        "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+        "phase4_repaired_scripts_uncommitted": true
+      },
+      "peak_memory": "not measured",
+      "evaluation": {
+        "dir": "results/phase6/pcgrad/evaluation/pcgrad_seed42",
+        "adapter_sha256_checked": "810ae598234ab8e8c304bda214ac747cf446c564b790c1b38b128ea31445cb4f",
+        "matches_training_adapter": true,
+        "scorer": "scripts/phase5/evaluate_transfer.py:score",
+        "scorer_file_sha256_at_eval": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+        "eval_data_sha256": {
+          "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+          "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+          "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+        },
+        "max_length": 512,
+        "corpus_bpb": {
+          "en": 1.0328810139723565,
+          "hi": 0.6355339630580633,
+          "bn": 0.6526011544589985
+        },
+        "n": {
+          "en": 1012,
+          "hi": 1012,
+          "bn": 1012
+        },
+        "seconds": 1126.7928092479706
+      }
+    },
+    {
+      "method": "pcgrad",
+      "seed": 123,
+      "run_dir": "results/phase6/pcgrad/pcgrad/seed_123",
+      "config_file": "configs/phase6/pcgrad.yaml",
+      "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "model_dtype": "torch.float16",
+      "device": "mps",
+      "data_sha256": {
+        "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+        "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+        "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+        "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+        "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+        "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+      },
+      "update_plan_sha256": "6fd4181fa80bb23c4d3a9f2b6103b021666b004666041a3f770664f7ea455acd",
+      "adapter": "results/phase6/pcgrad/pcgrad/seed_123/final_200138_tokens",
+      "adapter_sha256": "4a46d8ad886962ffadb34a47dd1b7ab0abf122258f50057a45a2e74f03b1caaf",
+      "initial_lora_sha256": "bd28c2dfb2843121806706382c05ac973e0057c656d49f7871839dbfea2e3e34",
+      "final_lora_sha256": "5725a9dbc4598e385bd1a4cf74a507d7651d46158e3c50b192f6b4e1dc672f86",
+      "tokens_by_language": {
+        "en": 66648,
+        "hi": 66665,
+        "bn": 66825
+      },
+      "total_tokens": 200138,
+      "optimizer_updates": 96,
+      "planned_updates": 96,
+      "schedule_total_updates": 98,
+      "warmup_updates": 2,
+      "training_seconds": 4132.301955938339,
+      "run_started_utc_approx": "2026-12-06T02:48:47.741991+00:00",
+      "run_finished_utc": "2026-12-06T03:58:06.411114+00:00",
+      "software": {
+        "python": "3.14.6",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.22.0"
+      },
+      "git_recorded_at_run_time": {
+        "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+        "phase4_repaired_scripts_uncommitted": true
+      },
+      "peak_memory": "not measured",
+      "evaluation": {
+        "dir": "results/phase6/pcgrad/evaluation/pcgrad_seed123",
+        "adapter_sha256_checked": "4a46d8ad886962ffadb34a47dd1b7ab0abf122258f50057a45a2e74f03b1caaf",
+        "matches_training_adapter": true,
+        "scorer": "scripts/phase5/evaluate_transfer.py:score",
+        "scorer_file_sha256_at_eval": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+        "eval_data_sha256": {
+          "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+          "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+          "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+        },
+        "max_length": 512,
+        "corpus_bpb": {
+          "en": 1.0356679373573197,
+          "hi": 0.6352645119980815,
+          "bn": 0.6528076539404304
+        },
+        "n": {
+          "en": 1012,
+          "hi": 1012,
+          "bn": 1012
+        },
+        "seconds": 1127.8746979236603
+      }
+    },
+    {
+      "method": "pcgrad",
+      "seed": 2026,
+      "run_dir": "results/phase6/pcgrad/pcgrad/seed_2026",
+      "config_file": "configs/phase6/pcgrad.yaml",
+      "config_sha256": "bbaf64627496d8a58a2a07b6183ef3e883c921b488bd817fbd304fbeb8cbdf41",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "model_dtype": "torch.float16",
+      "device": "mps",
+      "data_sha256": {
+        "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+        "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+        "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+        "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+        "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+        "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+      },
+      "update_plan_sha256": "0df708d9eda4a956f212f052e58b206ed37c5380fa0ab664a2572c24ccb23690",
+      "adapter": "results/phase6/pcgrad/pcgrad/seed_2026/final_200007_tokens",
+      "adapter_sha256": "421ced40527116d59fbd98418404ff1726cfad81047700c6cc35fbc2024670f8",
+      "initial_lora_sha256": "14f11ef86ab2794a6a390672aa77ce4fc7565fcab6638da479575569c5d5feb6",
+      "final_lora_sha256": "b8583ec42e28a2e1517cde9b5dada05ecf28fbf36ee07c91dade77cf6b0c1b4c",
+      "tokens_by_language": {
+        "en": 66638,
+        "hi": 66690,
+        "bn": 66679
+      },
+      "total_tokens": 200007,
+      "optimizer_updates": 96,
+      "planned_updates": 96,
+      "schedule_total_updates": 98,
+      "warmup_updates": 2,
+      "training_seconds": 5483.707714796066,
+      "run_started_utc_approx": "2026-12-06T05:25:23.919519+00:00",
+      "run_finished_utc": "2026-12-06T06:57:09.417544+00:00",
+      "software": {
+        "python": "3.14.6",
+        "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+        "numpy": "2.5.5",
+        "torch": "2.15.0",
+        "transformers": "5.23.0",
+        "peft": "0.22.0"
+      },
+      "git_recorded_at_run_time": {
+        "commit": "54802fb990038ca74109d583972cd1795f89d0fd",
+        "phase4_repaired_scripts_uncommitted": true
+      },
+      "peak_memory": "not measured",
+      "evaluation": {
+        "dir": "results/phase6/pcgrad/evaluation/pcgrad_seed2026",
+        "adapter_sha256_checked": "421ced40527116d59fbd98418404ff1726cfad81047700c6cc35fbc2024670f8",
+        "matches_training_adapter": true,
+        "scorer": "scripts/phase5/evaluate_transfer.py:score",
+        "scorer_file_sha256_at_eval": "fd0c612a277b428a8afb2f3bb4fbc09a6471edc4d7a9707e7f9f16dcbdc5ebcc",
+        "eval_data_sha256": {
+          "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+          "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+          "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+        },
+        "max_length": 512,
+        "corpus_bpb": {
+          "en": 1.037711536039336,
+          "hi": 0.6352607853596266,
+          "bn": 0.6523523227480302
+        },
+        "n": {
+          "en": 1012,
+          "hi": 1012,
+          "bn": 1012
+        },
+        "seconds": 1119.9102537631989
+      }
+    }
+  ]
+}

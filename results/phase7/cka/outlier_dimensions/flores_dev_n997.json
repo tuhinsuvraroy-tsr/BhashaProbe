@@ -1,0 +1,841 @@
+{
+  "rep_dir": "results/phase4_repaired/representations/flores_dev_n997",
+  "representation_sha256": {
+    "en": "cd65c7b42f69c14553d3ea25d91b3ec960e712e77209389f880fe270b1cb30bd",
+    "hi": "27fad9f282d1b6b6e3b147beedeb3fc082401e9d7344428a5226e1daaf6504a1",
+    "bn": "8297bd4eebad104c4ea4058d3202975c7c1c76cf22b9f85faaea1fff1b6615c4"
+  },
+  "rule": "variance share > 0.05 for any language and hidden state (base model only)",
+  "threshold": 0.05,
+  "uniform_share": 0.000390625,
+  "flagged_dims": [
+    0,
+    4,
+    21
+  ],
+  "exclude_dims_argument": "0,4,21",
+  "occurrences": {
+    "0": [
+      {
+        "language": "en",
+        "hidden_state": 2,
+        "variance_share": 0.1941003060305479,
+        "top5_sentence_share_of_dim_variance": 0.058680021233357166,
+        "top5_positions": [
+          212,
+          266,
+          93,
+          594,
+          424
+        ],
+        "top5_flores_ids": [
+          213,
+          267,
+          94,
+          595,
+          425
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 3,
+        "variance_share": 0.1853186609627109,
+        "top5_sentence_share_of_dim_variance": 0.05904428918047778,
+        "top5_positions": [
+          212,
+          93,
+          266,
+          637,
+          594
+        ],
+        "top5_flores_ids": [
+          213,
+          94,
+          267,
+          638,
+          595
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 4,
+        "variance_share": 0.14378249262504952,
+        "top5_sentence_share_of_dim_variance": 0.05689487870122686,
+        "top5_positions": [
+          212,
+          266,
+          594,
+          137,
+          424
+        ],
+        "top5_flores_ids": [
+          213,
+          267,
+          595,
+          138,
+          425
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 5,
+        "variance_share": 0.10639658262362689,
+        "top5_sentence_share_of_dim_variance": 0.05892960572587095,
+        "top5_positions": [
+          212,
+          266,
+          137,
+          93,
+          424
+        ],
+        "top5_flores_ids": [
+          213,
+          267,
+          138,
+          94,
+          425
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 6,
+        "variance_share": 0.07808569539335682,
+        "top5_sentence_share_of_dim_variance": 0.06232440913606542,
+        "top5_positions": [
+          212,
+          266,
+          996,
+          494,
+          93
+        ],
+        "top5_flores_ids": [
+          213,
+          267,
+          997,
+          495,
+          94
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 2,
+        "variance_share": 0.11371564523219137,
+        "top5_sentence_share_of_dim_variance": 0.08801634866884372,
+        "top5_positions": [
+          334,
+          329,
+          137,
+          671,
+          213
+        ],
+        "top5_flores_ids": [
+          335,
+          330,
+          138,
+          672,
+          214
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 3,
+        "variance_share": 0.11977383740707694,
+        "top5_sentence_share_of_dim_variance": 0.08337551182546243,
+        "top5_positions": [
+          334,
+          203,
+          137,
+          329,
+          213
+        ],
+        "top5_flores_ids": [
+          335,
+          204,
+          138,
+          330,
+          214
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 4,
+        "variance_share": 0.09322905853168496,
+        "top5_sentence_share_of_dim_variance": 0.08974985248122679,
+        "top5_positions": [
+          334,
+          203,
+          137,
+          340,
+          329
+        ],
+        "top5_flores_ids": [
+          335,
+          204,
+          138,
+          341,
+          330
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 5,
+        "variance_share": 0.06941850025450604,
+        "top5_sentence_share_of_dim_variance": 0.08497319872629472,
+        "top5_positions": [
+          334,
+          329,
+          203,
+          137,
+          161
+        ],
+        "top5_flores_ids": [
+          335,
+          330,
+          204,
+          138,
+          162
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 6,
+        "variance_share": 0.07616145510086555,
+        "top5_sentence_share_of_dim_variance": 0.06584446284369234,
+        "top5_positions": [
+          334,
+          234,
+          329,
+          161,
+          203
+        ],
+        "top5_flores_ids": [
+          335,
+          235,
+          330,
+          162,
+          204
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 35,
+        "variance_share": 0.05584114757491718,
+        "top5_sentence_share_of_dim_variance": 0.05845990349263735,
+        "top5_positions": [
+          598,
+          141,
+          328,
+          95,
+          178
+        ],
+        "top5_flores_ids": [
+          599,
+          142,
+          329,
+          96,
+          179
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 2,
+        "variance_share": 0.10346597942361295,
+        "top5_sentence_share_of_dim_variance": 0.1268574420165865,
+        "top5_positions": [
+          307,
+          320,
+          212,
+          596,
+          244
+        ],
+        "top5_flores_ids": [
+          308,
+          321,
+          213,
+          597,
+          245
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 3,
+        "variance_share": 0.11516809445867991,
+        "top5_sentence_share_of_dim_variance": 0.12113057365698945,
+        "top5_positions": [
+          307,
+          320,
+          596,
+          212,
+          244
+        ],
+        "top5_flores_ids": [
+          308,
+          321,
+          597,
+          213,
+          245
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 4,
+        "variance_share": 0.09295711260505111,
+        "top5_sentence_share_of_dim_variance": 0.11777733620534123,
+        "top5_positions": [
+          307,
+          320,
+          596,
+          212,
+          195
+        ],
+        "top5_flores_ids": [
+          308,
+          321,
+          597,
+          213,
+          196
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 5,
+        "variance_share": 0.07083845078112079,
+        "top5_sentence_share_of_dim_variance": 0.11963990737713362,
+        "top5_positions": [
+          212,
+          307,
+          596,
+          320,
+          195
+        ],
+        "top5_flores_ids": [
+          213,
+          308,
+          597,
+          321,
+          196
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 6,
+        "variance_share": 0.07482743736402368,
+        "top5_sentence_share_of_dim_variance": 0.10924289605745842,
+        "top5_positions": [
+          212,
+          596,
+          558,
+          307,
+          195
+        ],
+        "top5_flores_ids": [
+          213,
+          597,
+          559,
+          308,
+          196
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 35,
+        "variance_share": 0.052628286148606304,
+        "top5_sentence_share_of_dim_variance": 0.049775357929504625,
+        "top5_positions": [
+          719,
+          141,
+          282,
+          308,
+          558
+        ],
+        "top5_flores_ids": [
+          720,
+          142,
+          283,
+          309,
+          559
+        ]
+      }
+    ],
+    "4": [
+      {
+        "language": "en",
+        "hidden_state": 17,
+        "variance_share": 0.4121245457305667,
+        "top5_sentence_share_of_dim_variance": 0.9890876085966122,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 18,
+        "variance_share": 0.3973854485374355,
+        "top5_sentence_share_of_dim_variance": 0.9883408502495025,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 19,
+        "variance_share": 0.3740130442420554,
+        "top5_sentence_share_of_dim_variance": 0.9850625907476892,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 20,
+        "variance_share": 0.3291092827264811,
+        "top5_sentence_share_of_dim_variance": 0.9815891931411799,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 21,
+        "variance_share": 0.31209368356210593,
+        "top5_sentence_share_of_dim_variance": 0.9804889258205733,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 22,
+        "variance_share": 0.29377159834281885,
+        "top5_sentence_share_of_dim_variance": 0.9783345491435925,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 23,
+        "variance_share": 0.2426176603970928,
+        "top5_sentence_share_of_dim_variance": 0.9733645698198259,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 24,
+        "variance_share": 0.16694817922401542,
+        "top5_sentence_share_of_dim_variance": 0.9501616878851782,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 25,
+        "variance_share": 0.12349323917588978,
+        "top5_sentence_share_of_dim_variance": 0.8938660769917091,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 26,
+        "variance_share": 0.1025564776019549,
+        "top5_sentence_share_of_dim_variance": 0.8525441363818644,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 27,
+        "variance_share": 0.08437104159281969,
+        "top5_sentence_share_of_dim_variance": 0.831417118001282,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 28,
+        "variance_share": 0.06889330926930534,
+        "top5_sentence_share_of_dim_variance": 0.7715365420041458,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 29,
+        "variance_share": 0.06138102632121901,
+        "top5_sentence_share_of_dim_variance": 0.6357052548455652,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 30,
+        "variance_share": 0.053615963755816384,
+        "top5_sentence_share_of_dim_variance": 0.5296580593692678,
+        "top5_positions": [
+          182,
+          925,
+          45,
+          253,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          46,
+          254,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 31,
+        "variance_share": 0.054381246898541104,
+        "top5_sentence_share_of_dim_variance": 0.3455750359472193,
+        "top5_positions": [
+          182,
+          925,
+          253,
+          45,
+          489
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          254,
+          46,
+          490
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 32,
+        "variance_share": 0.053343054179861515,
+        "top5_sentence_share_of_dim_variance": 0.2699348228161738,
+        "top5_positions": [
+          182,
+          925,
+          253,
+          489,
+          45
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          254,
+          490,
+          46
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 33,
+        "variance_share": 0.051555671770048064,
+        "top5_sentence_share_of_dim_variance": 0.23500747967063665,
+        "top5_positions": [
+          182,
+          925,
+          253,
+          489,
+          45
+        ],
+        "top5_flores_ids": [
+          183,
+          926,
+          254,
+          490,
+          46
+        ]
+      },
+      {
+        "language": "hi",
+        "hidden_state": 35,
+        "variance_share": 0.08392938010717273,
+        "top5_sentence_share_of_dim_variance": 0.05527178286657182,
+        "top5_positions": [
+          598,
+          95,
+          141,
+          178,
+          328
+        ],
+        "top5_flores_ids": [
+          599,
+          96,
+          142,
+          179,
+          329
+        ]
+      },
+      {
+        "language": "bn",
+        "hidden_state": 35,
+        "variance_share": 0.0877195690926035,
+        "top5_sentence_share_of_dim_variance": 0.054002860354431186,
+        "top5_positions": [
+          719,
+          141,
+          558,
+          236,
+          194
+        ],
+        "top5_flores_ids": [
+          720,
+          142,
+          559,
+          237,
+          195
+        ]
+      }
+    ],
+    "21": [
+      {
+        "language": "en",
+        "hidden_state": 2,
+        "variance_share": 0.07102560859940853,
+        "top5_sentence_share_of_dim_variance": 0.06294070480704032,
+        "top5_positions": [
+          212,
+          266,
+          93,
+          424,
+          594
+        ],
+        "top5_flores_ids": [
+          213,
+          267,
+          94,
+          425,
+          595
+        ]
+      },
+      {
+        "language": "en",
+        "hidden_state": 3,
+        "variance_share": 0.06399507373032376,
+        "top5_sentence_share_of_dim_variance": 0.06221885186991878,
+        "top5_positions": [
+          212,
+          266,
+          93,
+          424,
+          637
+        ],
+        "top5_flores_ids": [
+          213,
+          267,
+          94,
+          425,
+          638
+        ]
+      }
+    ]
+  },
+  "summary": {
+    "0": {
+      "languages": [
+        "bn",
+        "en",
+        "hi"
+      ],
+      "hidden_states": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        35
+      ],
+      "max_variance_share": 0.1941003060305479
+    },
+    "4": {
+      "languages": [
+        "bn",
+        "en",
+        "hi"
+      ],
+      "hidden_states": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35
+      ],
+      "max_variance_share": 0.4121245457305667
+    },
+    "21": {
+      "languages": [
+        "en"
+      ],
+      "hidden_states": [
+        2,
+        3
+      ],
+      "max_variance_share": 0.07102560859940853
+    }
+  }
+}

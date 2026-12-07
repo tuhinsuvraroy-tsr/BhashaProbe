@@ -130,7 +130,9 @@ def section_cka():
     for k, v in s["mean_over_layers"].items():
         out.append(f"| {k.replace('_', '–').upper()} | {v['linear_cka']:.3f} | {v['debiased_cka']:.3f} |")
     out += ["", f"Source: `{p}`", ""]
-    a = sorted((ROOT / "results/phase7/cka").glob("analysis_*runs")) if (ROOT / "results/phase7/cka").exists() else []
+    # Use the analysis with the most runs (numeric sort: "analysis_12runs" > "analysis_4runs").
+    a = sorted((ROOT / "results/phase7/cka").glob("analysis_*runs"),
+               key=lambda p: int(p.name[len("analysis_"):-len("runs")])) if (ROOT / "results/phase7/cka").exists() else []
     out += ["### Change in cross-language linear CKA after fine-tuning (adapter − base), mean over hidden states in each band, mean ± SD over seeds", ""]
     if not a:
         return out + ["MISSING: adapter representation analysis (results/phase7/cka/analysis_*) not yet run.", ""]
@@ -156,6 +158,9 @@ def section_observations():
             "* The Phase 5 English-only seed-42 evaluation originally scored a 20,005-token pilot adapter; it was re-evaluated with the 200,039-token adapter, and the re-evaluation recorded the adapter path and SHA-256.",
             "* Every training condition improved every evaluation language relative to the base model.",
             "* Hindi-only and Bengali-only training improved English BPB by about three quarters as much as English-only training did.",
+            "* Hindi-only training improved Bengali by about a third as much as Bengali-only training did, and less than English-only training improved Bengali; Bengali-only training improved Hindi by about 58% as much as Hindi-only training did.",
+            "* At an equal total budget of 200,000 tokens, the multilingual adapter improved each language by 0.010–0.018 BPB less than the monolingual adapter for that language.",
+            "* Within the same monolingual runs, the improvement on the training language and on English grew between the mid-run checkpoint and the final adapter, whereas Hindi-only training's improvement on Bengali fell in all three seeds (mean −0.031 BPB) and Bengali-only training's improvement on Hindi fell in all three seeds (mean −0.021 BPB); the learning rate differed between the two time points.",
             "* Gradient conflict between English and the two Indic languages at the trained multilingual adapter was concentrated in the layer-0 v_proj LoRA parameters, which carried 54–76% of the squared gradient norm; without layer 0 the cosines were close to zero.",
             "* During multilingual training the English–Hindi gradient cosine was positive over the first 10 updates (about +0.42) and negative over the last 10 (about −0.09 to −0.15).",
             "* PCGrad lowered corpus BPB in all nine seed-language combinations by 0.0003–0.0005, about 0.05% of BPB; it did not change how often the language gradients conflicted.",

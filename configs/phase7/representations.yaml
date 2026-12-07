@@ -20,3 +20,14 @@ output_root: results/phase7/representations
 estimated_cost:
   seconds_per_run: 1150  # Phase 4 repaired base extraction took 1131 s on the M4
   bytes_per_run: 1133230464  # 3 x 997 x 37 x 2560 x 4 bytes
+analysis:
+  script: scripts/phase7/compute_phase7_cka.py
+  bootstrap: {n_boot: 1000, unit: FLORES document, seed: 0, paired_base_adapter: true}
+  permutation_null: {n_perm: 1000, multiplicity: max-T over layers x pairs, via: compute_cka.py --within}
+  sensitivity:
+    pooling_include_marker: results/phase7/representations_pooling_sensitivity/base_include_marker
+    outlier_dimensions:
+      rule: exclude hidden dims with variance share > 0.05 in any language/hidden state of the BASE model
+      script: scripts/phase7/outlier_dimensions.py
+      result: results/phase7/cka/outlier_dimensions/flores_dev_n997.json   # -> dims 0, 4, 21
+      argument: --exclude-dims 0,4,21

@@ -12,6 +12,7 @@ their last-modified times relative to the runs.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import hashlib
 import json
@@ -37,8 +38,10 @@ def git_blob_sha(commit, path):
     return hashlib.sha256(out.stdout).hexdigest() if out.returncode == 0 else None
 
 
-def main():
-    out = ROOT / "reports/phase6/PHASE6_RUN_MANIFEST.json"
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=ROOT / "reports/phase6/PHASE6_RUN_MANIFEST.json")
+    out = ap.parse_args(argv).out
     if out.exists():
         raise FileExistsError(out)
     code = {}

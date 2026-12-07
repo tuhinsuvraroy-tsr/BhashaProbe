@@ -1,0 +1,260 @@
+{
+  "method": {
+    "normalisation": "NFKC, casefold, punctuation/symbols removed, whitespace collapsed",
+    "tfidf": "char_wb 5-grams, sublinear tf, exhaustive sparse cosine",
+    "minhash": "128 permutations, 32 bands x 4 rows over 5-gram shingles; exact Jaccard computed for every candidate",
+    "report_thresholds": {
+      "tfidf_cosine": 0.6,
+      "jaccard": 0.4
+    },
+    "high_thresholds": {
+      "tfidf_cosine": 0.8,
+      "jaccard": 0.6
+    }
+  },
+  "data_sha256": {
+    "data/processed/phase5/train/en.jsonl": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+    "data/processed/phase5/validation/en.jsonl": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629",
+    "data/processed/phase5/eval/flores_devtest/en.jsonl": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+    "data/processed/phase5/train/hi.jsonl": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2",
+    "data/processed/phase5/validation/hi.jsonl": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0",
+    "data/processed/phase5/eval/flores_devtest/hi.jsonl": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+    "data/processed/phase5/train/bn.jsonl": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04",
+    "data/processed/phase5/validation/bn.jsonl": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c",
+    "data/processed/phase5/eval/flores_devtest/bn.jsonl": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+  },
+  "comparisons": {
+    "en:train_vs_validation": {
+      "n_a": 15929,
+      "n_b": 1942,
+      "pairs_compared": 30934118,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 758,
+      "reported_pairs": 864,
+      "by_level": {
+        "exact": 0,
+        "high": 95,
+        "review": 769
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.2741931676864624,
+        "p99": 0.7418333292007446,
+        "max": 0.9870185852050781
+      },
+      "a_rows_with_any_reported_match": 715
+    },
+    "en:train_vs_flores_devtest": {
+      "n_a": 15929,
+      "n_b": 1012,
+      "pairs_compared": 16120148,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 71,
+      "reported_pairs": 2,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 2
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.16411630809307098,
+        "p99": 0.3885227143764496,
+        "max": 0.679559051990509
+      },
+      "a_rows_with_any_reported_match": 2
+    },
+    "en:validation_vs_flores_devtest": {
+      "n_a": 1942,
+      "n_b": 1012,
+      "pairs_compared": 1965304,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 11,
+      "reported_pairs": 1,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 1
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.1697826236486435,
+        "p99": 0.38859763741493225,
+        "max": 0.6278960704803467
+      },
+      "a_rows_with_any_reported_match": 1
+    },
+    "en:train_vs_flores_dev": {
+      "n_a": 15929,
+      "n_b": 997,
+      "pairs_compared": 15881213,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 61,
+      "reported_pairs": 2,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 2
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.16331639885902405,
+        "p99": 0.38777247071266174,
+        "max": 0.7205367684364319
+      },
+      "a_rows_with_any_reported_match": 2
+    },
+    "hi:train_vs_validation": {
+      "n_a": 7986,
+      "n_b": 989,
+      "pairs_compared": 7898154,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 121,
+      "reported_pairs": 62,
+      "by_level": {
+        "exact": 0,
+        "high": 9,
+        "review": 53
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.19533812999725342,
+        "p99": 0.5557639002799988,
+        "max": 0.8777700066566467
+      },
+      "a_rows_with_any_reported_match": 57
+    },
+    "hi:train_vs_flores_devtest": {
+      "n_a": 7986,
+      "n_b": 1012,
+      "pairs_compared": 8081832,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 6,
+      "reported_pairs": 0,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 0
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.14341318607330322,
+        "p99": 0.3480077087879181,
+        "max": 0.583774745464325
+      },
+      "a_rows_with_any_reported_match": 0
+    },
+    "hi:validation_vs_flores_devtest": {
+      "n_a": 989,
+      "n_b": 1012,
+      "pairs_compared": 1000868,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 1,
+      "reported_pairs": 0,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 0
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.14732463657855988,
+        "p99": 0.350129634141922,
+        "max": 0.49766939878463745
+      },
+      "a_rows_with_any_reported_match": 0
+    },
+    "hi:train_vs_flores_dev": {
+      "n_a": 7986,
+      "n_b": 997,
+      "pairs_compared": 7962042,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 9,
+      "reported_pairs": 0,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 0
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.14422088861465454,
+        "p99": 0.36038827896118164,
+        "max": 0.5708444118499756
+      },
+      "a_rows_with_any_reported_match": 0
+    },
+    "bn:train_vs_validation": {
+      "n_a": 8009,
+      "n_b": 963,
+      "pairs_compared": 7712667,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 98,
+      "reported_pairs": 60,
+      "by_level": {
+        "exact": 0,
+        "high": 1,
+        "review": 59
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.1975662261247635,
+        "p99": 0.564896285533905,
+        "max": 0.8208880424499512
+      },
+      "a_rows_with_any_reported_match": 57
+    },
+    "bn:train_vs_flores_devtest": {
+      "n_a": 8009,
+      "n_b": 1012,
+      "pairs_compared": 8105108,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 17,
+      "reported_pairs": 1,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 1
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.13623838126659393,
+        "p99": 0.33756622672080994,
+        "max": 0.6040875315666199
+      },
+      "a_rows_with_any_reported_match": 1
+    },
+    "bn:validation_vs_flores_devtest": {
+      "n_a": 963,
+      "n_b": 1012,
+      "pairs_compared": 974556,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 1,
+      "reported_pairs": 0,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 0
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.14407706260681152,
+        "p99": 0.35326674580574036,
+        "max": 0.4671829640865326
+      },
+      "a_rows_with_any_reported_match": 0
+    },
+    "bn:train_vs_flores_dev": {
+      "n_a": 8009,
+      "n_b": 997,
+      "pairs_compared": 7984973,
+      "exact_normalised_matches": 0,
+      "minhash_lsh_candidates": 23,
+      "reported_pairs": 0,
+      "by_level": {
+        "exact": 0,
+        "high": 0,
+        "review": 0
+      },
+      "max_tfidf_cosine_per_a": {
+        "p50": 0.13882417976856232,
+        "p99": 0.32853156328201294,
+        "max": 0.5298271775245667
+      },
+      "a_rows_with_any_reported_match": 0
+    }
+  },
+  "elapsed_seconds": 31.86031484603882,
+  "argv": [
+    "scripts/data/near_duplicate_audit.py"
+  ]
+}

@@ -94,6 +94,9 @@ models/
 /results/phase3/predictions/
 /results/phase4/representations/aligned_examples.jsonl
 /results/phase4_repaired/representations/**/sentences.jsonl
+# Phase 7 adapter representations reuse the same sentence list (hash in metadata.json)
+/results/phase7/representations/**/sentences.jsonl
+/results/phase7/representations_pooling_sensitivity/**/sentences.jsonl
 
 # -----------------------------------------------------------------------------
 # Backups, smoke tests and interrupted runs

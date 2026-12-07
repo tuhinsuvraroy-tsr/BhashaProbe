@@ -1,0 +1,125 @@
+{
+  "condition": "hi",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "hi_seed42_final",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase5/hi/seed_42/final_200006_tokens",
+    "adapter_dir_relative": "results/phase5/hi/seed_42/final_200006_tokens",
+    "adapter_model_sha256": "5608a6e957d5692fc94c862b26950d225e4137195e062865989455ae06d60d77",
+    "adapter_config_sha256": "2478ba3c29313e39212ea1bcd804d211ba9ca65f1dd20e172685d96f25b7cd08",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "hi",
+      "seed": 42,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 200006,
+      "token_budget_requested": 200000,
+      "tokens_by_language": {
+        "hi": 200006
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "f6e3953f7ee84e15ac6485c3fa7637b702a1379b6db3b5dd3c40407587313b9a"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase5/evaluation/base",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "ed3c0e3f0b80b283d164a499049fc8fb7cf5c18d",
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 97826.80163860321,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.541754521509113,
+      "perplexity": 34.52744522351701,
+      "bits_per_byte": 1.0684217659129813,
+      "corpus_bpb_improvement_vs_base": 0.14714594652571522,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": 0.15446189527485465,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.1487715851103163,
+        0.16034043517641647
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9851778656126482
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 146068.47035384178,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.1977636128760059,
+      "perplexity": 3.312700152476343,
+      "bits_per_byte": 0.6245158529536948,
+      "corpus_bpb_improvement_vs_base": 0.2660534892256823,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": 0.2889463363908417,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.2824330580848959,
+        0.2957127918287647
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 1.0
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 192731.6426115632,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.3892070682348594,
+      "perplexity": 4.011667812671358,
+      "bits_per_byte": 0.7975155099199661,
+      "corpus_bpb_improvement_vs_base": 0.07139569792315925,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": 0.07303691378088721,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.060730637483399345,
+        0.0846241002142707
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.7845849802371542
+    }
+  },
+  "elapsed_seconds": 1155.6502358913422
+}
