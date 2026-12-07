@@ -1,0 +1,108 @@
+{
+  "phase": "4_repaired",
+  "created_utc": "2026-12-07T14:48:03.579330+00:00",
+  "elapsed_seconds": 1189.255842924118,
+  "argv": [
+    "scripts/phase7/extract_adapter_representations.py",
+    "--seeds",
+    "123",
+    "2026"
+  ],
+  "model_id": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "model_dtype": "torch.float16",
+  "pooling_dtype": "float32",
+  "format": "Phase 5: [EOS] + text, no truncation (over-length excluded)",
+  "pooling": "mean over text tokens (EOS marker excluded)",
+  "max_length": 512,
+  "source": "FLORES-200 dev, 3-way aligned via English",
+  "source_files": {
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/data/raw/flores200/en-hi/dev.jsonl": "dc84901e2386cdb96a86e3a94ddce2e6baed4da0fcffcc1eb21772393f8442ee",
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/data/raw/flores200/en-bn/dev.jsonl": "38354f23e39f73fae4b6d26644c1e31e5b2135c42acaee493532b2494e115ffa"
+  },
+  "n_examples": 997,
+  "n_hidden_states": 37,
+  "hidden_size": 2560,
+  "hidden_state_index_meaning": "0=embeddings, 1..L=decoder layers, last=after final RMSNorm",
+  "array_shape": [
+    997,
+    37,
+    2560
+  ],
+  "excluded": [],
+  "tokens": {
+    "en": {
+      "sentences": 997,
+      "text_tokens_total": 26255,
+      "text_tokens_mean": 26.334002006018054,
+      "text_tokens_max": 79
+    },
+    "hi": {
+      "sentences": 997,
+      "text_tokens_total": 116701,
+      "text_tokens_mean": 117.05215646940823,
+      "text_tokens_max": 321
+    },
+    "bn": {
+      "sentences": 997,
+      "text_tokens_total": 132667,
+      "text_tokens_mean": 133.06619859578737,
+      "text_tokens_max": 344
+    }
+  },
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase5/hi/seed_123/final_200075_tokens",
+    "adapter_model_sha256": "7014c264d2812d85fe83a0b6e66c44b86137f5c899c609cf0b2226c6b020450b",
+    "adapter_config_sha256": "0067fa2f960b1ad65709adca19e89aa4ddff568cb562f922e8683e3dc605646b",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "q_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B"
+    },
+    "condition": "hi",
+    "seed": 123,
+    "training_metadata": {
+      "condition": "hi",
+      "seed": 123,
+      "tokens_consumed": 200075,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    "load_check": {
+      "tensors_loaded": 144,
+      "max_abs_diff_vs_file": 0.0
+    }
+  },
+  "model_mode": "eval (LoRA dropout off)",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git": {
+    "commit": "3ef969215e67d51974e69a32cd5d2dd701dd0de1",
+    "phase4_repaired_scripts_uncommitted": false
+  },
+  "artifacts": {
+    "en.npy": {
+      "sha256": "32b7ff969a71382bdf01af3d9904902ca5cb2829e6deb8b04d652d1825e61663"
+    },
+    "hi.npy": {
+      "sha256": "e75906f13df89f2f331b5ea2b9e06ff00c8aa2aa6b53fceba400a8cff7d68cfe"
+    },
+    "bn.npy": {
+      "sha256": "6eae980e1c61b56241bc0fab575c9c76c07b4879e737f9178fca5ec5d2ecdd5a"
+    },
+    "sentences.jsonl": {
+      "sha256": "0fb8939702f55ec7c9b736ba3afee790a4dff350bbbf5bea346c5f72aea214ad"
+    }
+  }
+}

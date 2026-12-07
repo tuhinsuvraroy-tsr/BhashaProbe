@@ -1,0 +1,84 @@
+{
+  "phase": "4_repaired",
+  "created_utc": "2026-12-07T17:08:43.905475+00:00",
+  "elapsed_seconds": 1135.649610042572,
+  "argv": [
+    "extract_representations.py",
+    "--include-marker",
+    "--output-root",
+    "../../results/phase7/representations_pooling_sensitivity",
+    "--name",
+    "base_include_marker"
+  ],
+  "model_id": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "model_dtype": "torch.float16",
+  "pooling_dtype": "float32",
+  "format": "Phase 5: [EOS] + text, no truncation (over-length excluded)",
+  "pooling": "mean over text tokens incl. EOS marker",
+  "max_length": 512,
+  "source": "FLORES-200 dev, 3-way aligned via English",
+  "source_files": {
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/data/raw/flores200/en-hi/dev.jsonl": "dc84901e2386cdb96a86e3a94ddce2e6baed4da0fcffcc1eb21772393f8442ee",
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/data/raw/flores200/en-bn/dev.jsonl": "38354f23e39f73fae4b6d26644c1e31e5b2135c42acaee493532b2494e115ffa"
+  },
+  "n_examples": 997,
+  "n_hidden_states": 37,
+  "hidden_size": 2560,
+  "hidden_state_index_meaning": "0=embeddings, 1..L=decoder layers, last=after final RMSNorm",
+  "array_shape": [
+    997,
+    37,
+    2560
+  ],
+  "excluded": [],
+  "tokens": {
+    "en": {
+      "sentences": 997,
+      "text_tokens_total": 26255,
+      "text_tokens_mean": 26.334002006018054,
+      "text_tokens_max": 79
+    },
+    "hi": {
+      "sentences": 997,
+      "text_tokens_total": 116701,
+      "text_tokens_mean": 117.05215646940823,
+      "text_tokens_max": 321
+    },
+    "bn": {
+      "sentences": 997,
+      "text_tokens_total": 132667,
+      "text_tokens_mean": 133.06619859578737,
+      "text_tokens_max": 344
+    }
+  },
+  "adapter": null,
+  "model_mode": "eval",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git": {
+    "commit": "3ef969215e67d51974e69a32cd5d2dd701dd0de1",
+    "phase4_repaired_scripts_uncommitted": false
+  },
+  "artifacts": {
+    "en.npy": {
+      "sha256": "1bb89ba64fe59d31a1ed9007fce436e20bc84d7c394932d923d8145aea86c78e"
+    },
+    "hi.npy": {
+      "sha256": "bb6ddf4b8812b7841a4a25b6afd78cff3dd7ebf84e927c62a2f68ecff6d21d04"
+    },
+    "bn.npy": {
+      "sha256": "0fac754101d40e6e38e7704aaa375e5d3a28ab37463a803bb61117703e459bfc"
+    },
+    "sentences.jsonl": {
+      "sha256": "0fb8939702f55ec7c9b736ba3afee790a4dff350bbbf5bea346c5f72aea214ad"
+    }
+  }
+}

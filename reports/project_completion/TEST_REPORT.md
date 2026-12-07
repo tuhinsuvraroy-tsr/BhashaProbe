@@ -1,4 +1,4 @@
-# Test Report (2026-12-07)
+# Test Report (2026-12-07; final run after the last code change)
 
 ## Commands
 
@@ -14,7 +14,7 @@ Configuration: `pytest.ini` (testpaths `tests`, `-m "not legacy"`, cache disable
 
 | Suite | Discovered | Passed | Failed | Skipped | Errors |
 |---|---:|---:|---:|---:|---:|
-| Default (root-level `pytest`) | 130 (+13 deselected legacy) | **130** | 0 | 0 | 0 |
+| Default (root-level `pytest`) | 131 (+13 deselected legacy) | **131** | 0 | 0 | 0 |
 | Legacy (`pytest -m legacy`) | 13 test functions (16 results including subtests) | 11 | **5 (known)** | 0 | 0 |
 
 **Before this task** (export of commit `b1473b6`, root-level `pytest`): collection was interrupted by 4 import errors. With `--continue-on-collection-errors`, 34 passed and 4 errored. See `INITIAL_STATE.md`.
@@ -31,7 +31,7 @@ Configuration: `pytest.ini` (testpaths `tests`, `-m "not legacy"`, cache disable
 | `tests/phase6/test_compare_statistics.py` (new) | 8 | paired corpus and per-sentence Δ formulas; zero Δ for identical models; misaligned files rejected; whole-document bootstrap resampling and reproducibility; fairness report detects every mismatch; sign counting | synthetic |
 | `tests/phase6/test_measure_gradients.py` | 20 | 6A gradient measurement (now importable from the root) | tiny random Qwen3 |
 | `tests/test_pcgrad_training.py` | 19 | PCGrad maths; Phase 5 data-order replay; unchanged weights during per-language passes; one optimiser step per update; control equals the mixed-batch gradient; non-finite handling; no undefined names | tiny random Qwen3 |
-| `tests/phase7/test_phase7.py` (new) | 21 | corpus BPB; evaluation-file validation; seed t-statistics against scipy; Holm; paired and unpaired decomposition; document bootstrap; adapter resolution by metadata (pilot and misnamed directories rejected); control data builder; Phase 7 CKA end to end (identity, alignment errors, no overwrite); outlier-dimension exclusion (an injected high-variance channel dominates CKA and excluding it restores the exact clean value; argument validation); outlier-dimension rule (flags only the injected channel, exact concentration statistic, refuses adapter representations and overwriting); transfer decomposition end to end; training plan (schedule-matched budget, control slot, blocked control) | synthetic; the decomposition test reads the real FLORES evaluation **texts** only |
+| `tests/phase7/test_phase7.py` (new) | 22 | corpus BPB; evaluation-file validation; seed t-statistics against scipy; Holm; paired and unpaired decomposition; document bootstrap; adapter resolution by metadata (pilot and misnamed directories rejected); control data builder; Phase 7 CKA end to end (identity, alignment errors, no overwrite); outlier-dimension exclusion (an injected high-variance channel dominates CKA and excluding it restores the exact clean value; argument validation); outlier-dimension rule (flags only the injected channel, exact concentration statistic, refuses adapter representations and overwriting); comparison-B differences (exact values, zero for identical models, misalignment rejected); transfer decomposition end to end; training plan (schedule-matched budget, control slot, blocked control) | synthetic; the decomposition test reads the real FLORES evaluation **texts** only |
 
 ## Legacy tests
 
@@ -50,4 +50,4 @@ Configuration: `pytest.ini` (testpaths `tests`, `-m "not legacy"`, cache disable
   - the Phase 6 audit.
 - **Not unit-tested:**
   - the end-to-end GPU paths of `evaluate_transfer.py main()` and `extract_representations.py main()` with the real model. These were exercised by the real runs recorded in `FINAL_COMPLETION_REPORT.md`;
-  - `run_phase7_training.py --execute`. No Phase 7 training was run.
+  - `run_phase7_training.py --execute`. It was exercised once on real data by the comparison-B pilot (EN-only, seed 42; `reports/phase7/PHASE7_DESIGN.md` §4a).

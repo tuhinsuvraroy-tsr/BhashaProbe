@@ -122,25 +122,24 @@ def section_6bc():
     return out
 
 
-def section_cka():
-    p = "results/phase4_repaired/cka/flores_dev_n997/summary.json"
-    s = jload(p)
-    out = ["### Base-model cross-language linear CKA on FLORES-200 dev (997 sentences), mean over 37 hidden states", "",
-           "| Language pair | Linear CKA | Debiased CKA |", "|---|---|---|"]
-    for k, v in s["mean_over_layers"].items():
-        out.append(f"| {k.replace('_', '–').upper()} | {v['linear_cka']:.3f} | {v['debiased_cka']:.3f} |")
-    out += ["", f"Source: `{p}`", ""]
-    # Use the analysis with the most runs (numeric sort: "analysis_12runs" > "analysis_4runs").
-    a = sorted((ROOT / "results/phase7/cka").glob("analysis_*runs"),
-               key=lambda p: int(p.name[len("analysis_"):-len("runs")])) if (ROOT / "results/phase7/cka").exists() else []
-    out += ["### Change in cross-language linear CKA after fine-tuning (adapter − base), mean over hidden states in each band, mean ± SD over seeds", ""]
-    if not a:
-        return out + ["MISSING: adapter representation analysis (results/phase7/cka/analysis_*) not yet run.", ""]
-    src = a[-1] / "cross_language_cka_change_by_band.csv"
+def _latest_analysis(excluded):
+    root = ROOT / "results/phase7/cka"
+    if not root.exists():
+        return None
+    if excluded:
+        cands = [p for p in root.glob("analysis_*runs_excl_dims_*") if p.is_dir()]
+        key = lambda p: int(p.name[len("analysis_"):p.name.index("runs")])
+    else:
+        cands = [p for p in root.glob("analysis_*runs") if p.is_dir()]
+        key = lambda p: int(p.name[len("analysis_"):-len("runs")])
+    return sorted(cands, key=key)[-1] if cands else None
+
+
+def _band_table(src):
     rows = list(csv.DictReader(open(src)))
     bands = ("embeddings", "early", "middle", "late")
-    out += ["| Training condition | Pair | " + " | ".join(b.capitalize() for b in bands) + " | Seeds |",
-            "|---|---|" + "---|" * len(bands) + "---|"]
+    out = ["| Training condition | Pair | " + " | ".join(b.capitalize() for b in bands) + " | Seeds |",
+           "|---|---|" + "---|" * len(bands) + "---|"]
     for c in ("en", "hi", "bn", "multi"):
         for pair in ("en_hi", "en_bn", "hi_bn"):
             rs = {r["band"]: r for r in rows if r["condition"] == c and r["pair"] == pair}
@@ -149,7 +148,74 @@ def section_cka():
             cells = [(f"{float(rs[b]['mean']):+.4f} ± {float(rs[b]['sd']):.4f}" if rs.get(b) and rs[b]["sd"] not in ("", "None")
                       else f"{float(rs[b]['mean']):+.4f}" if rs.get(b) else "—") for b in bands]
             out.append(f"| {c} | {pair.replace('_', '–').upper()} | " + " | ".join(cells) + f" | {next(iter(rs.values()))['n_seeds']} |")
-    out += ["", f"Source: `{src.relative_to(ROOT)}`", ""]
+    return out
+
+
+def section_cka():
+    p = "results/phase4_repaired/cka/flores_dev_n997/summary.json"
+    s = jload(p)
+    excl = _latest_analysis(True)
+    base_excl = {}
+    if excl:
+        vals = {}
+        first = None
+        for r in csv.DictReader(open(excl / "cross_language_cka_change.csv")):
+            run = (r["condition"], r["seed"])
+            first = first or run
+            if run == first:
+                vals.setdefault(r["pair"], []).append(float(r["base_cka"]))
+        base_excl = {k: sum(v) / len(v) for k, v in vals.items()}
+    out = ["### Base-model cross-language CKA on FLORES-200 dev (997 sentences), mean over 37 hidden states", "",
+           "| Language pair | Linear CKA | Debiased CKA | Linear CKA without outlier dimensions 0, 4, 21 |", "|---|---|---|---|"]
+    for k, v in s["mean_over_layers"].items():
+        out.append(f"| {k.replace('_', '–').upper()} | {v['linear_cka']:.3f} | {v['debiased_cka']:.3f} | "
+                   + (f"{base_excl[k]:.3f}" if k in base_excl else "MISSING") + " |")
+    out += ["", f"Source: `{p}`" + (f"; `{(excl / 'cross_language_cka_change.csv').relative_to(ROOT)}` (column base_cka)" if excl else ""),
+            "",
+            "### Outlier hidden dimensions in the base model (variance share above 5% in any language and hidden state)", "",
+            "| Dimension | Where | Maximum share of total variance | Share of that dimension's variance from its top 5 sentences |",
+            "|---|---|---|---|"]
+    op = "results/phase7/cka/outlier_dimensions/flores_dev_n997.json"
+    if (ROOT / op).exists():
+        o = jload(op)
+        for dim, occ in o["occurrences"].items():
+            m = max(occ, key=lambda x: x["variance_share"])
+            where = "; ".join(f"{l.upper()} states {','.join(str(x['hidden_state']) for x in occ if x['language'] == l)}"
+                              for l in LANGS if any(x["language"] == l for x in occ))
+            out.append(f"| {dim} | {where} | {m['variance_share']:.3f} ({m['language'].upper()}, state {m['hidden_state']}) | "
+                       f"{m['top5_sentence_share_of_dim_variance']:.3f} |")
+        out += ["", f"Source: `{op}`", ""]
+    else:
+        out += ["MISSING", ""]
+    for label, a in (("all 2,560 hidden dimensions", _latest_analysis(False)),
+                     ("outlier dimensions 0, 4, 21 excluded", excl)):
+        out += [f"### Change in cross-language linear CKA after fine-tuning (adapter − base), {label}; mean over hidden states in each band, mean ± SD over seeds", ""]
+        if not a:
+            out += ["MISSING: adapter representation analysis not yet run.", ""]
+            continue
+        src = a / "cross_language_cka_change_by_band.csv"
+        out += _band_table(src) + ["", f"Source: `{src.relative_to(ROOT)}`", ""]
+    return out
+
+
+def section_pilot():
+    """Phase 7 comparison-B pilot (one seed), if it has been evaluated."""
+    src = ROOT / "results/phase7/evaluation/B/en/en_seed42_final_summary.json"
+    out = ["### Pilot: English-only training on 66,667 tokens with a learning-rate schedule for that budget (one seed), versus the 200,000-token multilingual adapter, which saw about 66,700 English tokens", ""]
+    if not src.exists():
+        return out + ["MISSING: the comparison-B pilot has not been evaluated.", ""]
+    s = json.loads(src.read_text(encoding="utf-8"))
+    m = jload("reports/phase5/transfer_matrix.json")["cells"]
+    def langs(summary):
+        return summary.get("languages", summary)
+    pilot = {l: langs(s)[l]["corpus_bpb_improvement_vs_base"] for l in LANGS}
+    out += ["| Adapter | Seeds | EN | HI | BN |", "|---|---|---|---|---|",
+            "| EN-only, 66,667 tokens, schedule for 66,667 tokens (pilot) | 42 | " + " | ".join(f"{pilot[l]:.4f}" for l in LANGS) + " |",
+            "| EN-only, Phase 5 mid-run checkpoint at about 66,700 tokens (schedule for 200,000 tokens) | 3 | " + " | ".join(pm(m[f"midrun|en|{l}"]["delta"]) for l in LANGS) + " |",
+            "| Multilingual, 200,000 tokens (about 66,700 per language) | 3 | " + " | ".join(pm(m[f"final|multi|{l}"]["delta"]) for l in LANGS) + " |",
+            "| EN-only, 200,000 tokens | 3 | " + " | ".join(pm(m[f"final|en|{l}"]["delta"]) for l in LANGS) + " |",
+            "", "Values are corpus BPB improvements over the base model on FLORES-200 devtest.",
+            f"Source: `{src.relative_to(ROOT)}`, `reports/phase5/transfer_matrix.json`", ""]
     return out
 
 
@@ -167,6 +233,13 @@ def section_observations():
             "* The control and PCGrad runs were bit-identical until the first projection (update 19 or 22).",
             "* Per-seed document-bootstrap intervals excluded zero even for two runs of the same algorithm that differed only in dropout masks, so they do not capture training-seed variation.",
             "* No exact or high-similarity near-duplicates were found between training or validation data and FLORES-200.",
+            "* In the base model, one hidden dimension (4) carried up to 41% of the variance of the English sentence vectors at hidden states 17–33, and 99% of that dimension's variance came from five of the 997 sentences; linear CKA between English and the Indic languages at those states mainly reflected these five sentences.",
+            "* Excluding the three base-model outlier dimensions (0, 4, 21) raised mean linear CKA over hidden states from 0.45 to 0.63 for EN–HI and from 0.43 to 0.59 for EN–BN, and from 0.65 to 0.67 for HI–BN.",
+            "* Without the outlier dimensions, fine-tuning changed cross-language linear CKA by at most 0.048 when averaged over the early, middle or late hidden states; it fell slightly in the early states (33 of 36 seed-condition-pair cells) and rose in the middle states (36 of 36), with seed standard deviations of at most 0.005.",
+            "* Without the outlier dimensions, every adapter's representations stayed close to the base model's (linear CKA at least 0.89 when averaged over the early, middle or late states); with all dimensions, the English representations appeared to change strongly at hidden states 17–23 (CKA with the base 0.07–0.17) in every condition, which reflected the outlier dimension.",
+            "* At the final hidden state, Hindi-only training lowered Hindi–Bengali CKA by 0.30 and Bengali-only training by 0.25, and each changed the other Indic language's final-state representation most (CKA with the base model 0.49 and 0.46); multilingual training raised Hindi–Bengali CKA at that state by 0.08.",
+            "* In a single-seed pilot, English-only training on 66,667 tokens with a learning-rate schedule for that budget improved English BPB by 0.1685, which is 0.010 more than the Phase 5 English-only checkpoint at the same number of tokens (whose schedule was set for 200,000 tokens) and 0.013 less than the multilingual seed-42 adapter; it also improved Bengali by 0.142, more than any final or mid-run English-only checkpoint of the 200,000-token runs in any seed (0.117–0.128).",
+            "* Including the [EOS] marker in mean pooling raised mean cross-language CKA of the base model by 0.05–0.17, because the marker's hidden state is identical in every sentence and enters the mean with weight 1/(length + 1); the first principal component then followed 1/(length + 1) almost exactly.",
             ""]
 
 
@@ -179,7 +252,7 @@ def main(argv=None):
         if not args.replace:
             raise FileExistsError(f"{args.out} exists; pass --replace to regenerate (old copy kept as .prev)")
         args.out.rename(args.out.with_suffix(".md.prev"))
-    text = "\n".join([section_setup()] + section_phase5() + section_6a() + section_6bc() + section_cka()
+    text = "\n".join([section_setup()] + section_phase5() + section_6a() + section_6bc() + section_cka() + section_pilot()
                      + section_observations())
     args.out.write_text(text, encoding="utf-8")
     print("Saved:", args.out)

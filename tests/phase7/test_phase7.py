@@ -211,6 +211,28 @@ class TestPhase7CKA(unittest.TestCase):
                         "--exclude-dims", "1", "--within", "--dry-run"])
 
 
+class TestScheduleMatchedComparison(unittest.TestCase):
+    def test_signs_and_identity(self):
+        import compare_schedule_matched as csm
+        texts = [f"s{i}" for i in range(12)]
+        docs = [f"d{i // 3}" for i in range(12)]
+        nbytes = np.full(12, 100)
+        base = rows(np.full(12, 100.0), nbytes, texts)
+        b_run = rows(np.full(12, 80.0), nbytes, texts)     # better than base
+        mid = rows(np.full(12, 85.0), nbytes, texts)       # worse than the B run
+        multi = rows(np.full(12, 78.0), nbytes, texts)     # better than the B run
+        r = csm.compare_rows(base, b_run, mid, multi, docs, n_boot=50)
+        to_bpb = 1 / (math.log(2) * 100)
+        self.assertAlmostEqual(r["gain_vs_base"], 20 * to_bpb, places=12)
+        self.assertAlmostEqual(r["minus_phase5_midrun"], 5 * to_bpb, places=12)
+        self.assertAlmostEqual(r["multi_minus_b"], 2 * to_bpb, places=12)
+        same = csm.compare_rows(base, base, base, base, docs, n_boot=20)
+        self.assertEqual(same["gain_vs_base"], 0.0)
+        self.assertEqual(tuple(same["multi_minus_b_ci95"]), (0.0, 0.0))
+        with self.assertRaises(st.EvalValidationError):
+            csm.compare_rows(base, list(reversed(b_run)), None, None, docs, n_boot=5)
+
+
 class TestOutlierDimensions(unittest.TestCase):
     def test_flags_only_high_variance_dimension(self):
         import outlier_dimensions as od

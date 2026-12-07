@@ -16,7 +16,7 @@ Every evaluation row in the matrix carries a status:
 
 | Status | Meaning | Rows (×3 languages) | In the statistics? |
 |---|---|---:|---|
-| `corrected` | Re-evaluated with `scripts/phase5/evaluate_transfer.py` at commit `ed3c0e3`. The adapter path, SHA-256, `run_metadata` (condition, seed, revision, tokens consumed), configuration and environment are recorded. | EN s42 final and mid-run; HI s42 final and mid-run (4 runs) | **yes** |
+| `corrected` | Re-evaluated with `scripts/phase5/evaluate_transfer.py` as committed in `ed3c0e3`. The HI runs record `ed3c0e3`. The EN runs record `b1473b6` because they started just before that commit; the evaluator file is byte-identical. The adapter path, SHA-256, `run_metadata` (condition, seed, revision, tokens consumed), configuration and environment are recorded. | EN s42 final and mid-run; HI s42 final and mid-run (4 runs) | **yes** |
 | `valid` | Original Phase 5 evaluation. The adapter path was not recorded, but the run directory contains exactly one 200k final adapter and one ≈66.7k checkpoint, so the adapter is identified unambiguously. | 17 runs | **yes** |
 | `duplicate_rerun_without_provenance` | Your re-runs of 2026-12-06 (`adapters_full_corrected/`, `midrun_full_corrected/`) | EN s42 final and mid-run | no; cross-check only |
 | `superseded` | The original EN s42 evaluations, which scored the **20k-token pilot adapter** (`final_20005_tokens`) and, very likely, the pilot's checkpoint (`checkpoint_6684_tokens`) | EN s42 final and mid-run | no |
@@ -80,7 +80,7 @@ Every evaluation row in the matrix carries a status:
 3. **HI↔BN transfer is asymmetric and weaker than the transfer into EN.**
    - HI-only → BN: 0.082, i.e. 36% of BN-only's own gain.
    - BN-only → HI: 0.156, i.e. 58% of HI-only's own gain.
-   - EN-only → BN (0.122) is larger than HI-only → BN (0.082), although HI and BN are more similar in base-model representation space (CKA 0.65 vs 0.43–0.45).
+   - EN-only → BN (0.122) is larger than HI-only → BN (0.082), although HI and BN are more similar in base-model representation space. Mean linear CKA is 0.65 vs 0.43–0.45; without the base-model outlier dimensions it is 0.67 vs 0.59–0.63 (`reports/phase7/cka_analysis.md`).
    - The HI→BN and BN→HI cells also have the largest seed spread (SD 0.013–0.015).
 4. **Training trajectory: some cross-language gains shrink between mid-run and final.** These are paired differences within the same run, final minus mid-run:
 

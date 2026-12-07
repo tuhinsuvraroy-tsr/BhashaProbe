@@ -1,0 +1,72 @@
+{
+  "created_utc": "2026-12-07T17:13:21.787825+00:00",
+  "elapsed_seconds": 174.4000539779663,
+  "argv": [
+    "scripts/phase7/compute_phase7_cka.py",
+    "--within"
+  ],
+  "representation_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/representations/bn/seed_123",
+  "representation_metadata": {
+    "model_id": "Qwen/Qwen3-4B",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_dtype": "torch.float16",
+    "pooling_dtype": "float32",
+    "pooling": "mean over text tokens (EOS marker excluded)",
+    "format": "Phase 5: [EOS] + text, no truncation (over-length excluded)",
+    "n_examples": 997,
+    "n_hidden_states": 37,
+    "hidden_size": 2560
+  },
+  "representation_artifacts": {
+    "en.npy": {
+      "sha256": "995b44c1e0fa8b6defed3b9b94d5e14cf463a53ea11b47c5815e7a3633277c82"
+    },
+    "hi.npy": {
+      "sha256": "0c70e1bffdef2560637da671d0c590099084e2b5e3894c4eca64a5cc553418b5"
+    },
+    "bn.npy": {
+      "sha256": "191702f124997ebf94b3a3ccf181a856151cb08ac11878024c6b9e75a4551bd4"
+    },
+    "sentences.jsonl": {
+      "sha256": "0fb8939702f55ec7c9b736ba3afee790a4dff350bbbf5bea346c5f72aea214ad"
+    }
+  },
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git": {
+    "commit": "3ef969215e67d51974e69a32cd5d2dd701dd0de1",
+    "phase4_repaired_scripts_uncommitted": false
+  },
+  "artifacts": {
+    "bootstrap_samples.npy": {
+      "sha256": "4a8509cec7c4654ac2c363b7c3e17e9c0e43208fa0515ebb8479fff02979dedf"
+    },
+    "cross_layer_cka_en_bn.npy": {
+      "sha256": "cd37690dfb0acb37b9a80e54be505a1063f90d178f3ff89456ef726c597ae477"
+    },
+    "cross_layer_cka_en_hi.npy": {
+      "sha256": "676575efb445e0c3da519a1853001f3c0f1081cd80789d1eb4d70e95c1bb447e"
+    },
+    "cross_layer_cka_hi_bn.npy": {
+      "sha256": "bcd229772192c167d59f4835a3dd30422f1f52cc1bd400cdc4eade00d9f34419"
+    },
+    "pair_differences.csv": {
+      "sha256": "d0ad173598ba2fd27c1e4dc18b3c50ef8c9a69ba25884f1b06454c909745ff53"
+    },
+    "permutation_null.npy": {
+      "sha256": "c7878b3e64663cd4453b42942e153007d38dabebf1b1eb1e8f1bdfd6414bb4e6"
+    },
+    "same_layer_cka.csv": {
+      "sha256": "5f4a488ea268bccc3308b6defec67c9269f15ba7e1d0b4cab4323663367efa73"
+    },
+    "summary.json": {
+      "sha256": "55e0c220b9e0ddb75f317f432e5e87c5edae7d73000c2c81097308b35194f5be"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Phase 7 Experimental Design
 
-**Status:** designed and implemented as infrastructure. No Phase 7 training has been run. Machine-readable version: [`configs/phase7/experiment_design.yaml`](../../configs/phase7/experiment_design.yaml).
+**Status:** designed and implemented as infrastructure. One lightweight pilot has been run: comparison B, EN-only, seed 42 (§4a). No other Phase 7 training has been run. Machine-readable version: [`configs/phase7/experiment_design.yaml`](../../configs/phase7/experiment_design.yaml).
 
 **Objective.** Separate shared adaptation (format, domain, optimisation) from language-specific cross-lingual transfer in small-budget LoRA fine-tuning of Qwen3-4B on EN/HI/BN, and test whether representation geometry is associated with the language-specific part.
 
@@ -15,7 +15,7 @@ PCGrad is **not** the focus. Phase 6 found its effect to be consistent but ≈0.
 | 3 | At matched per-language exposure (~66.7k tokens), multilingual beats monolingual, i.e. positive transfer; confounded by the learning-rate schedule | same; `reports/phase5/transfer_analysis.md` |
 | 4 | PCGrad: +0.0003–0.0005 BPB, 9/9 cells | `reports/phase6/PHASE6_RESULTS.md` |
 | 5 | EN–HI and EN–BN gradient conflict sits mostly in layer-0 `v_proj`; HI–BN gradients are aligned | `results/phase6/gradients/` |
-| 6 | Base-model CKA: HI–BN (0.65 mean over layers) > EN–HI (0.45) ≈ EN–BN (0.43) | `results/phase4_repaired/cka/flores_dev_n997/summary.json` |
+| 6 | Base-model CKA: HI–BN (0.65 mean over layers) > EN–HI (0.45) ≈ EN–BN (0.43). Without the three outlier hidden dimensions: 0.67 > 0.63 > 0.59, i.e. most of the gap comes from one outlier dimension in English | `results/phase4_repaired/cka/flores_dev_n997/summary.json`; `reports/phase7/cka_analysis.md` §3 |
 | 7 | Adapter-level representation geometry: see `reports/phase7/cka_analysis.md` | `results/phase7/cka/` |
 
 Observation 2 is the central puzzle. A large part of the "transfer" may be adaptation to the shared `[EOS]+sentence` format and the Samanantar domain rather than anything language-specific.
@@ -54,6 +54,41 @@ Observation 2 is the central puzzle. A large part of the "transfer" may be adapt
 
 The Phase 5 mid-run checkpoints (≈66.7k tokens) **must not** be used for B: their learning rate was still at ≈2/3 of peak, with two thirds of the schedule unused. The trainer derives the schedule from `--token-budget`, so B needs no code change.
 
+## 4a. Pilot: comparison B, EN-only, seed 42 (one run)
+
+**Purpose.** Check the full training → evaluation path of `run_phase7_training.py --execute --evaluate` on real data, and get a first look at the schedule confound. Data and design were unambiguous and needed no new download.
+
+**Run:**
+- Unmodified Phase 5 trainer, run with `--token-budget 66667`.
+- 66,667 tokens consumed; the learning rate had decayed to 5.6 × 10⁻⁵ by 50k tokens.
+- Training took 2,003 s and evaluation 1,241 s. Code commit `3ef9692`.
+- Outputs:
+  - adapter: `results/phase7/training/schedule_matched/en/en/seed_42/final_66667_tokens` (SHA-256 `38243165…`);
+  - evaluation: `results/phase7/evaluation/B/en/`;
+  - comparison: `results/phase7/evaluation/B/comparison_1runs.json` (`scripts/phase7/compare_schedule_matched.py`).
+
+**Corpus-BPB gain over base on FLORES devtest.** Brackets: paired document bootstrap, which covers the evaluation sample only.
+
+| Adapter | EN | HI | BN |
+|---|---|---|---|
+| **EN-only, 66,667 tokens, schedule for 66,667 (pilot, seed 42)** | **0.1685** [0.162, 0.176] | 0.1506 | 0.1423 |
+| EN-only Phase 5 mid-run, ≈66.7k tokens, schedule for 200k (seed 42 / mean of 3) | 0.1582 / 0.1575 | 0.1437 / 0.1431 | 0.1213 / 0.1230 |
+| Multi final, 200k tokens, ≈66.7k per language (seed 42 / mean of 3) | 0.1819 / 0.1795 | 0.2548 / 0.2550 | 0.2159 / 0.2161 |
+| EN-only final, 200k tokens (mean of 3) | 0.1978 | 0.1811 | 0.1218 |
+
+**Paired differences** (seed 42):
+
+| Difference | EN | HI | BN |
+|---|---|---|---|
+| Pilot − mid-run | +0.0103 [0.008, 0.013] | +0.0069 | +0.0210 |
+| Multi − pilot | +0.0134 [0.011, 0.016] | — | — |
+
+**Reading (one seed, so no training-level inference):**
+- Matching the schedule raises EN-only's EN gain by about 0.010. That is about half of the 0.022 advantage that Multi showed over the mid-run checkpoint (`reports/phase5/transfer_analysis.md` §3.6).
+- Multi still beats the schedule-matched run on EN by 0.013, and all three Multi seeds (0.177–0.182) are above the pilot.
+- Whether that remainder survives seed variation needs B runs at seeds 123 and 2026 (≈1 h each including evaluation).
+- **Unexpected:** the pilot transfers *more* to BN (0.142) than any final or mid-run EN-only checkpoint of the 200k runs, in any seed (0.117–0.128). This needs replication before it is interpreted.
+
 ## 5. Transfer decomposition
 
 For evaluation language B and training condition A (corpus BPB, FLORES devtest):
@@ -85,7 +120,7 @@ Implementation: `scripts/phase7/transfer_decomposition.py` (registry-driven; tes
 | Comparisons | (i) cross-language CKA within each model; (ii) its change from base; (iii) base vs adapter, same language |
 | Uncertainty | **seed level (primary):** mean, SD, n over training seeds. **Evaluation sample (secondary):** 1,000 FLORES-document bootstrap resamples with the *same* weights for base and adapter (paired) |
 | Null | permutation of sentence correspondence (1,000 permutations, max-T FWER over layers × pairs), via `scripts/phase4_repaired/compute_cka.py` |
-| Outlier-dimension sensitivity | Linear CKA can be dominated by one high-variance hidden dimension. Qwen3-4B has such channels: dimension 4 carries up to 41% of the EN variance at hidden states 17–35, almost all of it from 5 sentences. Rule, applied to the **base model only**: exclude every dimension whose variance share exceeds 5% in any language and hidden state. This gives dimensions 0, 4 and 21 (`scripts/phase7/outlier_dimensions.py` → `results/phase7/cka/outlier_dimensions/flores_dev_n997.json`). Every CKA result is reported with all dimensions (primary) and with these excluded (`compute_phase7_cka.py --exclude-dims 0,4,21`) |
+| Outlier-dimension sensitivity | Linear CKA can be dominated by one high-variance hidden dimension. Qwen3-4B has such channels: dimension 4 carries up to 41% of the EN variance at hidden states 17–33, almost all of it from 5 sentences. Rule, applied to the **base model only**: exclude every dimension whose variance share exceeds 5% in any language and hidden state. This gives dimensions 0, 4 and 21 (`scripts/phase7/outlier_dimensions.py` → `results/phase7/cka/outlier_dimensions/flores_dev_n997.json`). Every CKA result is reported with all dimensions (primary) and with these excluded (`compute_phase7_cka.py --exclude-dims 0,4,21`) |
 
 Sentences and documents are never treated as independent replications of training. With 3 seeds per condition, statements about adapter-induced geometry changes are descriptive. H3/H4 tests use the seed-level `T^specific` against the CKA statistic, with only 6 directed pairs, so they are exploratory.
 
@@ -117,6 +152,7 @@ The total is about 3–4 days of sequential compute on the M4. The GPU runs one 
 | Adapter resolution by metadata | `scripts/phase7/p7_common.py` |
 | Control data builder | `scripts/phase7/build_control_data.py` |
 | Training plan and launcher (dry run by default; `--execute` to train) | `scripts/phase7/run_phase7_training.py`. Uses the unmodified Phase 5 trainer |
+| Comparison-B analysis | `scripts/phase7/compare_schedule_matched.py` |
 | Evaluation | `scripts/phase5/evaluate_transfer.py` (records provenance; refuses to overwrite) |
 | Representations | `scripts/phase7/extract_adapter_representations.py` → `scripts/phase4_repaired/extract_representations.py --adapter-dir` |
 | CKA analysis | `scripts/phase7/compute_phase7_cka.py` (`--exclude-dims` for the outlier-dimension sensitivity analysis) |
@@ -130,7 +166,7 @@ The total is about 3–4 days of sequential compute on the M4. The GPU runs one 
 
 1. **Domain-matched control:** approve downloading one Samanantar language (recommended: Tamil), or decide to rely on the word-shuffled diagnostic control alone.
 2. **Seed count:** confirm 5 seeds (adds ≈2 days of compute) or keep 3 for a first pass.
-3. **Run order (recommended):** B first (schedule-matched, ≈12 h with evaluation; resolves the Phase 5 confound), then the controls, then the extra seeds.
+3. **Run order (recommended):** B first (schedule-matched, ≈12 h with evaluation; resolves the Phase 5 confound), then the controls, then the extra seeds. B EN-only seed 42 is already done (pilot, §4a). The pilot took 0.56 h of training, against the 0.53 h estimate, plus 0.34 h of evaluation. The next runs are B EN-only seeds 123 and 2026, then B HI-only and BN-only.
 
 Example commands (dry run by default):
 

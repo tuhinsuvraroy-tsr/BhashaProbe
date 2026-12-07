@@ -48,9 +48,14 @@ Exact numbers and source paths are in `experimental_log.md`.
 - Every Phase 5 condition improved every language relative to the base model.
 - HI-only and BN-only training improved English by about three quarters as much as EN-only training did.
 - At matched per-language exposure, multilingual training beat monolingual training, i.e. positive transfer. This comparison is confounded by the learning-rate schedule.
+- A one-seed pilot re-trained EN-only on 66,667 tokens with a schedule matched to that budget. It improved English by 0.010 more than the confounded mid-run checkpoint, about half of multilingual training's apparent advantage. Multilingual still led by 0.013 on English. This needs more seeds.
 - At the trained multilingual adapter, EN–HI and EN–BN gradients conflicted (cosine about −0.5) while HI–BN aligned (about +0.44). The conflict was concentrated in layer-0 `v_proj`.
 - PCGrad versus an identical control: lower BPB in 9 of 9 seed-language cells, by 0.0003–0.0005 (about 0.05%).
-- In the base model, HI–BN representations are more similar (mean linear CKA 0.65) than EN–HI (0.45) or EN–BN (0.43).
+- In the base model, HI–BN representations are more similar (mean linear CKA 0.65) than EN–HI (0.45) or EN–BN (0.43). Most of this gap comes from one outlier hidden dimension that dominates the English representations at hidden states 17–33. Excluding the three base-model outlier dimensions leaves HI–BN 0.67, EN–HI 0.63 and EN–BN 0.59.
+- **Fine-tuning changes cross-language representation geometry only slightly** (12 adapters, 3 seeds; outlier dimensions excluded):
+  - band-averaged changes are at most 0.05, with seed SDs ≤ 0.005;
+  - cross-language CKA falls slightly in the early layers and rises in the middle layers.
+- **The largest change is at the final hidden state.** HI-only and BN-only training lower HI–BN similarity there by 0.25–0.30; multilingual training raises it by 0.08. This is an association, not a tested explanation of the weak HI↔BN transfer.
 
 ## Known Limitations
 

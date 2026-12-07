@@ -1,0 +1,16 @@
+{
+  "phase": 7,
+  "comparison": "B",
+  "condition": "en",
+  "seed": 42,
+  "trainer_slot": "en",
+  "token_budget": 66667,
+  "data_dir": "data/processed/phase5",
+  "train_file_sha256": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c",
+  "git_commit": "3ef969215e67d51974e69a32cd5d2dd701dd0de1",
+  "elapsed_seconds": 2067.619781970978,
+  "final_adapters": [
+    "results/phase7/training/schedule_matched/en/en/seed_42/final_66667_tokens"
+  ],
+  "peak_memory": "not measured"
+}

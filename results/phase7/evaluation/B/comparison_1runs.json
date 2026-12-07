@@ -1,0 +1,135 @@
+{
+  "definition": "For every evaluated comparison-B run (results/phase7/evaluation/B/<lang>/\n<lang>_seed<seed>_final_summary.json) this computes, on FLORES-200 devtest\n(corpus BPB, positive = improvement):",
+  "n_runs": 1,
+  "runs": [
+    {
+      "condition": "en",
+      "seed": 42,
+      "summary": "results/phase7/evaluation/B/en/en_seed42_final_summary.json",
+      "adapter_dir": "results/phase7/training/schedule_matched/en/en/seed_42/final_66667_tokens",
+      "adapter_sha256": "38243165dbbf6dea74abcf64ba5a4f7a7c83b5b5c7636a0eb8a31fcc250f0f63",
+      "tokens_consumed": 66667,
+      "languages": {
+        "en": {
+          "gain_vs_base": 0.1685323060530175,
+          "gain_vs_base_ci95": [
+            0.16185345860728007,
+            0.17559669508255252
+          ],
+          "minus_phase5_midrun": 0.010325744928425973,
+          "minus_phase5_midrun_ci95": [
+            0.007510340119759796,
+            0.013023894830176247
+          ],
+          "multi_minus_b": 0.013365756105504722,
+          "multi_minus_b_ci95": [
+            0.010844183715571717,
+            0.015992454207438413
+          ],
+          "references": {
+            "phase5_midrun": "results/phase5/evaluation/corrected_provenance/en_seed42_midrun_en_per_example.jsonl",
+            "phase5_multi_final": "results/phase5/evaluation/adapters_full/multi_seed42_final_en_per_example.jsonl"
+          }
+        },
+        "hi": {
+          "gain_vs_base": 0.15061606260530314,
+          "gain_vs_base_ci95": [
+            0.1462616126814103,
+            0.15522627932025357
+          ],
+          "minus_phase5_midrun": 0.006889930132762845,
+          "minus_phase5_midrun_ci95": [
+            0.004544458202552015,
+            0.009272681750802448
+          ],
+          "multi_minus_b": 0.10422941585348566,
+          "multi_minus_b_ci95": [
+            0.10101517389774758,
+            0.10747596459414639
+          ],
+          "references": {
+            "phase5_midrun": "results/phase5/evaluation/corrected_provenance/en_seed42_midrun_hi_per_example.jsonl",
+            "phase5_multi_final": "results/phase5/evaluation/adapters_full/multi_seed42_final_hi_per_example.jsonl"
+          }
+        },
+        "bn": {
+          "gain_vs_base": 0.1423219911494189,
+          "gain_vs_base_ci95": [
+            0.1379717738757085,
+            0.14630755760133904
+          ],
+          "minus_phase5_midrun": 0.020982602717795396,
+          "minus_phase5_midrun_ci95": [
+            0.01872539142262352,
+            0.023436694423489272
+          ],
+          "multi_minus_b": 0.07358928139559584,
+          "multi_minus_b_ci95": [
+            0.07123269957338056,
+            0.0760426880750866
+          ],
+          "references": {
+            "phase5_midrun": "results/phase5/evaluation/corrected_provenance/en_seed42_midrun_bn_per_example.jsonl",
+            "phase5_multi_final": "results/phase5/evaluation/adapters_full/multi_seed42_final_bn_per_example.jsonl"
+          }
+        }
+      }
+    }
+  ],
+  "across_seeds": {
+    "en": {
+      "en": {
+        "gain_vs_base": {
+          "n_seeds": 1,
+          "value": 0.1685323060530175,
+          "note": "single seed: no training-level inference"
+        },
+        "minus_phase5_midrun": {
+          "n_seeds": 1,
+          "value": 0.010325744928425973,
+          "note": "single seed: no training-level inference"
+        },
+        "multi_minus_b": {
+          "n_seeds": 1,
+          "value": 0.013365756105504722,
+          "note": "single seed: no training-level inference"
+        }
+      },
+      "hi": {
+        "gain_vs_base": {
+          "n_seeds": 1,
+          "value": 0.15061606260530314,
+          "note": "single seed: no training-level inference"
+        },
+        "minus_phase5_midrun": {
+          "n_seeds": 1,
+          "value": 0.006889930132762845,
+          "note": "single seed: no training-level inference"
+        },
+        "multi_minus_b": {
+          "n_seeds": 1,
+          "value": 0.10422941585348566,
+          "note": "single seed: no training-level inference"
+        }
+      },
+      "bn": {
+        "gain_vs_base": {
+          "n_seeds": 1,
+          "value": 0.1423219911494189,
+          "note": "single seed: no training-level inference"
+        },
+        "minus_phase5_midrun": {
+          "n_seeds": 1,
+          "value": 0.020982602717795396,
+          "note": "single seed: no training-level inference"
+        },
+        "multi_minus_b": {
+          "n_seeds": 1,
+          "value": 0.07358928139559584,
+          "note": "single seed: no training-level inference"
+        }
+      }
+    }
+  },
+  "uncertainty": "document-bootstrap CIs = evaluation sample only; seed is the unit of inference"
+}
