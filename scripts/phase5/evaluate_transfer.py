@@ -63,6 +63,49 @@ def score(model, tokenizer, text, device, max_length):
     return {"nll_nats":nll, "predicted_tokens":n, "utf8_bytes":nbytes,
             "bpb":nll/(math.log(2)*max(nbytes,1))}
 
+def score_extended(model, tokenizer, text, device, max_length):
+    """score() plus diagnostics, from the SAME forward call as score().
+
+    ``nll_nats`` is computed exactly as in score() (out.loss * n of an identical
+    call), so corpus BPB is unchanged.  Added per example: the NLL of the first
+    predicted text token (the token predicted from the [EOS] marker alone), the
+    UTF-8 bytes covered by that token (from the tokenizer offset mapping), the
+    untruncated text-token count and a truncation flag.
+    """
+    enc = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
+    text_ids = list(enc["input_ids"])
+    if text_ids != tokenizer.encode(text, add_special_tokens=False):
+        raise RuntimeError("offset-mapping tokenization differs from encode(); refusing to score")
+    ids = [tokenizer.eos_token_id] + text_ids[:max_length-1]
+    if len(ids) < 2: return None
+    x = torch.tensor([ids], dtype=torch.long, device=device)
+    with torch.no_grad():
+        out = model(input_ids=x, attention_mask=torch.ones_like(x), labels=x)
+        first = float(-torch.log_softmax(out.logits[0, 0].float(), dim=-1)[ids[1]].cpu())
+    n = len(ids)-1
+    nll = float(out.loss.detach().float().cpu())*n
+    nbytes = len(text.encode("utf-8"))
+    first_end = enc["offset_mapping"][0][1]
+    return {"nll_nats":nll, "predicted_tokens":n, "utf8_bytes":nbytes,
+            "bpb":nll/(math.log(2)*max(nbytes,1)),
+            "first_token_nll_nats": first, "first_token_utf8_bytes": len(text[:first_end].encode("utf-8")),
+            "text_tokens": len(text_ids), "truncated": len(text_ids) > max_length-1}
+
+
+def extended_summary(scored):
+    """Diagnostics aggregated over a language (only for score_extended records)."""
+    nll = sum(x["nll_nats"] for x in scored)
+    first = sum(x["first_token_nll_nats"] for x in scored)
+    nbytes = sum(x["utf8_bytes"] for x in scored)
+    fbytes = sum(x["first_token_utf8_bytes"] for x in scored)
+    toks = sum(x["predicted_tokens"] for x in scored)
+    return {"first_token_nll_total": first, "first_token_utf8_bytes_total": fbytes,
+            "bits_per_byte_excluding_first_token": (nll - first) / (math.log(2) * max(nbytes - fbytes, 1)),
+            "mean_nll_per_token_excluding_first": (nll - first) / max(toks - len(scored), 1),
+            "mean_first_token_nll": first / max(len(scored), 1),
+            "truncated_examples": int(sum(bool(x["truncated"]) for x in scored))}
+
+
 def bootstrap_ci(values, seed=42, reps=5000):
     a = np.asarray(values, dtype=np.float64)
     rng = np.random.default_rng(seed)
@@ -257,6 +300,9 @@ def main(argv=None):
                     help="Required number of scored examples per language (ignored with --limit).")
     ap.add_argument("--dry-run", action="store_true",
                     help="Check inputs, provenance and output paths; load no model, write nothing.")
+    ap.add_argument("--extended", action="store_true",
+                    help="Use score_extended (first-token diagnostic, truncation flags), verify that every "
+                         "saved LoRA tensor was loaded, and check tokenizer consistency.  Primary NLL unchanged.")
     args = ap.parse_args(argv)
 
     if args.condition != "base" and args.adapter_dir is None:
@@ -288,7 +334,8 @@ def main(argv=None):
               "limit": args.limit, "expected_n": expected, "eval_dir": _relative(args.eval_dir),
               "eval_data_sha256": {lang: sha256_file(args.eval_dir / f"{lang}.jsonl") for lang in LANGS},
               "base_results_dir": _relative(args.base_results_dir) if args.base_results_dir else None,
-              "scorer": "scripts/phase5/evaluate_transfer.py:score",
+              "scorer": ("scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)"
+                         if args.extended else "scripts/phase5/evaluate_transfer.py:score"),
               "score_source_sha256": SCORE_SOURCE_SHA256,
               "objective": "[EOS] + text; every text token scored; no terminal EOS"}
     print(json.dumps({"label": label, "outputs": [str(p) for p in outputs],
@@ -305,7 +352,22 @@ def main(argv=None):
     model = AutoModelForCausalLM.from_pretrained(
         args.model_id, revision=args.revision, torch_dtype=dtype, low_cpu_mem_usage=True
     ).to(device)
-    if args.adapter_dir:
+    load_check, tokenizer_check = None, None
+    if args.adapter_dir and args.extended:
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "scripts/phase4_repaired"))
+        from extract_representations import load_adapter_verified
+        model, load_check = load_adapter_verified(model, args.adapter_dir)
+        import hashlib as _hl
+        base_tok = _hl.sha256(tokenizer.backend_tokenizer.to_str().encode()).hexdigest()
+        tokenizer_check = {"base_tokenizer_sha256": base_tok}
+        if (Path(args.adapter_dir) / "tokenizer.json").is_file():
+            ad_tok = AutoTokenizer.from_pretrained(args.adapter_dir)
+            tokenizer_check["adapter_tokenizer_sha256"] = _hl.sha256(ad_tok.backend_tokenizer.to_str().encode()).hexdigest()
+            tokenizer_check["identical"] = tokenizer_check["adapter_tokenizer_sha256"] == base_tok
+            if not tokenizer_check["identical"]:
+                raise EvaluationIntegrityError("Adapter tokenizer differs from the base tokenizer.")
+    elif args.adapter_dir:
         model = PeftModel.from_pretrained(model, args.adapter_dir)
     model.eval()
 
@@ -319,12 +381,16 @@ def main(argv=None):
                "run_label": label, "adapter": provenance, "evaluation_config": config,
                "environment": {"python": platform.python_version(), "torch": torch.__version__,
                                "transformers": transformers.__version__, "peft": peft.__version__},
-               "git_commit": commit, "languages":{}}
+               "git_commit": commit, "adapter_load_check": load_check,
+               "tokenizer_check": tokenizer_check, "languages":{}}
     contents = {}
     for lang in LANGS:
-        scorer = lambda text: score(model, tokenizer, text, device, args.max_length)
+        fn = score_extended if args.extended else score
+        scorer = lambda text: fn(model, tokenizer, text, device, args.max_length)
         scored = score_rows(rows[lang], scorer, lang, expected_n=expected)
         result = corpus_summary(scored)
+        if args.extended:
+            result.update(extended_summary(scored))
         if base_rows is not None:
             result.update(base_comparison(align_with_base(scored, base_rows[lang], lang), args.seed))
         summary["languages"][lang] = result

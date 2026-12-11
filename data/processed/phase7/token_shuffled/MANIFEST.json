@@ -1,0 +1,68 @@
+{
+  "control": "token_shuffled",
+  "shuffle_seed": 20261211,
+  "tokenizer": "Qwen/Qwen3-4B",
+  "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "max_length": 512,
+  "source_dir": "data/processed/phase5",
+  "description": "For every sentence of the Phase 5 training and validation splits (EN, HI, BN):\n  1. tokenize with the pinned Qwen3-4B tokenizer exactly as Phase 5 training\n     does (``tokenizer.encode(text, add_special_tokens=False)``), apply the\n     Phase 5 length limit (511 text tokens after the [EOS] marker) FIRST;\n  2. permute the token ids within that sentence with a deterministic RNG\n     (seed derived from the shuffle seed, language, split, position and\n     source id);\n  3. store the permuted ids.  The trainer adds the [EOS] marker in front, so\n     the sentence boundary and the Phase 5 objective are unchanged.",
+  "files": {
+    "train/en.jsonl": "df082b3a0cdde6d017419375f84710a7722264b2ca63e24496ecd73ac45d1baa",
+    "train/hi.jsonl": "66ef0fb2fc2ed9bb60f0ab7174537b972d30e4798ffd45d30517641adee8d37a",
+    "train/bn.jsonl": "fce97191c4f54d6f46f8a948b93b66f4bfffe7583450a118024f0418bcf7379d",
+    "validation/en.jsonl": "75d934830db09b7b0ab6898dfda0c582f87b51d4a52d726e4b58f7f30d6fa8a9",
+    "validation/hi.jsonl": "3d9d3a9b16aede285d00063342a7f4aaaedb85e13b9b8a2fba2aabb8d3a83253",
+    "validation/bn.jsonl": "aaa89513e08f6aa31ce22caefc2c5834378ccaa1bcf7a1ed5716a3fa0809e557"
+  },
+  "stats": {
+    "train_en": {
+      "sentences": 15929,
+      "tokens": 296118,
+      "truncated": 0,
+      "unchanged_order": 155,
+      "length_le_1": 0,
+      "source_sha256": "ee6a5315f1f01259a0589afe8c4822726f4845e9ab22984942645eef8d12031c"
+    },
+    "train_hi": {
+      "sentences": 7986,
+      "tokens": 680985,
+      "truncated": 15,
+      "unchanged_order": 0,
+      "length_le_1": 0,
+      "source_sha256": "f550c2648723a2e1990707cf26c6ff91e47668b1373193ef74cf2fccc768c5e2"
+    },
+    "train_bn": {
+      "sentences": 8009,
+      "tokens": 551577,
+      "truncated": 15,
+      "unchanged_order": 0,
+      "length_le_1": 0,
+      "source_sha256": "acf58140efc551b19af19edc450bd4d489c580f51166749aed03cc3d5d827d04"
+    },
+    "validation_en": {
+      "sentences": 1942,
+      "tokens": 35857,
+      "truncated": 0,
+      "unchanged_order": 24,
+      "length_le_1": 0,
+      "source_sha256": "39a66a8483ee5dbfc0d11b8f293d3e77fcfd31b7891d959ce11f47dd86ba8629"
+    },
+    "validation_hi": {
+      "sentences": 989,
+      "tokens": 83908,
+      "truncated": 3,
+      "unchanged_order": 0,
+      "length_le_1": 0,
+      "source_sha256": "bb5a7fe13ee6a55156d9554d9091b0b01a9d1f5e0d9e29889c3dd492e377e6e0"
+    },
+    "validation_bn": {
+      "sentences": 963,
+      "tokens": 67990,
+      "truncated": 0,
+      "unchanged_order": 0,
+      "length_le_1": 0,
+      "source_sha256": "6c3fdde4efe7d845bb272ee1444e60684a416590a890e287125e1aad2863939c"
+    }
+  },
+  "format": "one JSON object per line: position, source_id, input_ids (permuted text-token ids, no [EOS]), n_tokens"
+}
