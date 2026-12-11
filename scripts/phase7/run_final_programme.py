@@ -253,6 +253,13 @@ def verify_eval_base():
     return ok, "ok" if ok else "incomplete"
 
 
+def safe_verify(job):
+    try:
+        return job["verify"]()
+    except (FileNotFoundError, KeyError, json.JSONDecodeError) as exc:
+        return False, f"not verifiable yet: {type(exc).__name__}: {exc}"
+
+
 def preserve_partial(run_dir):
     run_dir = Path(run_dir)
     partial = run_dir.with_name(run_dir.name + ".partial")
@@ -288,7 +295,7 @@ def main(argv=None):
     jobs = build_jobs()
     if args.list:
         for j in jobs:
-            ok, why = j["verify"]()
+            ok, why = safe_verify(j)
             print(f"{j['block']:3s} {j['id']:28s} {'DONE' if ok else 'todo'}  {why}")
         return 0
     env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1")
@@ -297,13 +304,13 @@ def main(argv=None):
     for j in jobs:
         if args.only and j["block"] not in args.only:
             continue
-        ok, why = j["verify"]()
+        ok, why = safe_verify(j)
         if ok:
             status[j["id"]] = "done"
             log({"event": "skip_verified", "job": j["id"]})
             continue
         bad = [d for d in j["deps"] if status.get(d) == "failed" or (status.get(d) is None and not
-               next(x for x in jobs if x["id"] == d)["verify"]()[0])]
+               safe_verify(next(x for x in jobs if x["id"] == d))[0])]
         if bad:
             status[j["id"]] = "failed"
             log({"event": "skip_dependency", "job": j["id"], "missing": bad})
@@ -324,7 +331,7 @@ def main(argv=None):
             logfile.parent.mkdir(parents=True, exist_ok=True)
             with open(logfile, "w") as lf:
                 rc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=lf, stderr=subprocess.STDOUT).returncode
-            ok, why = j["verify"]()
+            ok, why = safe_verify(j)
             log({"event": "finish", "job": j["id"], "attempt": attempt + 1, "returncode": rc,
                  "verified": ok, "verification": why, "seconds": round(time.time() - t0, 1),
                  "log": str(logfile.relative_to(ROOT))})

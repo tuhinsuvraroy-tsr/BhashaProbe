@@ -1,0 +1,389 @@
+{
+  "source": "results/phase6/gradients",
+  "checks": {
+    "artifact_hash:gradients_seed42_subset0.npz": {
+      "pass": true,
+      "detail": null
+    },
+    "artifact_hash:gradients_seed42_subset1.npz": {
+      "pass": true,
+      "detail": null
+    },
+    "artifact_hash:gradients_seed42_subset2.npz": {
+      "pass": true,
+      "detail": null
+    },
+    "artifact_hash:gradient_metrics.csv": {
+      "pass": true,
+      "detail": null
+    },
+    "artifact_hash:layerwise_gradient_metrics.csv": {
+      "pass": true,
+      "detail": null
+    },
+    "artifact_hash:gradient_summary.json": {
+      "pass": true,
+      "detail": null
+    },
+    "adapter_hash_matches_disk": {
+      "pass": true,
+      "detail": "results/phase5/multi/seed_42/final_200093_tokens"
+    },
+    "model_revision": {
+      "pass": true,
+      "detail": null
+    },
+    "eval_mode_no_optimizer": {
+      "pass": true,
+      "detail": null
+    },
+    "base_weights_unchanged": {
+      "pass": true,
+      "detail": null
+    },
+    "param_names_equal_adapter_tensors": {
+      "pass": true,
+      "detail": "144 tensors"
+    },
+    "total_values": {
+      "pass": true,
+      "detail": 2949120
+    },
+    "subset0_tokens_8192": {
+      "pass": true,
+      "detail": [
+        8192,
+        8192,
+        8192
+      ]
+    },
+    "subset0_en_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_en_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_en_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_hi_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_hi_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_hi_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_bn_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_bn_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset0_bn_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_same_param_order": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_tokens_8192": {
+      "pass": true,
+      "detail": [
+        8192,
+        8192,
+        8192
+      ]
+    },
+    "subset1_en_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_en_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_en_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_hi_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_hi_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_hi_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_bn_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_bn_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset1_bn_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_same_param_order": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_tokens_8192": {
+      "pass": true,
+      "detail": [
+        8192,
+        8192,
+        8192
+      ]
+    },
+    "subset2_en_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_en_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_en_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_hi_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_hi_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_hi_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_bn_finite": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_bn_loraA_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "subset2_bn_loraB_nonzero": {
+      "pass": true,
+      "detail": null
+    },
+    "en_subsets_disjoint": {
+      "pass": true,
+      "detail": 0
+    },
+    "hi_subsets_disjoint": {
+      "pass": true,
+      "detail": 0
+    },
+    "bn_subsets_disjoint": {
+      "pass": true,
+      "detail": 0
+    },
+    "stored_cosines_reproduce": {
+      "pass": true,
+      "detail": 0.0
+    }
+  },
+  "all_pass": true,
+  "decision_phase4_repaired_gradients": "The stored Phase 6A gradients pass every check: they are real-model per-language LoRA gradients of the Phase 5 objective, in a fixed parameter order, finite, with non-zero LoRA-A and LoRA-B blocks, from three disjoint 8,192-token subsets per language at a hash-verified adapter. Re-running the Phase 4-repaired gradient extractor would measure the same quantity with the same code path, so it is not run (justified as unnecessary; see FINAL_PROGRAMME_ANALYSIS_PLAN.md section 5).",
+  "pair_metrics_6A": {
+    "en_hi": {
+      "cos_all": {
+        "mean": -0.512156730637325,
+        "min": -0.5761586309765205,
+        "max": -0.4741749631511447
+      },
+      "cos_without_layer0": {
+        "mean": -0.06560417140232981,
+        "min": -0.07442050722765566,
+        "max": -0.05529847285404804
+      },
+      "cos_layer0_vproj": {
+        "mean": -0.7376487886743838,
+        "min": -0.7680536597951367,
+        "max": -0.7193580080179628
+      },
+      "norm_ratio_a_over_b": {
+        "mean": 2.118816524599479,
+        "min": 1.616257779294567,
+        "max": 2.5474583651672167
+      }
+    },
+    "en_bn": {
+      "cos_all": {
+        "mean": -0.44355183344111354,
+        "min": -0.49166554643617366,
+        "max": -0.4145663392621376
+      },
+      "cos_without_layer0": {
+        "mean": -0.062494906128842294,
+        "min": -0.07185922159990275,
+        "max": -0.05730831686934298
+      },
+      "cos_layer0_vproj": {
+        "mean": -0.6436413416882342,
+        "min": -0.7156160691778229,
+        "max": -0.5986435771324621
+      },
+      "norm_ratio_a_over_b": {
+        "mean": 2.2297072531422404,
+        "min": 2.051852560409599,
+        "max": 2.44800332609518
+      }
+    },
+    "hi_bn": {
+      "cos_all": {
+        "mean": 0.44068781860278716,
+        "min": 0.4017014466647334,
+        "max": 0.4813404842744255
+      },
+      "cos_without_layer0": {
+        "mean": 0.0936537295730034,
+        "min": 0.058291744386915076,
+        "max": 0.12141542800444066
+      },
+      "cos_layer0_vproj": {
+        "mean": 0.7050030434633411,
+        "min": 0.6630385257542774,
+        "max": 0.7319014446141775
+      },
+      "norm_ratio_a_over_b": {
+        "mean": 1.0837459340594413,
+        "min": 0.9357510278986931,
+        "max": 1.3545276632032492
+      }
+    }
+  },
+  "layer0_vproj_share_of_squared_norm": {
+    "en": {
+      "mean": 0.773657234697639,
+      "min": 0.7604377575377192,
+      "max": 0.7847298615675883,
+      "norm_mean": 0.6122330773754766
+    },
+    "hi": {
+      "mean": 0.5782186721700745,
+      "min": 0.500394186315652,
+      "max": 0.6960712709848923,
+      "norm_mean": 0.29496395343860604
+    },
+    "bn": {
+      "mean": 0.5647054600209237,
+      "min": 0.5441843645216697,
+      "max": 0.5986367442623434,
+      "norm_mean": 0.274744614383237
+    }
+  },
+  "negative_cosine_6B_control": {
+    "en_hi": {
+      "n_updates": 287,
+      "negative": 177,
+      "first10_mean_cos": {
+        "per_seed": [
+          0.41817969131273947,
+          0.41628889660060275,
+          0.44267314428600935
+        ],
+        "mean": 0.4257139107331172
+      },
+      "last10_mean_cos": {
+        "per_seed": [
+          -0.14307553566457787,
+          -0.12296465826793142,
+          -0.08835552188701155
+        ],
+        "mean": -0.11813190527317362
+      },
+      "mean_cos": {
+        "per_seed": [
+          0.021886625197148565,
+          0.022169194333029357,
+          0.029195054108294687
+        ],
+        "mean": 0.024416957879490872
+      },
+      "negative_fraction": 0.6167247386759582
+    },
+    "en_bn": {
+      "n_updates": 287,
+      "negative": 170,
+      "first10_mean_cos": {
+        "per_seed": [
+          0.45050110816277444,
+          0.4566910892142718,
+          0.4555213433992485
+        ],
+        "mean": 0.45423784692543157
+      },
+      "last10_mean_cos": {
+        "per_seed": [
+          -0.0717868615445563,
+          -0.07983733997074369,
+          -0.07484369658366191
+        ],
+        "mean": -0.07548929936632064
+      },
+      "mean_cos": {
+        "per_seed": [
+          0.028442460812439528,
+          0.03806097593888321,
+          0.038419600607325056
+        ],
+        "mean": 0.03497434578621594
+      },
+      "negative_fraction": 0.5923344947735192
+    },
+    "hi_bn": {
+      "n_updates": 287,
+      "negative": 27,
+      "first10_mean_cos": {
+        "per_seed": [
+          0.5353229253928978,
+          0.5616897179306612,
+          0.5651987160533629
+        ],
+        "mean": 0.5540704531256407
+      },
+      "last10_mean_cos": {
+        "per_seed": [
+          0.07146746399819334,
+          0.04366002273954459,
+          0.054302722475770435
+        ],
+        "mean": 0.05647673640450279
+      },
+      "mean_cos": {
+        "per_seed": [
+          0.15116954302675137,
+          0.13455907888439858,
+          0.14386497437016396
+        ],
+        "mean": 0.14319786542710464
+      },
+      "negative_fraction": 0.09407665505226481
+    }
+  },
+  "note": "Gradient cosine (parameter-update directions), representation CKA and transfer are different objects; their juxtaposition is descriptive."
+}
