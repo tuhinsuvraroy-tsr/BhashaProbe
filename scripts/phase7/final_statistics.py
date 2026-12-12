@@ -62,9 +62,14 @@ def corpus(rows, exclude_first=False):
 
 
 def holm_family(rows, key="p_two_sided"):
-    adj = st.holm([r[key] for r in rows])
-    for r, a in zip(rows, adj):
+    # Rows without a p-value occur only under --allow-missing (a condition with
+    # fewer than two seeds); they are left out of the family and marked.
+    usable = [r for r in rows if r.get(key) is not None]
+    adj = st.holm([r[key] for r in usable])
+    for r, a in zip(usable, adj):
         r["p_holm"] = a
+    for r in rows:
+        r.setdefault("p_holm", None)
     return rows
 
 
@@ -144,7 +149,8 @@ def main(argv=None):
     def paired(a, b, label, key="T"):
         common = sorted(set(a) & set(b))
         diffs = [a[s] - b[s] for s in common]
-        res = st.seed_stats(diffs) if len(diffs) > 1 else {"n_seeds": len(diffs), "per_seed": diffs}
+        res = st.seed_stats(diffs) if len(diffs) > 1 else {
+            "n_seeds": len(diffs), "per_seed": diffs, "mean": float(diffs[0]) if diffs else None}
         return {"comparison": label, "seeds": common, **res}
 
     tests = {}
@@ -214,10 +220,9 @@ def main(argv=None):
     robust["leave_one_seed_out_means"] = loso
     subsets = {"phase5_seeds_42_123_2026": (42, 123, 2026), "new_seeds_7_3407": (7, 3407)}
     robust["seed_subsets"] = {
-        name: {"E2": {l: paired(tvals("B", "multi", l, seeds=ss), tvals("A", l, l, seeds=ss), "").get("mean",
-                      float(np.mean(paired(tvals("B", "multi", l, seeds=ss), tvals("A", l, l, seeds=ss), "")["per_seed"])))
+        name: {"E2": {l: paired(tvals("B", "multi", l, seeds=ss), tvals("A", l, l, seeds=ss), "")["mean"]
                       for l in LANGS},
-               "E3": {l: float(np.mean(paired(tvals("B", "multi", l, seeds=ss), tvals("C", "shuffled_multi", l, seeds=ss), "")["per_seed"]))
+               "E3": {l: paired(tvals("B", "multi", l, seeds=ss), tvals("C", "shuffled_multi", l, seeds=ss), "")["mean"]
                       for l in LANGS}}
         for name, ss in subsets.items()}
 
