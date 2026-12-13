@@ -1,0 +1,124 @@
+{
+  "condition": "shuffled_multi",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "max_length": 512,
+  "token_budget_requested": 200000,
+  "tokens_consumed": 200093,
+  "tokens_by_language": {
+    "en": 66630,
+    "hi": 66699,
+    "bn": 66764
+  },
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "all_layers": true
+  },
+  "learning_rate": 0.0002,
+  "tokens_per_update": 2048,
+  "experiment": "C_token_shuffled_control",
+  "run_id": "p7C_shufmulti_s42",
+  "languages": [
+    "en",
+    "hi",
+    "bn"
+  ],
+  "data_kind": "token_ids",
+  "data_dir": "data/processed/phase7/token_shuffled",
+  "data_sha256": {
+    "data/processed/phase7/token_shuffled/train/en.jsonl": "df082b3a0cdde6d017419375f84710a7722264b2ca63e24496ecd73ac45d1baa",
+    "data/processed/phase7/token_shuffled/validation/en.jsonl": "75d934830db09b7b0ab6898dfda0c582f87b51d4a52d726e4b58f7f30d6fa8a9",
+    "data/processed/phase7/token_shuffled/train/hi.jsonl": "66ef0fb2fc2ed9bb60f0ab7174537b972d30e4798ffd45d30517641adee8d37a",
+    "data/processed/phase7/token_shuffled/validation/hi.jsonl": "3d9d3a9b16aede285d00063342a7f4aaaedb85e13b9b8a2fba2aabb8d3a83253",
+    "data/processed/phase7/token_shuffled/train/bn.jsonl": "fce97191c4f54d6f46f8a948b93b66f4bfffe7583450a118024f0418bcf7379d",
+    "data/processed/phase7/token_shuffled/validation/bn.jsonl": "aaa89513e08f6aa31ce22caefc2c5834378ccaa1bcf7a1ed5716a3fa0809e557"
+  },
+  "token_stats": {
+    "train_en": {
+      "examples": 15929,
+      "truncated_examples": 0,
+      "predicted_tokens": 296118
+    },
+    "validation_en": {
+      "examples": 1942,
+      "truncated_examples": 0,
+      "predicted_tokens": 35857
+    },
+    "train_hi": {
+      "examples": 7986,
+      "truncated_examples": 0,
+      "predicted_tokens": 680985
+    },
+    "validation_hi": {
+      "examples": 989,
+      "truncated_examples": 0,
+      "predicted_tokens": 83908
+    },
+    "train_bn": {
+      "examples": 8009,
+      "truncated_examples": 0,
+      "predicted_tokens": 551577
+    },
+    "validation_bn": {
+      "examples": 963,
+      "truncated_examples": 0,
+      "predicted_tokens": 67990
+    }
+  },
+  "stream_seeds": {
+    "en": 42,
+    "hi": 1051,
+    "bn": 2060
+  },
+  "stream_offsets": "multi",
+  "update_rule": "phase5",
+  "num_updates_target": null,
+  "optimizer_updates": 95,
+  "schedule": {
+    "type": "Phase 5 LambdaLR linear warm-up + linear decay",
+    "schedule_total_updates": 98,
+    "warmup_updates": 2
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "clip_grad_norm": 1.0
+  },
+  "gradient_averaging": "sum over examples of n_i * mean NLL_i, divided by the tokens in the update",
+  "trainable_parameters": 2949120,
+  "initial_lora_sha256": "95074bf3732ee7eda66b1948ce8ea5ecdc622543f975e25e351aec8cc8d00887",
+  "initial_lora_sha256_phase6_format": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+  "final_lora_sha256": "e960d4ece1cdd488a80a1796e6b238f0dcc4fe8997244dded6b528b7c10a6f75",
+  "train_seconds": 5471.3197700977325,
+  "started_utc": "2026-12-12T06:53:02.817917+00:00",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3"
+  },
+  "git": {
+    "commit": "514ae0b2b279d568a6ebf3b28c42a5489949c5cd",
+    "code_uncommitted": false,
+    "uncommitted_files": []
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "condition": "bn",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "p7A_bn_s42",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/schedule_matched/p7A_bn_s42/final_66764_tokens",
+    "adapter_dir_relative": "results/phase7/schedule_matched/p7A_bn_s42/final_66764_tokens",
+    "adapter_model_sha256": "0f3908d00bcf9492c847953ce7ec4ba280503bfeb34d9ede5f379f41cdbd15bb",
+    "adapter_config_sha256": "0067fa2f960b1ad65709adca19e89aa4ddff568cb562f922e8683e3dc605646b",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "q_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "bn",
+      "seed": 42,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 66764,
+      "token_budget_requested": 66667,
+      "tokens_by_language": {
+        "bn": 66764
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "a3aa650c2b82c11d0e2a1cf2159c46de70648af58f1b794a17a2ca7dd0baacad"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase7/evaluation/base_extended",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "7ee9941d2a92af64cb89216becd158009ebc82ea",
+  "adapter_load_check": {
+    "tensors_loaded": 144,
+    "max_abs_diff_vs_file": 0.0
+  },
+  "tokenizer_check": {
+    "base_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "adapter_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "identical": true
+  },
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 97805.28668498993,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.5409755868719426,
+      "perplexity": 34.50056107235699,
+      "bits_per_byte": 1.0681867889501448,
+      "first_token_nll_total": 11253.180322647095,
+      "first_token_utf8_bytes_total": 3715,
+      "bits_per_byte_excluding_first_token": 0.9726384326921126,
+      "mean_nll_per_token_excluding_first": 3.252738034587652,
+      "mean_first_token_nll": 11.119743401825193,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.1473809234885517,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": 0.15507908268076795,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.1495292232296529,
+        0.16065233132348516
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.991106719367589
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 168715.45329016447,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.3834692072239216,
+      "perplexity": 3.988715332383174,
+      "bits_per_byte": 0.7213430452358063,
+      "first_token_nll_total": 12644.218625068665,
+      "first_token_utf8_bytes_total": 2949,
+      "bits_per_byte_excluding_first_token": 0.6731658204181706,
+      "mean_nll_per_token_excluding_first": 1.2904954949610614,
+      "mean_first_token_nll": 12.494287178921605,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.16922629694357083,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": 0.18197095160703528,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.17363175139148312,
+        0.1900350870467023
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9258893280632411
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 156620.11195266247,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.1289156445933792,
+      "perplexity": 3.0923015275818075,
+      "bits_per_byte": 0.648087500086277,
+      "first_token_nll_total": 11479.188188552856,
+      "first_token_utf8_bytes_total": 2858,
+      "bits_per_byte_excluding_first_token": 0.6055510147589845,
+      "mean_nll_per_token_excluding_first": 1.0538611834196874,
+      "mean_first_token_nll": 11.343071332562111,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.22082370775684834,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": 0.24207595123582543,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.23626702317407564,
+        0.24823427246721938
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 1.0
+    }
+  },
+  "elapsed_seconds": 1126.7074313163757
+}

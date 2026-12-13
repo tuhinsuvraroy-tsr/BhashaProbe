@@ -1,0 +1,154 @@
+{
+  "condition": "shuffled_multi",
+  "seed": 2026,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "p7C_shufmulti_s2026",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/shuffled_control/p7C_shufmulti_s2026/final_200007_tokens",
+    "adapter_dir_relative": "results/phase7/shuffled_control/p7C_shufmulti_s2026/final_200007_tokens",
+    "adapter_model_sha256": "dac93b7d2a7775c98ba43f3cc048aa3270e2422ac9c830060ea38749cf14a238",
+    "adapter_config_sha256": "2478ba3c29313e39212ea1bcd804d211ba9ca65f1dd20e172685d96f25b7cd08",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "shuffled_multi",
+      "seed": 2026,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 200007,
+      "token_budget_requested": 200000,
+      "tokens_by_language": {
+        "en": 66638,
+        "hi": 66690,
+        "bn": 66679
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "1d06d3e507316b6d4c987bcb665c7c565e8adf00784286d4b1fa92a494782fb3"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase7/evaluation/base_extended",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "514ae0b2b279d568a6ebf3b28c42a5489949c5cd",
+  "adapter_load_check": {
+    "tensors_loaded": 144,
+    "max_abs_diff_vs_file": 0.0
+  },
+  "tokenizer_check": {
+    "base_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "adapter_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "identical": true
+  },
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 111400.59871768951,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 4.033184849125286,
+      "perplexity": 56.440379398894756,
+      "bits_per_byte": 1.2166688720481473,
+      "first_token_nll_total": 10981.022577762604,
+      "first_token_utf8_bytes_total": 3715,
+      "bits_per_byte_excluding_first_token": 1.1284755883288353,
+      "mean_nll_per_token_excluding_first": 3.773895153516739,
+      "mean_first_token_nll": 10.85081282387609,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": -0.0011011596094507858,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": -0.005484244539048836,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        -0.012559267279407552,
+        0.0014016347133310296
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.5049407114624506
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 335639.0673304796,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 2.752245306151484,
+      "perplexity": 15.677793841690756,
+      "bits_per_byte": 1.4350250804345748,
+      "first_token_nll_total": 12844.810826301575,
+      "first_token_utf8_bytes_total": 2949,
+      "bits_per_byte_excluding_first_token": 1.3922748863503716,
+      "mean_nll_per_token_excluding_first": 2.669066690680244,
+      "mean_first_token_nll": 12.692500816503532,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": -0.5444557382551977,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": -0.5581633744149331,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        -0.5683594141688336,
+        -0.5479375173699131
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.0
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 393661.79101133347,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 2.837508855093044,
+      "perplexity": 17.073180749460573,
+      "bits_per_byte": 1.6289560953265843,
+      "first_token_nll_total": 11819.768305301666,
+      "first_token_utf8_bytes_total": 2858,
+      "bits_per_byte_excluding_first_token": 1.5931056405776989,
+      "mean_nll_per_token_excluding_first": 2.772536342557393,
+      "mean_first_token_nll": 11.679612949902832,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": -0.7600448874834589,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": -0.7684262342566389,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        -0.7786152059140923,
+        -0.7580914643527352
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.0
+    }
+  },
+  "elapsed_seconds": 1131.8444378376007
+}

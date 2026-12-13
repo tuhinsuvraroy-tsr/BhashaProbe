@@ -1,0 +1,152 @@
+{
+  "condition": "en",
+  "seed": 7,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "p7A_en_s7",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/schedule_matched/p7A_en_s7/final_66672_tokens",
+    "adapter_dir_relative": "results/phase7/schedule_matched/p7A_en_s7/final_66672_tokens",
+    "adapter_model_sha256": "78c4a1ee6dae757bbb53067dda65f5fb24727e888459405aaae401fb5fee0645",
+    "adapter_config_sha256": "0067fa2f960b1ad65709adca19e89aa4ddff568cb562f922e8683e3dc605646b",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "q_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "en",
+      "seed": 7,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 66672,
+      "token_budget_requested": 66667,
+      "tokens_by_language": {
+        "en": 66672
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "a27d57e14ec42eec2c369ca1670a7d29cb9d70a6861666ad2c71baed71a98ed0"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase7/evaluation/base_extended",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "7ee9941d2a92af64cb89216becd158009ebc82ea",
+  "adapter_load_check": {
+    "tensors_loaded": 144,
+    "max_abs_diff_vs_file": 0.0
+  },
+  "tokenizer_check": {
+    "base_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "adapter_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "identical": true
+  },
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 94631.56110441685,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.4260729555199614,
+      "perplexity": 30.75562657368044,
+      "bits_per_byte": 1.0335247389544202,
+      "first_token_nll_total": 9880.200766563416,
+      "first_token_utf8_bytes_total": 3715,
+      "bits_per_byte_excluding_first_token": 0.9524023591342544,
+      "mean_nll_per_token_excluding_first": 3.1850637129487556,
+      "mean_first_token_nll": 9.7630442357346,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.18204297348427634,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": 0.19383607867212801,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.18659639281497417,
+        0.20083862177221493
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9812252964426877
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 168094.5297202468,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.3783776247857482,
+      "perplexity": 3.968458073959326,
+      "bits_per_byte": 0.7186882860537129,
+      "first_token_nll_total": 13842.605451583862,
+      "first_token_utf8_bytes_total": 2949,
+      "bits_per_byte_excluding_first_token": 0.6653187781477737,
+      "mean_nll_per_token_excluding_first": 1.2754522880845958,
+      "mean_first_token_nll": 13.678463884964291,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.17188105612566418,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": 0.1868539405192134,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.18099114346469947,
+        0.19254212203926316
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9980237154150198
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 179103.04326808453,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.2909723088484126,
+      "perplexity": 3.6363204640120883,
+      "bits_per_byte": 0.7411209334631305,
+      "first_token_nll_total": 12462.478655338287,
+      "first_token_utf8_bytes_total": 2858,
+      "bits_per_byte_excluding_first_token": 0.6952509353272522,
+      "mean_nll_per_token_excluding_first": 1.2099690292307475,
+      "mean_first_token_nll": 12.314702228595145,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.1277902743799949,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": 0.13954901492102892,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.13409955673777735,
+        0.1449315419538516
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9693675889328063
+    }
+  },
+  "elapsed_seconds": 1130.8751032352448
+}

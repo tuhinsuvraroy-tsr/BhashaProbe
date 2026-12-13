@@ -1,0 +1,2 @@
+{"event": "validation", "tokens": 50011, "tokens_by_language": {"en": 50011}, "validation_nll": {"en": 3.631514195087653}, "lr": 5.4166666666666664e-05, "after_updates": 72, "elapsed_seconds": 1395.7016582489014}
+{"event": "final_validation", "tokens": 66668, "validation_nll": {"en": 3.610179041157186, "hi": 1.4870764040497912, "bn": 1.3962340830258073}, "limit_examples": 128, "after_updates": 96, "elapsed_seconds": 1961.518278837204}

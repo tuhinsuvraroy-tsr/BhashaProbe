@@ -1,0 +1,152 @@
+{
+  "condition": "hi",
+  "seed": 42,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "p7A_hi_s42",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/schedule_matched/p7A_hi_s42/final_66699_tokens",
+    "adapter_dir_relative": "results/phase7/schedule_matched/p7A_hi_s42/final_66699_tokens",
+    "adapter_model_sha256": "d485ec5b8c4a9ec6ac31bc119f4be0d9e106268c9f9e2fbf66703ce7a97d5fe2",
+    "adapter_config_sha256": "2478ba3c29313e39212ea1bcd804d211ba9ca65f1dd20e172685d96f25b7cd08",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "hi",
+      "seed": 42,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 66699,
+      "token_budget_requested": 66667,
+      "tokens_by_language": {
+        "hi": 66699
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "8cfe503b11b5a859b4325f0cc495b9f98059ce06fa59f8f515c606e3c56f6d2c"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase7/evaluation/base_extended",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "7ee9941d2a92af64cb89216becd158009ebc82ea",
+  "adapter_load_check": {
+    "tensors_loaded": 144,
+    "max_abs_diff_vs_file": 0.0
+  },
+  "tokenizer_check": {
+    "base_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "adapter_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "identical": true
+  },
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 97706.73524677753,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.537407597363511,
+      "perplexity": 34.377682777009106,
+      "bits_per_byte": 1.067110453018841,
+      "first_token_nll_total": 11396.813079833984,
+      "first_token_utf8_bytes_total": 3715,
+      "bits_per_byte_excluding_first_token": 0.9699168622285375,
+      "mean_nll_per_token_excluding_first": 3.243636445072853,
+      "mean_first_token_nll": 11.261673003788522,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.14845725941985544,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": 0.15586842459893455,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.15030646382823704,
+        0.1615677532128532
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9901185770750988
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 147024.55967873335,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.2056035594520205,
+      "perplexity": 3.338773618434382,
+      "bits_per_byte": 0.6286036135688924,
+      "first_token_nll_total": 12372.987000465393,
+      "first_token_utf8_bytes_total": 2949,
+      "bits_per_byte_excluding_first_token": 0.5807786206540134,
+      "mean_nll_per_token_excluding_first": 1.1133842075613984,
+      "mean_first_token_nll": 12.22627173959031,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.2619657286104847,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": 0.2845188325207183,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.2781457698878743,
+        0.2912276054790795
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 1.0
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 181159.8158673048,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.305797497872237,
+      "perplexity": 3.690631190912918,
+      "bits_per_byte": 0.7496317728148321,
+      "first_token_nll_total": 11674.081195831299,
+      "first_token_utf8_bytes_total": 2858,
+      "bits_per_byte_excluding_first_token": 0.7071214372611129,
+      "mean_nll_per_token_excluding_first": 1.2306276705522934,
+      "mean_first_token_nll": 11.535653355564525,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.1192794350282933,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": 0.12827556787757177,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.11933947406098488,
+        0.13704049984777036
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.8893280632411067
+    }
+  },
+  "elapsed_seconds": 1126.8974680900574
+}

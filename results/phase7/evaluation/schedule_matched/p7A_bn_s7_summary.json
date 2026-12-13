@@ -1,0 +1,152 @@
+{
+  "condition": "bn",
+  "seed": 7,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "p7A_bn_s7",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/schedule_matched/p7A_bn_s7/final_66741_tokens",
+    "adapter_dir_relative": "results/phase7/schedule_matched/p7A_bn_s7/final_66741_tokens",
+    "adapter_model_sha256": "21db82b10ae563266d131e6cdb97cffe137debd6a829f77f5d5d7f6bf4f186b3",
+    "adapter_config_sha256": "2478ba3c29313e39212ea1bcd804d211ba9ca65f1dd20e172685d96f25b7cd08",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "bn",
+      "seed": 7,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 66741,
+      "token_budget_requested": 66667,
+      "tokens_by_language": {
+        "bn": 66741
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "5329023d16930f6408546fdc1b09b3f616392419e1431c6280a4c7547a1f6112"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase7/evaluation/base_extended",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "7ee9941d2a92af64cb89216becd158009ebc82ea",
+  "adapter_load_check": {
+    "tensors_loaded": 144,
+    "max_abs_diff_vs_file": 0.0
+  },
+  "tokenizer_check": {
+    "base_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "adapter_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "identical": true
+  },
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 97729.70022857189,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.538239029310014,
+      "perplexity": 34.40627736629693,
+      "bits_per_byte": 1.0673612665586063,
+      "first_token_nll_total": 11304.951340675354,
+      "first_token_utf8_bytes_total": 3715,
+      "bits_per_byte_excluding_first_token": 0.9712072396276885,
+      "mean_nll_per_token_excluding_first": 3.2479517790182473,
+      "mean_first_token_nll": 11.170900534264185,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.14820644588009024,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": 0.15571729539622453,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.14996769927922637,
+        0.16124188537565
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9901185770750988
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 167946.6476048231,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.37716498925653,
+      "perplexity": 3.9636486973024767,
+      "bits_per_byte": 0.7180560159599227,
+      "first_token_nll_total": 12560.921802520752,
+      "first_token_utf8_bytes_total": 2949,
+      "bits_per_byte_excluding_first_token": 0.6702090863536487,
+      "mean_nll_per_token_excluding_first": 1.284827274926222,
+      "mean_first_token_nll": 12.411978065731969,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.17251332621945437,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": 0.18571828063613652,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.17789927943393705,
+        0.19353245618453827
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9387351778656127
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 156792.9495613575,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.1301614557347281,
+      "perplexity": 3.0961563519702926,
+      "bits_per_byte": 0.64880269491243,
+      "first_token_nll_total": 11512.113174438477,
+      "first_token_utf8_bytes_total": 2858,
+      "bits_per_byte_excluding_first_token": 0.6061347524707379,
+      "mean_nll_per_token_excluding_first": 1.0548770821643372,
+      "mean_first_token_nll": 11.375605903595332,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.22010851293069533,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": 0.2412586382890266,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.23520066574417176,
+        0.24737106693517824
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 1.0
+    }
+  },
+  "elapsed_seconds": 1128.320160150528
+}

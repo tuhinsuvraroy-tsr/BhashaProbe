@@ -1,0 +1,111 @@
+{
+  "run_id": "p7C_shufmulti_s123",
+  "experiment": "C_token_shuffled_control",
+  "status": "complete",
+  "adapter_dir": "final_200138_tokens",
+  "checkpoint_integrity": {
+    "tensors_saved": 144,
+    "tensors_live": 144,
+    "names_match": true,
+    "values_match": true,
+    "all_finite": true,
+    "lora_B_nonzero": true,
+    "adapter_model_sha256": "4a95b92a463052af174399481530f92caa91de16d577fbe0cc1b30cff6b7aad8",
+    "ok": true
+  },
+  "preflight": {
+    "run_id": "p7C_shufmulti_s123",
+    "condition": "shuffled_multi",
+    "languages": [
+      "en",
+      "hi",
+      "bn"
+    ],
+    "seed": 123,
+    "update_rule": "phase5",
+    "planned_updates": 96,
+    "schedule_total_updates": 98,
+    "warmup_updates": 2,
+    "planned_tokens": 200138,
+    "planned_tokens_by_language": {
+      "en": 66648,
+      "hi": 66665,
+      "bn": 66825
+    },
+    "stream_seeds": {
+      "en": 123,
+      "hi": 1132,
+      "bn": 2141
+    },
+    "token_stats": {
+      "train_en": {
+        "examples": 15929,
+        "truncated_examples": 0,
+        "predicted_tokens": 296118
+      },
+      "validation_en": {
+        "examples": 1942,
+        "truncated_examples": 0,
+        "predicted_tokens": 35857
+      },
+      "train_hi": {
+        "examples": 7986,
+        "truncated_examples": 0,
+        "predicted_tokens": 680985
+      },
+      "validation_hi": {
+        "examples": 989,
+        "truncated_examples": 0,
+        "predicted_tokens": 83908
+      },
+      "train_bn": {
+        "examples": 8009,
+        "truncated_examples": 0,
+        "predicted_tokens": 551577
+      },
+      "validation_bn": {
+        "examples": 963,
+        "truncated_examples": 0,
+        "predicted_tokens": 67990
+      }
+    },
+    "run_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/shuffled_control/p7C_shufmulti_s123"
+  },
+  "optimizer_updates": 96,
+  "tokens_consumed": 200138,
+  "tokens_by_language": {
+    "en": 66648,
+    "hi": 66665,
+    "bn": 66825
+  },
+  "train_log_sha256": "b1d98eaacafbe874a16d916a17e114d30d1c323fd96939d474dd4e180b6a17bf",
+  "validation_log_sha256": "c638a3366479cff9f1510f992e4883ad0d88d64f6c754daa8a0a94b0bc3cfc9b",
+  "run_metadata_sha256": "6e4b1b02db873641535dcb4c32cdad7287157f54cc9561f84ac59a4706ba82b5",
+  "wall_seconds": 5145.134402990341,
+  "finished_utc": "2026-12-12T10:11:44.071809+00:00",
+  "argv": [
+    "scripts/phase7/train_phase7.py",
+    "--experiment",
+    "C_token_shuffled_control",
+    "--run-id",
+    "p7C_shufmulti_s123",
+    "--condition",
+    "shuffled_multi",
+    "--languages",
+    "en,hi,bn",
+    "--seed",
+    "123",
+    "--token-budget",
+    "200000",
+    "--update-rule",
+    "phase5",
+    "--run-dir",
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/shuffled_control/p7C_shufmulti_s123",
+    "--expected-updates",
+    "96",
+    "--data-kind",
+    "token_ids",
+    "--data-dir",
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/data/processed/phase7/token_shuffled"
+  ]
+}

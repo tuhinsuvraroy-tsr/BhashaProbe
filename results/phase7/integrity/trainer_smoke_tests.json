@@ -1,0 +1,102 @@
+{
+  "work_dir": "/var/folders/21/zbcjcn196yv5s96f0bq5n3v40000gp/T/p7_trainer_smoke_xgcyjd5g",
+  "tests": {
+    "phase5_equivalence": {
+      "phase5_adapter": "final_6162_tokens",
+      "phase7_adapter": "final_6162_tokens",
+      "tensors": 144,
+      "bit_identical": true,
+      "max_abs_diff": 0.0,
+      "tokens": [
+        6162,
+        6162
+      ],
+      "tokens_by_language": [
+        {
+          "en": 2041,
+          "hi": 2039,
+          "bn": 2082
+        },
+        {
+          "en": 2041,
+          "hi": 2039,
+          "bn": 2082
+        }
+      ],
+      "pass": true
+    },
+    "thresholds_rule": {
+      "updates": 5,
+      "lr_logged": [
+        0.0001,
+        0.0002,
+        0.0002,
+        0.0001979166666666667,
+        0.00019583333333333334
+      ],
+      "lr_expected": [
+        0.0001,
+        0.0002,
+        0.0002,
+        0.0001979166666666667,
+        0.00019583333333333334
+      ],
+      "tokens_per_update": [
+        680,
+        591,
+        539,
+        601,
+        617
+      ],
+      "pass": true
+    },
+    "token_id_input": {
+      "tokens_by_language": [
+        {
+          "en": 2041,
+          "hi": 2039,
+          "bn": 2082
+        },
+        {
+          "en": 2041,
+          "hi": 2039,
+          "bn": 2082
+        }
+      ],
+      "update_tokens": [
+        [
+          2056,
+          2115,
+          1991
+        ],
+        [
+          2056,
+          2115,
+          1991
+        ]
+      ],
+      "mean_nll_first_update": [
+        9.503232011535289,
+        2.8526371037913667
+      ],
+      "pass": true
+    },
+    "lora_initialisation": {
+      "initial_hash_by_condition": {
+        "multi": "95074bf3732ee7eda66b1948ce8ea5ecdc622543f975e25e351aec8cc8d00887",
+        "hi": "95074bf3732ee7eda66b1948ce8ea5ecdc622543f975e25e351aec8cc8d00887",
+        "shuffled_multi": "95074bf3732ee7eda66b1948ce8ea5ecdc622543f975e25e351aec8cc8d00887"
+      },
+      "phase6_format_by_condition": {
+        "multi": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+        "hi": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+        "shuffled_multi": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125"
+      },
+      "phase6_initial_hash_seed42": "97e575ac981b87299149d7983c4389f30be82af726c81d0dbaa20789409ca125",
+      "same_across_conditions": true,
+      "equals_phase6": true,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

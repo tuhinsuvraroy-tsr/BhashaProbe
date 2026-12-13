@@ -1,0 +1,91 @@
+{
+  "run_id": "p7A_hi_s3407",
+  "experiment": "A_schedule_matched_monolingual",
+  "status": "complete",
+  "adapter_dir": "final_66716_tokens",
+  "checkpoint_integrity": {
+    "tensors_saved": 144,
+    "tensors_live": 144,
+    "names_match": true,
+    "values_match": true,
+    "all_finite": true,
+    "lora_B_nonzero": true,
+    "adapter_model_sha256": "810112efc988587ccc25f5d2469deeeb18369888898b917fab03271318af290a",
+    "ok": true
+  },
+  "preflight": {
+    "run_id": "p7A_hi_s3407",
+    "condition": "hi",
+    "languages": [
+      "hi"
+    ],
+    "seed": 3407,
+    "update_rule": "thresholds",
+    "planned_updates": 96,
+    "schedule_total_updates": 98,
+    "warmup_updates": 2,
+    "planned_tokens": 66716,
+    "planned_tokens_by_language": {
+      "hi": 66716
+    },
+    "stream_seeds": {
+      "hi": 4416
+    },
+    "token_stats": {
+      "validation_en": {
+        "examples": 1942,
+        "truncated_examples": 0,
+        "predicted_tokens": 35857
+      },
+      "train_hi": {
+        "examples": 7986,
+        "truncated_examples": 15,
+        "predicted_tokens": 680985
+      },
+      "validation_hi": {
+        "examples": 989,
+        "truncated_examples": 3,
+        "predicted_tokens": 83908
+      },
+      "validation_bn": {
+        "examples": 963,
+        "truncated_examples": 0,
+        "predicted_tokens": 67990
+      }
+    },
+    "run_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/schedule_matched/p7A_hi_s3407"
+  },
+  "optimizer_updates": 96,
+  "tokens_consumed": 66716,
+  "tokens_by_language": {
+    "hi": 66716
+  },
+  "train_log_sha256": "6f09133de3a10a5e0261b767617a90f5efce0df3e167a81fba62cf9b9db3d12e",
+  "validation_log_sha256": "f7c200d208625110c68a80ad625ecf8256f8d780a1d0ed7c0165b5747d2f4430",
+  "run_metadata_sha256": "9ac3a21945507cb9e77c6f886139e022ad6d1ef348d18f953d2a0d5ca63cb392",
+  "wall_seconds": 5520.900972127914,
+  "finished_utc": "2026-12-11T22:38:46.115431+00:00",
+  "argv": [
+    "scripts/phase7/train_phase7.py",
+    "--experiment",
+    "A_schedule_matched_monolingual",
+    "--run-id",
+    "p7A_hi_s3407",
+    "--condition",
+    "hi",
+    "--languages",
+    "hi",
+    "--seed",
+    "3407",
+    "--token-budget",
+    "66667",
+    "--update-rule",
+    "thresholds",
+    "--run-dir",
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/schedule_matched/p7A_hi_s3407",
+    "--num-updates",
+    "96",
+    "--expected-updates",
+    "96"
+  ]
+}

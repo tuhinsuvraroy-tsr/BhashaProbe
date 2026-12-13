@@ -1,0 +1,154 @@
+{
+  "condition": "multi",
+  "seed": 2026,
+  "model_id": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "mps",
+  "dtype": "torch.float16",
+  "run_label": "p5_multi_s2026",
+  "adapter": {
+    "adapter_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase5/multi/seed_2026/final_200007_tokens",
+    "adapter_dir_relative": "results/phase5/multi/seed_2026/final_200007_tokens",
+    "adapter_model_sha256": "7834617291756db7c9a35caba84188148685019113acdfde5921c30f027b559e",
+    "adapter_config_sha256": "0067fa2f960b1ad65709adca19e89aa4ddff568cb562f922e8683e3dc605646b",
+    "adapter_config": {
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "v_proj",
+        "q_proj"
+      ],
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "layers_to_transform": null,
+      "bias": "none"
+    },
+    "training_metadata": {
+      "condition": "multi",
+      "seed": 2026,
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokens_consumed": 200007,
+      "token_budget_requested": 200000,
+      "tokens_by_language": {
+        "en": 66638,
+        "hi": 66690,
+        "bn": 66679
+      },
+      "learning_rate": 0.0002,
+      "max_length": 512,
+      "tokens_per_update": 2048
+    },
+    "run_metadata_sha256": "ef71e7998a5c1e7a96e7a043562811416b4e761ee1c90d9ea59cbfde85fa4508"
+  },
+  "evaluation_config": {
+    "model_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "max_length": 512,
+    "limit": 0,
+    "expected_n": 1012,
+    "eval_dir": "data/processed/phase5/eval/flores_devtest",
+    "eval_data_sha256": {
+      "en": "3a0f9fbcdebf8866b6d5b09d74e05647e818eddafa955e2d3e4f8795b98ac8f4",
+      "hi": "4b2431e04d42275185ed97935f388fe935c057531e98b2a36221c33a7f58a1ad",
+      "bn": "b7d8ef1fffb5dd4ea2a9659319c162a0d9fec35e1e403b0363c3b452b6613065"
+    },
+    "base_results_dir": "results/phase7/evaluation/base_extended",
+    "scorer": "scripts/phase5/evaluate_transfer.py:score_extended (same forward call and NLL as score)",
+    "score_source_sha256": "b741c5e95e8165e07101c9883d75223259b772df3dd7f4b1b12725940237bae9",
+    "objective": "[EOS] + text; every text token scored; no terminal EOS"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "peft": "0.22.0"
+  },
+  "git_commit": "7ee9941d2a92af64cb89216becd158009ebc82ea",
+  "adapter_load_check": {
+    "tensors_loaded": 144,
+    "max_abs_diff_vs_file": 0.0
+  },
+  "tokenizer_check": {
+    "base_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "adapter_tokenizer_sha256": "41e00eccf531cffc2e562d38bdd879d41e5044ea279af5b73c6a32aabcc8fe04",
+    "identical": true
+  },
+  "languages": {
+    "en": {
+      "n": 1012,
+      "total_nll_nats": 95089.1414835453,
+      "predicted_tokens": 27621,
+      "utf8_bytes": 132096,
+      "mean_nll_per_token": 3.442639349898458,
+      "perplexity": 31.26938018560857,
+      "bits_per_byte": 1.0385222327754045,
+      "first_token_nll_total": 10477.917540550232,
+      "first_token_utf8_bytes_total": 3715,
+      "bits_per_byte_excluding_first_token": 0.9508275616026087,
+      "mean_nll_per_token_excluding_first": 3.1797972093274858,
+      "mean_first_token_nll": 10.353673459041731,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.1770454796632921,
+      "base_bits_per_byte": 1.2155677124386965,
+      "bpb_improvement_vs_base": 0.18774608589918146,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.1806683283359323,
+        0.1949193285296951
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 0.9802371541501976
+    },
+    "hi": {
+      "n": 1012,
+      "total_nll_nats": 148663.57117336988,
+      "predicted_tokens": 121951,
+      "utf8_bytes": 337433,
+      "mean_nll_per_token": 1.2190434778998933,
+      "perplexity": 3.3839493627304864,
+      "bits_per_byte": 0.6356112084255665,
+      "first_token_nll_total": 12953.775215148926,
+      "first_token_utf8_bytes_total": 2949,
+      "bits_per_byte_excluding_first_token": 0.5853429450406551,
+      "mean_nll_per_token_excluding_first": 1.1221342656894877,
+      "mean_first_token_nll": 12.80017313749894,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.2549581337538106,
+      "base_bits_per_byte": 0.8905693421793771,
+      "bpb_improvement_vs_base": 0.2774052243137552,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.2708711371359187,
+        0.28422953508498944
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 1.0
+    },
+    "bn": {
+      "n": 1012,
+      "total_nll_nats": 157692.01108300686,
+      "predicted_tokens": 138735,
+      "utf8_bytes": 348649,
+      "mean_nll_per_token": 1.136641878999581,
+      "perplexity": 3.1162859092042283,
+      "bits_per_byte": 0.6525229740434118,
+      "first_token_nll_total": 11637.823565483093,
+      "first_token_utf8_bytes_total": 2858,
+      "bits_per_byte_excluding_first_token": 0.6093612963686108,
+      "mean_nll_per_token_excluding_first": 1.0604923470845375,
+      "mean_first_token_nll": 11.49982565759199,
+      "truncated_examples": 0,
+      "corpus_bpb_improvement_vs_base": 0.21638823379971361,
+      "base_bits_per_byte": 0.8689112078431254,
+      "bpb_improvement_vs_base": 0.2371695117669739,
+      "bpb_improvement_vs_base_estimand": "mean per-sentence BPB difference (base - adapter)",
+      "paired_bootstrap_95ci": [
+        0.23132996350750623,
+        0.24350234521906503
+      ],
+      "paired_bootstrap_unit": "sentence (ignores FLORES document clustering)",
+      "positive_fraction": 1.0
+    }
+  },
+  "elapsed_seconds": 1130.3957991600037
+}

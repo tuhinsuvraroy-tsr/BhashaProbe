@@ -1,0 +1,107 @@
+{
+  "run_id": "p7B_multi_s7",
+  "experiment": "B_multilingual_reference",
+  "status": "complete",
+  "adapter_dir": "final_200000_tokens",
+  "checkpoint_integrity": {
+    "tensors_saved": 144,
+    "tensors_live": 144,
+    "names_match": true,
+    "values_match": true,
+    "all_finite": true,
+    "lora_B_nonzero": true,
+    "adapter_model_sha256": "97e60a77f0a89bcef2dd2c45cb58d92baea049e7d65cde23862a5db0df4d206c",
+    "ok": true
+  },
+  "preflight": {
+    "run_id": "p7B_multi_s7",
+    "condition": "multi",
+    "languages": [
+      "en",
+      "hi",
+      "bn"
+    ],
+    "seed": 7,
+    "update_rule": "phase5",
+    "planned_updates": 96,
+    "schedule_total_updates": 98,
+    "warmup_updates": 2,
+    "planned_tokens": 200000,
+    "planned_tokens_by_language": {
+      "en": 66620,
+      "hi": 66762,
+      "bn": 66618
+    },
+    "stream_seeds": {
+      "en": 7,
+      "hi": 1016,
+      "bn": 2025
+    },
+    "token_stats": {
+      "train_en": {
+        "examples": 15929,
+        "truncated_examples": 0,
+        "predicted_tokens": 296118
+      },
+      "validation_en": {
+        "examples": 1942,
+        "truncated_examples": 0,
+        "predicted_tokens": 35857
+      },
+      "train_hi": {
+        "examples": 7986,
+        "truncated_examples": 15,
+        "predicted_tokens": 680985
+      },
+      "validation_hi": {
+        "examples": 989,
+        "truncated_examples": 3,
+        "predicted_tokens": 83908
+      },
+      "train_bn": {
+        "examples": 8009,
+        "truncated_examples": 15,
+        "predicted_tokens": 551577
+      },
+      "validation_bn": {
+        "examples": 963,
+        "truncated_examples": 0,
+        "predicted_tokens": 67990
+      }
+    },
+    "run_dir": "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/multilingual_reference/p7B_multi_s7"
+  },
+  "optimizer_updates": 96,
+  "tokens_consumed": 200000,
+  "tokens_by_language": {
+    "en": 66620,
+    "hi": 66762,
+    "bn": 66618
+  },
+  "train_log_sha256": "3dc091019d5380394816baadec006d4376df867f5158be6d2568b6e595e30949",
+  "validation_log_sha256": "fbfddf961887be38c9e0ab887ddf04eddb23140de55ffab0398c3530bc9ea3d9",
+  "run_metadata_sha256": "3aab0847d84127e5ed2c66df17bed4ee0a7bf8dad38ff56eeed0be41837ecdca",
+  "wall_seconds": 19313.535027980804,
+  "finished_utc": "2026-12-12T04:57:48.305051+00:00",
+  "argv": [
+    "scripts/phase7/train_phase7.py",
+    "--experiment",
+    "B_multilingual_reference",
+    "--run-id",
+    "p7B_multi_s7",
+    "--condition",
+    "multi",
+    "--languages",
+    "en,hi,bn",
+    "--seed",
+    "7",
+    "--token-budget",
+    "200000",
+    "--update-rule",
+    "phase5",
+    "--run-dir",
+    "/Users/tuhinsuvra/Documents/All Learnings/LearningML/Projects/BhashaProbe/results/phase7/multilingual_reference/p7B_multi_s7",
+    "--expected-updates",
+    "96"
+  ]
+}
