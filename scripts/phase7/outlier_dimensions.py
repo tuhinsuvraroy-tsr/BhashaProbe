@@ -26,7 +26,7 @@ from pathlib import Path
 
 import numpy as np
 
-from p7_common import BASE_REPRESENTATIONS, LANGS, PHASE7_RESULTS, relative, sha256_file
+from p7_common import BASE_REPRESENTATIONS, LANGS, PHASE7_RESULTS, relative
 
 
 def variance_shares(x):

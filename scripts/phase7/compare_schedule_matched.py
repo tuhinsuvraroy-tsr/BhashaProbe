@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Comparison B: schedule-matched monolingual runs vs Phase 5 references.
 
+Status: Phase 7 pilot (2026-12-07). Superseded by final_statistics.py (E2);
+kept because it produced results/phase7/evaluation/B/comparison_1runs.json.
+
 For every evaluated comparison-B run (results/phase7/evaluation/B/<lang>/
 <lang>_seed<seed>_final_summary.json) this computes, on FLORES-200 devtest
 (corpus BPB, positive = improvement):

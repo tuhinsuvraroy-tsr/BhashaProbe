@@ -28,7 +28,7 @@
 2. **The budget is 200k tokens, not 300k, and nothing records why.** The English training pool holds only 296,118 tokens, so a 300k English-only run is impossible without reusing data. The "within-run" checkpoints sit at about 66.7k tokens (one third of 200k), not 100k.
 3. **The one adapter evaluation that does exist is a pilot that raises a red flag.** An English-only adapter trained on 20k English tokens improved Hindi (+0.094 BPB) and Bengali (+0.078) *more* than English (+0.079). That suggests much of the "transfer" may be the model adapting to the input format or the sentence-level data, not to any language (Hypothesis).
 4. **The two fair comparisons both have learning-rate confounds.** Mid-run checkpoints are saved while the learning rate is still high, and runs with different budgets get different learning-rate schedules. The HI seed-42 log shows this directly: at the same 100,136 tokens, the run that had finished its 100k schedule scored validation NLL 1.3191, while the 200k run passing that point mid-schedule scored 1.2892.
-5. **None of the Phase 1–4 problems from the earlier audit (`audit_readonly/BHASHAPROBE_CODEBASE_AUDIT.md`) have been fixed.** `src/`, `tests/`, `results/phase3` and `results/phase4` haven't changed since that audit.
+5. **None of the Phase 1–4 problems from the earlier audit (`reports/audits/BHASHAPROBE_CODEBASE_AUDIT.md`) have been fixed.** `src/`, `tests/`, `results/phase3` and `results/phase4` haven't changed since that audit.
 
 ---
 
@@ -430,6 +430,6 @@ Training is complete and well controlled for token counts. But Phase 5's purpose
 
 ## Read-Only Integrity Check
 
-- `git status --porcelain` is identical at the start and end of the audit: only untracked `.DS_Store`, `audit_readonly/`, `data/`, `reports/`, `results/`; HEAD is `54802fb`.
+- `git status --porcelain` is identical at the start and end of the audit: only untracked `.DS_Store`, `reports/audits/`, `data/`, `reports/`, `results/`; HEAD is `54802fb`.
 - The file fingerprint of all non-venv, non-`.git` files (SHA-256 of the sorted path, size and modification-time listing) is `942d000d3917b3c66138f48265a792a637509a2e8898f064f1b50aff8e18ec0c` both before and after the audit.
-- No project file was modified, created or deleted during the audit. This report was written afterwards, at the user's explicit request, as `audit_readonly/PHASE5_COMPLETION_AUDIT.md`.
+- No project file was modified, created or deleted during the audit. This report was written afterwards, at the user's explicit request, as `reports/audits/PHASE5_COMPLETION_AUDIT.md`.

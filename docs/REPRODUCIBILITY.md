@@ -1,6 +1,6 @@
-# Reproducibility Guide
+# Reproducibility
 
-These are the commands that produced every result of the final programme, in order. Every script refuses to overwrite existing outputs: re-running writes nothing new unless the target directory is absent.
+Commands that produced the results of the final programme (Phase 7), in order; §8 points to the earlier phases. Every script refuses to overwrite existing outputs: re-running writes nothing new unless the target directory is absent.
 
 ## 1. Environment
 
@@ -27,6 +27,15 @@ The model must already be in the Hugging Face cache at that revision. No script 
 | Raw FLORES-200, Samanantar samples | `data/raw/` | `shasum -a 256 -c data/manifests/checksums.sha256` |
 | Phase 5 training, validation and evaluation splits | `data/processed/phase5/` | `shasum -a 256 -c data/processed/phase5/SHA256SUMS` |
 | Token-shuffled control | `data/processed/phase7/token_shuffled/` | hashes in its `MANIFEST.json` |
+
+The raw data and the Phase 5 splits are rebuilt with the commands below. The download scripts refuse to overwrite existing data unless given `--overwrite`; the downloads are deterministic and reproduce the checksummed files.
+
+```bash
+venv/bin/python -B scripts/data/download_flores.py
+venv/bin/python -B scripts/data/download_samanantar.py      # 10,000 pairs per language, seed 42
+venv/bin/python -B scripts/data/prepare_samanantar.py       # data/processed/translation/samanantar/
+venv/bin/python -B scripts/phase5/prepare_phase5.py         # data/processed/phase5/
+```
 
 The token-shuffled control is rebuilt deterministically with:
 
@@ -101,3 +110,15 @@ venv/bin/python -B scripts/phase7/run_final_programme.py --list                 
 | `results/phase7/integrity/token_shuffled_control_audit.json` | character-integrity audit of the control data (post hoc) |
 | `results/phase7/integrity/independent_verification.json` | independent recomputation and adapter-hash cross-check |
 | `results/phase7/cka/final_all_dims/`, `final_excl_dims_0_4_21/` | CKA over the base and 34 adapter runs |
+
+## 8. Earlier phases
+
+| Phase | Commands | Outputs |
+|---|---|---|
+| 4r | `scripts/phase4_repaired/README.md` (representations, CKA, gradients) | `results/phase4_repaired/` |
+| 5 | `scripts/phase5/train_lora.py --condition {en,hi,bn,multi} --token-budget 200000 --seed {42,123,2026} --output-dir <new dir>`; then `scripts/phase5/evaluate_transfer.py --condition <c> --seed <s> --adapter-dir <adapter> --output-dir <new dir>` (base model: `--condition base`); then `scripts/phase5/build_transfer_matrix.py` | `results/phase5/`, `reports/phase5/` |
+| 6 | `scripts/phase6/README.md` (gradient measurement, PCGrad training, evaluation, comparison) | `results/phase6/`, `reports/phase6/` |
+| 7 (preparation) | `scripts/phase7/extract_adapter_representations.py`, `scripts/phase7/outlier_dimensions.py`, `scripts/phase7/compute_phase7_cka.py` | `results/phase7/representations/{en,hi,bn,multi}/`, `results/phase7/cka/analysis_12runs*/` |
+
+The Phase 5 trainer does not refuse to overwrite: give it a new `--output-dir`. Phase 3 (`src/evaluation/`) is legacy code with known evaluation bugs and is not part of the reproduction path.
+

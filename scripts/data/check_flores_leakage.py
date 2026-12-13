@@ -1,3 +1,8 @@
+"""List FLORES-200 devtest English sentences that also occur, after
+NFC/whitespace/case normalisation, in the English side of the Phase 2 Samanantar
+training splits.  Writes reports/data_quality/flores_leakage.txt.
+"""
+import argparse
 
 import json
 import re
@@ -6,6 +11,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+argparse.ArgumentParser(description=__doc__).parse_args()
 
 def normalize(text):
     text = unicodedata.normalize("NFC", text)

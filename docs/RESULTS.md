@@ -1,6 +1,16 @@
-# BhashaProbe: Final Results (Experiments A–E)
+# Results
 
-*Final research dossier, document 3 of 6. Results of the predeclared final programme, reported as planned (`reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md`). Interpretation limits are in `SCIENTIFIC_VALIDITY_AND_LIMITATIONS.md`, which should be read with this document — in particular its §2 on the control.*
+Results of the predeclared final programme (Experiments A–E; plan: `reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md`), with the earlier phases summarised in §0. Read with `docs/LIMITATIONS.md`, in particular its §2 on the token-shuffled control.
+
+## 0. Earlier phases (summary)
+
+| Phase | Result | Detail |
+|---|---|---|
+| 3 | Zero-shot baselines of Qwen3-4B. The XorQA numbers and part of the XQuAD numbers are invalid because of evaluation bugs; no conclusion uses Phase 3. | `reports/phase3/baseline_metrics.csv`; `reports/audits/BHASHAPROBE_CODEBASE_AUDIT.md` §6 |
+| 4 (original) | The gradient measurement is invalid: it was taken at LoRA initialisation, where `lora_A` gradients are zero. The CKA computation is correct. | audit §7–9 |
+| 4r | Base-model CKA on 997 FLORES-dev sentences. With outlier dimensions 0/4/21 excluded, HI–BN 0.670, EN–HI 0.629, EN–BN 0.593 (mean over 37 hidden states). With all dimensions the EN pairs drop to ≈0.43–0.45 because of one outlier dimension. | `reports/phase7/cka_analysis.md` §2–3 |
+| 5 | 200k-token LoRA runs, 3 seeds: every condition improves every language. At equal total budget, multilingual is 0.010–0.018 BPB below each specialist (= E6 below). The matched-exposure comparison based on mid-run checkpoints is superseded by Experiment A (§2). | `reports/phase5/transfer_matrix.csv`, `reports/phase5/transfer_analysis.md` |
+| 6 | Gradient conflict at the trained multilingual adapter: EN–HI −0.51, EN–BN −0.44, HI–BN +0.44 (cosine). PCGrad vs an identical control: BPB lower by 0.0003–0.0005 in 9 / 9 seed-language cells (≈0.05%). | `reports/phase6/PHASE6_RESULTS.md` |
 
 **Conventions.**
 - **Metric:** corpus bits per byte (BPB) on FLORES-200 devtest (1,012 sentences per language).
@@ -111,7 +121,7 @@ This comparison is reported separately and is not combined with E2.
 1. Without natural word order, this training recipe produces **no** improvement on English (E4 EN ≈ 0, slightly negative). Within this control, the English gains of the A and B adapters therefore depend on natural sequential structure, not on format or vocabulary statistics alone.
 2. Corrupting a script at the character level is strongly harmful to that script and only mildly harmful to the others: EN −0.009 while HI and BN are corrupted.
 
-The control **cannot** quantify how much of the cross-language transfer is shared adaptation (H1). The reason is in `SCIENTIFIC_VALIDITY_AND_LIMITATIONS.md` §2.
+The control **cannot** quantify how much of the cross-language transfer is shared adaptation (H1). The reason is in `docs/LIMITATIONS.md` §2.
 
 ## 5. Directed monolingual transfer (E5)
 
@@ -218,7 +228,7 @@ Base model, outlier dimensions excluded, early band:
 | HI–BN | 0.453 | 0.525 | — | 0.462 |
 
 - The full-sample value lies outside the 25% range.
-- Absolute CKA values are therefore comparable only at a fixed sample size. Every comparison in this dossier uses the same 997 sentences.
+- Absolute CKA values are therefore comparable only at a fixed sample size. Every comparison here uses the same 997 sentences.
 
 **2. Pair ordering in the base model.**
 - **Outlier dimensions excluded:** the middle-band ordering HI–BN (0.788) > EN–HI (0.766) > EN–BN (0.731) is clearly separated only at 75%: HI–BN [0.781, 0.800] vs EN–HI [0.763, 0.779]. At 50% and 25% the HI–BN and EN–HI ranges overlap (25%: [0.793, 0.836] vs [0.786, 0.819]).

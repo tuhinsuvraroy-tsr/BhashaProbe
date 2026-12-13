@@ -3,12 +3,12 @@
 
 Two manifests are written (each refuses to overwrite an existing file):
 
-1. --out (default reports/project_completion/ARTIFACT_MANIFEST.tsv): every file
+1. --out (default reports/final_research_dossier/ARTIFACT_MANIFEST.tsv): every file
    under results/ and data/processed/phase7/ that .gitignore EXCLUDES (adapter
    weights, representation/gradient arrays, per-sentence outputs with dataset
    text, tokenizer copies), with size and SHA-256, so the committed metadata
    can be matched to the local artifacts.
-2. --outputs-out (default reports/project_completion/OUTPUT_MANIFEST.sha256):
+2. --outputs-out (default reports/final_research_dossier/OUTPUT_MANIFEST.sha256):
    every NON-ignored file under results/, reports/, paper_workspace/inputs/
    and data/processed/phase7/ (reports, summaries, metadata, CKA arrays), in
    `shasum -a 256 -c` format.
@@ -17,7 +17,7 @@ Datasets under data/raw and data/processed/phase5 are covered by their own
 checksum files (data/manifests/checksums.sha256, data/processed/phase5/SHA256SUMS).
 
 Usage: venv/bin/python -B scripts/make_artifact_manifest.py
-Verify the second manifest with: shasum -a 256 -c reports/project_completion/OUTPUT_MANIFEST.sha256
+Verify the second manifest with: shasum -a 256 -c reports/final_research_dossier/OUTPUT_MANIFEST.sha256
 """
 from __future__ import annotations
 
@@ -61,8 +61,8 @@ def output_files(exclude):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", type=Path, default=ROOT / "reports/project_completion/ARTIFACT_MANIFEST.tsv")
-    ap.add_argument("--outputs-out", type=Path, default=ROOT / "reports/project_completion/OUTPUT_MANIFEST.sha256")
+    ap.add_argument("--out", type=Path, default=ROOT / "reports/final_research_dossier/ARTIFACT_MANIFEST.tsv")
+    ap.add_argument("--outputs-out", type=Path, default=ROOT / "reports/final_research_dossier/OUTPUT_MANIFEST.sha256")
     args = ap.parse_args(argv)
     for p in (args.out, args.outputs_out):
         if p.exists():

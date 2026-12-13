@@ -3,6 +3,7 @@
 without the first predicted token.  Reads results/phase7/statistics/final/
 final_statistics.json only; writes figures/e2_paired_differences.png there
 (refuses to overwrite)."""
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -17,6 +18,7 @@ D = ROOT / "results/phase7/statistics/final"
 
 
 def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
     out = D / "figures/e2_paired_differences.png"
     if out.exists():
         raise FileExistsError(out)

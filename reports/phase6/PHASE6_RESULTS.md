@@ -1,6 +1,6 @@
 # Phase 6 Results: Gradient Conflict and PCGrad
 
-*Written 2026-12-07 from the saved artifacts. Every number below was recalculated from the files cited next to it (see `audit_readonly/PHASE6_COMPLETION_AUDIT.md` for the independent recalculation). Code: commit `b1473b6`; run-level provenance: [`PHASE6_RUN_MANIFEST.json`](PHASE6_RUN_MANIFEST.json).*
+*Written 2026-12-07 from the saved artifacts. Every number below was recalculated from the files cited next to it (see `reports/audits/PHASE6_COMPLETION_AUDIT.md` for the independent recalculation). Code: commit `b1473b6`; run-level provenance: [`PHASE6_RUN_MANIFEST.json`](PHASE6_RUN_MANIFEST.json).*
 
 **Bottom line.** PCGrad gave a small improvement that points the same way in every seed and language: corpus BPB fell by 0.0003–0.0005 (about 0.05%). The evidence does **not** establish that removing gradient conflict caused this improvement, and it does not show that gradient conflict caused negative transfer. See [`PHASE6_LIMITATIONS.md`](PHASE6_LIMITATIONS.md).
 

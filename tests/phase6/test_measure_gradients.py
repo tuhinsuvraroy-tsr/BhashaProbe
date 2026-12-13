@@ -1,5 +1,4 @@
 """Phase 6A gradient-conflict tests (tiny random Qwen3 on CPU; temp dirs only)."""
-import json
 import math
 import tempfile
 import unittest

@@ -1,4 +1,7 @@
-
+"""Phase 2 data audit of the raw and processed Samanantar and FLORES files;
+writes reports/data_quality/phase2_audit.json.
+"""
+import argparse
 import json
 import re
 import unicodedata
@@ -206,6 +209,8 @@ def audit_indicgenbench():
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.parse_args()
 
     audit_samanantar()
     audit_flores()

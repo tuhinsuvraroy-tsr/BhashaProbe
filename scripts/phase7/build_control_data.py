@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Build the word-shuffled diagnostic control data for Phase 7 (local data only).
 
+Status: superseded by build_token_shuffled.py (Experiment C); kept because it
+produced data/processed/phase7/word_shuffled/, which no result uses.
+
 For each language, every Phase 5 training sentence has its whitespace-separated
 words permuted with a seeded RNG (per-sentence seed derived from the sentence
 id).  Validation files are copied unchanged so validation NLL stays comparable.

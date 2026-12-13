@@ -1,16 +1,18 @@
 # BhashaProbe: Final Completion Report
 
+> **Note (2026-12-13):** record of the repository on 2026-12-07; paths were updated for the later reorganisation (`reports/REPOSITORY_CLEANUP_REPORT.md`). Two scripts it names were later removed unused: `scripts/phase5/summarize_transfer.py` (printed the uncorrected summary; superseded by `build_transfer_matrix.py`) and `scripts/phase7/transfer_decomposition.py` (never produced output; superseded by `final_statistics.py`). Both remain in git history.
+
 *Research completion, Phase 7 preparation and PaperOrchestra integration. Date: 2026-12-07.*
 
 - **Scope:** no research paper or manuscript was written.
 - **Evidence standard:** every number below comes from a file named next to it. "Ran" means it was executed on real data. "Tested" means it passed synthetic unit tests only.
-- **Commits made in this task:** `ed3c0e3`, `3ef9692`, the commit that adds this report (`git log -1 -- reports/project_completion/FINAL_COMPLETION_REPORT.md`). Nothing was pushed.
+- **Commits made in this task:** `ed3c0e3`, `3ef9692`, the commit that adds this report (`git log -1 -- reports/phase7_preparation/FINAL_COMPLETION_REPORT.md`). Nothing was pushed.
 
 ## Checklist
 
 | # | Item | Status | Evidence / reason |
 |---|---|---|---|
-| 1 | Initial inventory | COMPLETE | `reports/project_completion/INITIAL_STATE.md` |
+| 1 | Initial inventory | COMPLETE | `reports/phase7_preparation/INITIAL_STATE.md` |
 | 2 | Phase 5 EN seed-42 evaluation corrected, with provenance | COMPLETE | `results/phase5/evaluation/corrected_provenance/en_seed42_{final,midrun}_summary.json`; §3 |
 | 3 | HI seed-42 provenance ambiguity (100k vs 200k run) resolved | COMPLETE | `…/corrected_provenance/hi_seed42_{final,midrun}_summary.json`; byte-identical to the originals |
 | 4 | Evaluator hardened: adapter path and hash, revision, config, no overwrite, explicit alignment, fail loudly, count check | COMPLETE | `scripts/phase5/evaluate_transfer.py`; 17 tests in `tests/phase5/test_evaluate_transfer.py` |
@@ -21,7 +23,7 @@
 | 9 | Adapter CKA analysis: cross-language, change vs base, base vs adapter, bootstrap, permutation null, debiased | COMPLETE | `results/phase7/cka/`, `reports/phase7/cka_analysis.md` |
 | 10 | Pooling sensitivity (`[EOS]` marker included) | COMPLETE | `results/phase7/representations_pooling_sensitivity/base_include_marker`, `results/phase7/cka/pooling_sensitivity/` |
 | 11 | Outlier-dimension sensitivity (new; found during this task) | COMPLETE | `scripts/phase7/outlier_dimensions.py`, `--exclude-dims`; §5–6 |
-| 12 | Root-level pytest works; legacy tests explained | COMPLETE | 131 passed; legacy: 11 passed, 5 known failures; `reports/project_completion/TEST_REPORT.md` |
+| 12 | Root-level pytest works; legacy tests explained | COMPLETE | 131 passed; legacy: 11 passed, 5 known failures; `reports/phase7_preparation/TEST_REPORT.md` |
 | 13 | Phase 6 results, limitations, README, run manifest | COMPLETE | `reports/phase6/`, `scripts/phase6/README.md` |
 | 14 | Phase 6 peak memory | NOT APPLICABLE | Not measured at run time and cannot be recovered. Recorded as "not measured". |
 | 15 | Near-duplicate / leakage audit | COMPLETE | `reports/data_integrity/near_duplicate_audit.md` |
@@ -39,7 +41,7 @@
 | 27 | Domain-matched unrelated-language control | BLOCKED | Needs a download and your choice of language (recommended: Tamil) |
 | 28 | Phase 7 lightweight pilot (comparison B, EN-only, seed 42) | COMPLETE (1 run) | `results/phase7/training/schedule_matched/en/en/seed_42/`, `results/phase7/evaluation/B/`; `reports/phase7/PHASE7_DESIGN.md` §4a |
 | 29 | Full Phase 7 runs | DEFERRED | Need your decisions on seed count, run order and the control (§15) |
-| 30 | Final validation and SHA-256 manifests | COMPLETE | §10; `reports/project_completion/ARTIFACT_MANIFEST.tsv`, `OUTPUT_MANIFEST.sha256` |
+| 30 | Final validation and SHA-256 manifests | COMPLETE | §10; `reports/phase7_preparation/ARTIFACT_MANIFEST.tsv`, `OUTPUT_MANIFEST.sha256` |
 | 31 | Research paper | NOT APPLICABLE | Not written, by instruction |
 
 ## Success criteria of the task
@@ -96,7 +98,7 @@
 
 ## 2. Initial Repository State
 
-Recorded before any change: `reports/project_completion/INITIAL_STATE.md`.
+Recorded before any change: `reports/phase7_preparation/INITIAL_STATE.md`.
 - **Git:** HEAD was `b1473b6` with a clean working tree.
 - **Phase 5 and Phase 6:** complete.
 - **Phase 5 EN seed-42 evaluations:** had scored the 20k-token pilot adapter.
@@ -228,7 +230,7 @@ All of this is descriptive. H3 and H4, which link geometry to transfer, have not
 
 ## 7. Test Suite Results
 
-`reports/project_completion/TEST_REPORT.md`.
+`reports/phase7_preparation/TEST_REPORT.md`.
 
 **Default suite** (`venv/bin/python -B -m pytest` from the repository root): **131 passed**, 13 legacy tests deselected.
 - New test files: evaluator (17), comparison statistics (8), adapter extraction (11), Phase 7 (22).
@@ -277,7 +279,7 @@ Written from saved artifacts:
 
 **Integrity of existing data and outputs:**
 - All 18 raw-data checksums (`data/manifests/checksums.sha256`) and all 9 processed Phase 5 checksums (`data/processed/phase5/SHA256SUMS`) verify.
-- No file under `data/raw`, `data/processed/phase5`, `results/phase3`–`phase6` (except the new `corrected_provenance/` directory) or `audit_readonly/` was modified after the task started.
+- No file under `data/raw`, `data/processed/phase5`, `results/phase3`–`phase6` (except the new `corrected_provenance/` directory) or `reports/audits/` was modified after the task started.
 
 ## 10. Git Commit and Provenance
 
@@ -285,7 +287,7 @@ Written from saved artifacts:
 |---|---|
 | `ed3c0e3` (17:24) | Evaluator provenance; adapter extraction; root tests; Phase 7 infrastructure; audit and manifest scripts. The HI re-evaluations, all adapter extractions and every later run record this or a later commit, which contains their code. The two EN re-evaluations started minutes earlier and record `b1473b6`; their evaluator file is byte-identical to the one committed here (§3). |
 | `3ef9692` | Transfer matrix and analysis; corrected evaluation summaries; Phase 6 reports; data audit; PaperOrchestra reports; paper workspace; seed-42 representation metadata and within-run CKA; outlier-dimension rule and `--exclude-dims` (default output verified byte-identical) |
-| final commit (adds this report; `git log -1 -- reports/project_completion/FINAL_COMPLETION_REPORT.md`) | see the list below |
+| final commit (adds this report; `git log -1 -- reports/phase7_preparation/FINAL_COMPLETION_REPORT.md`) | see the list below |
 
 **Content of the final commit:**
 - **Analyses:**
@@ -304,7 +306,7 @@ Written from saved artifacts:
 - The staged changes contain no credentials or email addresses.
 - **Note before publishing:** run metadata, here and in earlier commits, contains absolute local paths that include your macOS username.
 
-**Large artifacts** are git-ignored and listed with size and SHA-256 in `reports/project_completion/ARTIFACT_MANIFEST.tsv` (374 files, 17.1 GB: adapters, representation arrays, per-sentence outputs). Tracked outputs are listed in `reports/project_completion/OUTPUT_MANIFEST.sha256` (367 files), verifiable with `shasum -a 256 -c`.
+**Large artifacts** are git-ignored and listed with size and SHA-256 in `reports/phase7_preparation/ARTIFACT_MANIFEST.tsv` (374 files, 17.1 GB: adapters, representation arrays, per-sentence outputs). Tracked outputs are listed in `reports/phase7_preparation/OUTPUT_MANIFEST.sha256` (367 files), verifiable with `shasum -a 256 -c`.
 
 ## 11. PaperOrchestra Installation
 

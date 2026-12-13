@@ -1,4 +1,6 @@
 # Phase 7 experiment design (machine-readable).  See reports/phase7/PHASE7_DESIGN.md.
+# Status: pre-final-programme design (2026-12-07), used by the pilot scripts. The
+# executed final programme is specified in reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md.
 # Status values: ready (data + code exist, design unambiguous), blocked (needs a
 # decision or data that is not available locally), done (results exist).
 model:

@@ -3,7 +3,7 @@
 A repaired version of the Phase 4 gradient and CKA analysis, aligned with Phase 5.
 
 **Original files are left untouched.** Outputs go only to `results/phase4_repaired/`. Every script refuses to:
-- write into `results/phase3|4|5`, `data/`, `src/`, `scripts/phase5`, `reports/`, `backups/` or `audit_readonly/`
+- write into `results/phase3|4|5`, `data/`, `src/`, `scripts/phase5`, `reports/`, `backups/` or `reports/audits/`
 - overwrite an existing output folder
 
 Outputs are built in a temporary staging folder and only moved into place once the run succeeds.

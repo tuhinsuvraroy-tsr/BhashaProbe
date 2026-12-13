@@ -1,4 +1,9 @@
+"""Download FLORES-200 dev and devtest for English-Hindi and English-Bengali
+(Hugging Face `facebook/flores`) to data/raw/flores200/<pair>/{dev,devtest}.jsonl.
 
+Verify against data/manifests/checksums.sha256 after downloading.
+"""
+import argparse
 import json
 from pathlib import Path
 
@@ -49,6 +54,12 @@ def download_pair(pair_name, config_name):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--overwrite", action="store_true", help="replace existing output files")
+    args = ap.parse_args()
+    out = ROOT / "data/raw/flores200"
+    if out.exists() and any(out.rglob("*.json*")) and not args.overwrite:
+        raise SystemExit(f"{out} already contains data; pass --overwrite to replace it")
 
     for pair_name, config_name in LANGUAGE_PAIRS.items():
         download_pair(pair_name, config_name)

@@ -13,7 +13,6 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-import numpy as np
 
 from ._helpers import ROOT
 
@@ -104,7 +103,6 @@ class FakeTok:
 
 class TestTokenShuffle(unittest.TestCase):
     def test_multiset_length_determinism_and_refusal(self):
-        import build_token_shuffled as bts
         with tempfile.TemporaryDirectory() as d:
             src = Path(d) / "src"
             for split in ("train", "validation"):

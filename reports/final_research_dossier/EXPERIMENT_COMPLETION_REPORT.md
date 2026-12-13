@@ -1,6 +1,6 @@
 # BhashaProbe: Experiment Completion Report (Final Programme, Experiments A–E)
 
-*Final research dossier, document 2 of 6. Execution record of the predeclared final programme (`reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md`, committed in `0b43c52` before any run). Results are in `FINAL_RESULTS.md`; their interpretation and limits are in `SCIENTIFIC_VALIDITY_AND_LIMITATIONS.md`.*
+Execution record of the predeclared final programme (`reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md`, committed in `0b43c52` before any run). Results are in `docs/RESULTS.md`; their interpretation and limits are in `docs/LIMITATIONS.md`.
 
 ## 1. Summary
 
@@ -83,7 +83,7 @@ Directory `results/phase7/shuffled_control/p7C_shufmulti_s{seed}/`; data `data/p
 1. **Comparison-B pilot (2026-12-07) is not part of Experiment A.** It used a 33-update schedule matched to its own budget, not the multilingual run's schedule. It is reported only as a pilot.
 2. **Word-shuffled control data (2026-12-07) superseded** by the token-shuffled control specified in the directive. It was not used for any result.
 3. **`final_statistics.py` fix (`514ae0b`, during the queue).** A trial run on partial data crashed for conditions with fewer than two seeds. The fix affects only `--allow-missing` mode; with complete data the code path is unchanged. Runs started after the commit record `514ae0b`; the trainer, evaluator and extractor are byte-identical between `7ee9941` and `514ae0b`.
-4. **Control audit written after the results (descriptive).** The control's results were unexpectedly strongly negative for HI and BN. A data-only audit was added to document why (`FINAL_RESULTS.md` §4). **The control was not changed, replaced or re-run**, as the directive requires; the audit is labelled post hoc in its own output.
+4. **Control audit written after the results (descriptive).** The control's results were unexpectedly strongly negative for HI and BN. A data-only audit was added to document why (`docs/RESULTS.md` §4). **The control was not changed, replaced or re-run**, as the directive requires; the audit is labelled post hoc in its own output.
 5. **Independent verification script** added after the queue (no effect on results).
 6. **Experiment E** — Phase 4-repaired gradient extraction not re-run (§2, predeclared rule).
 7. **Watcher false alarms (operational only).** The first watcher's 3-hour stall limit fired during the 5.4-hour B seed-7 training run; a second watcher fired immediately because macOS `find` rejected its date syntax. Neither affected any job; the queue itself never stopped.
@@ -95,7 +95,7 @@ Directory `results/phase7/shuffled_control/p7C_shufmulti_s{seed}/`; data `data/p
 | Gate | Requirement | Status |
 |---|---|---|
 | 1 | All Experiment A–C runs trained, verified (checkpoint, logs, budget, metadata) and evaluated on full FLORES devtest | Met: 22 new training runs + 3 validated Phase 5 runs; 26 evaluations |
-| 2 | Representations and CKA for base, A, B, C | Met: 22 new extractions; CKA over 34 adapter runs, see `FINAL_RESULTS.md` §6 |
+| 2 | Representations and CKA for base, A, B, C | Met: 22 new extractions; CKA over 34 adapter runs, see `docs/RESULTS.md` §6 |
 | 3 | Statistics as predeclared, with robustness | Met: `results/phase7/statistics/final/`, independently verified |
-| 4 | Reproducibility: tests, metadata, commits containing the code, reproduction guide | Met: see `REPRODUCIBILITY_GUIDE.md`; final commit list in the final execution report |
-| 5 | Dossier documents with honest hypothesis assessment, no manuscript | Met: documents 1–6 of this dossier |
+| 4 | Reproducibility: tests, metadata, commits containing the code, reproduction guide | Met: see `docs/REPRODUCIBILITY.md`; final commit list in the final execution report |
+| 5 | Dossier documents with hypothesis assessment, no manuscript | Met: `docs/` and `reports/final_research_dossier/` |

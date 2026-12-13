@@ -1,6 +1,6 @@
-# BhashaProbe: Project Status and Methodology
+# Experimental Methodology
 
-*Final research dossier, document 1 of 6. This is a research record, not a manuscript. Every number in this dossier comes from a file named next to it.*
+Research question, hypotheses, phase history, fixed configuration and the design of the final programme. Every number comes from a file named next to it.
 
 ## 1. Research question (unchanged)
 
@@ -8,7 +8,7 @@
 
 The evidence up to Phase 6 reframed the question in one way: every training condition improves every language, so most of the measured "transfer" could be shared adaptation (format, domain, optimisation) rather than language-specific transfer. The final programme was designed to separate the two. The question itself was not changed.
 
-**Hypotheses** (from `reports/phase7/PHASE7_DESIGN.md`; assessed in `FINAL_RESEARCH_DOSSIER.md`):
+**Hypotheses** (from `reports/phase7/PHASE7_DESIGN.md`; assessed in `reports/final_research_dossier/FINAL_RESEARCH_DOSSIER.md`):
 
 | ID | Hypothesis |
 |---|---|
@@ -23,13 +23,13 @@ The evidence up to Phase 6 reframed the question in one way: every training cond
 
 | Phase | Content | Status | Main record |
 |---|---|---|---|
-| 1–2 | Data download and preparation: Samanantar (training pool), FLORES-200 (evaluation and analysis), IndicGenBench; leakage checks | Complete, with gaps documented in the codebase audit | `audit_readonly/BHASHAPROBE_CODEBASE_AUDIT.md` §5; `reports/data_quality/` |
+| 1–2 | Data download and preparation: Samanantar (training pool), FLORES-200 (evaluation and analysis), IndicGenBench; leakage checks | Complete, with gaps documented in the codebase audit | `reports/audits/BHASHAPROBE_CODEBASE_AUDIT.md` §5; `reports/data_quality/` |
 | 3 | Zero-shot baselines | Partially valid. XorQA and part of XQuAD have evaluation bugs. **Out of scope** for the final programme and not used by any conclusion. | `reports/phase3/`; audit §6 |
 | 4 | Original gradient extraction and CKA | Gradient measurement **invalid** (taken at LoRA initialisation, where `lora_A` gradients are exactly zero). CKA computation correct. | audit §7–9 |
 | 4r | Repaired gradient extractor and base-model CKA (37 hidden states, FLORES-dev, 997 aligned sentences) | Complete; reproduced exactly in Phase 7 | `results/phase4_repaired/`; `reports/phase7/cka_analysis.md` |
 | 5 | LoRA fine-tuning EN-only, HI-only, BN-only, multilingual × seeds 42/123/2026, 200k predicted tokens each; FLORES-devtest transfer matrix | Complete; the EN seed-42 evaluation was corrected (it had scored a pilot adapter) | `reports/phase5/transfer_matrix.{csv,json}`, `transfer_analysis.md` |
 | 6 | 6A gradient conflict at the trained multilingual adapter; 6B/6C PCGrad vs identical control, 3 seeds | Complete | `reports/phase6/PHASE6_RESULTS.md`, `PHASE6_LIMITATIONS.md` |
-| 7 (prep) | Adapter representations and CKA for the 12 Phase 5 adapters; outlier-dimension sensitivity; comparison-B pilot | Complete | `reports/phase7/cka_analysis.md`; `reports/project_completion/FINAL_COMPLETION_REPORT.md` |
+| 7 (prep) | Adapter representations and CKA for the 12 Phase 5 adapters; outlier-dimension sensitivity; comparison-B pilot | Complete | `reports/phase7/cka_analysis.md`; `reports/phase7_preparation/FINAL_COMPLETION_REPORT.md` |
 | 7 (final programme) | Experiments A–E under the master directive | See `EXPERIMENT_COMPLETION_REPORT.md` | `reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md` (predeclared) |
 
 ## 3. Fixed technical configuration (all phases from 5 onward)

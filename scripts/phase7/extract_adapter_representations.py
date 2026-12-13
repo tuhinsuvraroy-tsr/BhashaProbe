@@ -15,7 +15,7 @@ import shutil
 import sys
 import time
 
-from p7_common import PHASE7_RESULTS, ROOT, load_yaml, relative, resolve_adapter
+from p7_common import ROOT, load_yaml, relative, resolve_adapter
 
 
 def main(argv=None):

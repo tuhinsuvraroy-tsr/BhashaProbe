@@ -65,7 +65,7 @@ Of the 105 high pairs, 39 contain obvious template words (police, village, injur
 
 ## Phase 3 issues (documented, not repaired)
 
-These come from `audit_readonly/BHASHAPROBE_CODEBASE_AUDIT.md` and affect only the Phase 3 zero-shot baselines, which the current research question does not use:
+These come from `reports/audits/BHASHAPROBE_CODEBASE_AUDIT.md` and affect only the Phase 3 zero-shot baselines, which the current research question does not use:
 
 - **XorQA-IN:** predictions are scored against the **English** gold answers (`answers`) while the prompt asks for a Hindi or Bengali answer. The `translated_answers` field is ignored, so EM = 0.0 in both languages and the XorQA numbers are invalid.
 - **XQuAD-IN:** 5 of 20 prompts per language exceed 2,048 tokens and are right-truncated. That deletes the question and the assistant header, so those examples produce garbage.

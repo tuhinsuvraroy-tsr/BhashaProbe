@@ -1,0 +1,25 @@
+# Packages imported by the code, pinned to the versions used for Phases 5-7.
+# The complete environment (all transitive packages) is requirements-lock.txt;
+# install from the lock file to reproduce results exactly.
+# Python 3.14.6.
+
+torch==2.15.0
+transformers==5.23.0
+tokenizers==0.23.3
+peft==0.22.0
+accelerate==1.16.0          # required by peft
+safetensors==0.8.0
+huggingface_hub==2.4.0
+datasets==5.1.0             # data download (scripts/data)
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+requests==2.34.2            # IndicGenBench download
+sacrebleu==2.6.0            # Phase 3 translation baseline
+tqdm==4.70.1
+
+# Development
+pytest==9.2.0

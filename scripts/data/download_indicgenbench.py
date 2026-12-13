@@ -1,4 +1,8 @@
-
+"""Download the IndicGenBench CrossSum, XQuAD and XorQA files (HI, BN; dev and
+test) from the google-research-datasets GitHub repository to
+data/raw/indicgenbench/.  Used only by the Phase 3 baselines.
+"""
+import argparse
 from pathlib import Path
 import requests
 
@@ -58,6 +62,12 @@ def download_file(task, filename):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--overwrite", action="store_true", help="replace existing output files")
+    args = ap.parse_args()
+    out = ROOT / "data/raw/indicgenbench"
+    if out.exists() and any(out.rglob("*.json*")) and not args.overwrite:
+        raise SystemExit(f"{out} already contains data; pass --overwrite to replace it")
 
     for task, config in TASKS.items():
 

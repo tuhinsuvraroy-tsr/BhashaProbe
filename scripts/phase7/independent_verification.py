@@ -10,8 +10,9 @@ its evaluation and its representation extraction.
 
 Output: results/phase7/integrity/independent_verification.json
 """
-import json, math, statistics as S, hashlib, sys
+import argparse, json, math, statistics as S, hashlib
 from scipy import stats
+argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
 R="results/phase7/evaluation/"
 L=("en","hi","bn"); SEEDS=(42,123,2026,7,3407)
 def load(p):

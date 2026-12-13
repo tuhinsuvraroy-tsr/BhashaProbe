@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Plan, check and (only with --execute) launch Phase 7 training runs.
 
+Status: Phase 7 pilot (2026-12-07). Superseded by train_phase7.py and
+run_final_programme.py; kept because it produced the comparison-B pilot in
+results/phase7/training/.
+
 Every run uses the unmodified Phase 5 trainer (scripts/phase5/train_lora.py) so
 the optimisation recipe is identical to Phase 5.  Control datasets are passed
 through the trainer's --data-dir in the slot of the language they were built
@@ -18,7 +22,6 @@ import json
 import subprocess
 import sys
 import time
-from pathlib import Path
 
 from p7_common import ROOT, load_yaml, relative, sha256_file
 

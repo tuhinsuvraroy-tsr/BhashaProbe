@@ -14,7 +14,6 @@ import p7_stats as st
 import build_control_data as bcd
 import compute_phase7_cka as p7cka
 import run_phase7_training as rpt
-import transfer_decomposition as td
 
 
 def rows(nll, nbytes, texts):
@@ -264,42 +263,6 @@ class TestOutlierDimensions(unittest.TestCase):
             od.main(["--rep-dir", str(base), "--out", str(Path(t) / "o.json")])
             with self.assertRaises(FileExistsError):
                 od.main(["--rep-dir", str(base), "--out", str(Path(t) / "o.json")])
-
-
-class TestTransferDecomposition(unittest.TestCase):
-    def test_total_and_specific_transfer(self):
-        texts = {l: [r["text"] for r in st.read_jsonl(ROOT / f"data/processed/phase5/eval/flores_devtest/{l}.jsonl")]
-                 for l in pc.LANGS}
-        if not all(texts.values()):
-            self.skipTest("FLORES evaluation data not available locally")
-        with tempfile.TemporaryDirectory() as d:
-            d = Path(d)
-
-            def write(label, factor):
-                (d / "ev").mkdir(exist_ok=True)
-                for l in pc.LANGS:
-                    with open(d / "ev" / f"{label}_{l}_per_example.jsonl", "w") as f:
-                        for t in texts[l]:
-                            nb = len(t.encode())
-                            f.write(json.dumps({"text": t, "nll_nats": nb * factor, "utf8_bytes": nb}) + "\n")
-            write("base", 1.0)
-            for s, (fa, fc) in {1: (0.70, 0.80), 2: (0.72, 0.81), 3: (0.69, 0.79)}.items():
-                write(f"hi_s{s}", fa)
-                write(f"ctl_s{s}", fc)
-            rel = str((d / "ev").relative_to(ROOT)) if str(d).startswith(str(ROOT)) else str(d / "ev")
-            reg = {"base": {"dir": rel, "label": "base"},
-                   "conditions": {"hi": {s: {"dir": rel, "label": f"hi_s{s}"} for s in (1, 2, 3)},
-                                  "ctl": {s: {"dir": rel, "label": f"ctl_s{s}"} for s in (1, 2, 3)}},
-                   "controls": {"ctl": ["hi"]}}
-            import yaml
-            (d / "reg.yaml").write_text(yaml.safe_dump(reg))
-            td.main(["--registry", str(d / "reg.yaml"), "--out", str(d / "out")])
-            summ = json.loads((d / "out/summary.json").read_text())
-            hi_en = next(r for r in summ["total"] if r["condition"] == "hi" and r["eval_language"] == "en")
-            self.assertAlmostEqual(hi_en["mean"], np.mean([0.30, 0.28, 0.31]) / math.log(2), places=9)
-            spec = next(r for r in summ["specific"] if r["eval_language"] == "en")
-            self.assertAlmostEqual(spec["mean"], np.mean([0.10, 0.09, 0.10]) / math.log(2), places=9)
-            self.assertTrue((d / "out/transfer_total_heatmap.png").is_file())
 
 
 class TestTrainingPlan(unittest.TestCase):

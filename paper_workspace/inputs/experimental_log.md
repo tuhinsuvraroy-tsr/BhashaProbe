@@ -1,5 +1,7 @@
 # Experimental Log
 
+> **Status (2026-12-13): out of date.** Written on 2026-12-07, before the final programme (Phase 7, Experiments A–E). Several statements here are superseded, most importantly the matched-exposure comparison: with the learning-rate schedule matched, multilingual training is slightly *worse* than monolingual training. Use `docs/RESULTS.md`, `docs/LIMITATIONS.md` and `reports/final_research_dossier/FINAL_RESEARCH_DOSSIER.md` as the current record.
+
 ## 1. Experimental Setup
 * **Model:** Qwen3-4B, Hugging Face revision 1cfa9a7208912126459214e8b04321603b3df60c, fp16 on Apple MPS (M4, 16 GB); LoRA adapters kept in fp32.
 * **Fine-tuning:** LoRA rank 8, alpha 16, dropout 0.05, on q_proj and v_proj of all 36 layers (2,949,120 trainable values); AdamW, learning rate 2e-4, weight decay 0.01, gradient clipping 1.0; linear warm-up then linear decay; 2,048 predicted tokens per optimiser update; causal language modelling on "[EOS] + sentence" with every sentence token scored and no terminal EOS; maximum length 512.

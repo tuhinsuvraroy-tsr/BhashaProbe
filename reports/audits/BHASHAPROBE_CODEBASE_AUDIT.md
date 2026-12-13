@@ -42,8 +42,8 @@ Sizes are from `du -sh`. Counts exclude `venv/`. There are 141 non-venv files in
 BhashaProbe/
 ├── .gitignore                    # ignores data/raw, data/processed, models/base, models/adapters, __pycache__, .venv/ (NOT venv/), *.log
 ├── configs/phase3.yaml           # 4 KB; NOT read by any code (Verified: no yaml import anywhere)
-├── requirements-phase3-lock.txt  # pip freeze (no peft)
-├── requirements-phase4-lock.txt  # pip freeze (adds peft==0.22.0; drops torchaudio/torchvision)
+├── reports/phase3/environment-lock.txt  # pip freeze (no peft)
+├── reports/phase4/environment-lock.txt  # pip freeze (adds peft==0.22.0; drops torchaudio/torchvision)
 ├── data/ (39 MB)
 │   ├── manifests/datasets.yaml, checksums.sha256   # checksums cover raw files only
 │   ├── raw/samanantar/{en-hi,en-bn}/sample.jsonl     # 10,000 rows each
@@ -92,7 +92,7 @@ BhashaProbe/
 | Python | 3.14.6 (Homebrew) | `venv/pyvenv.cfg`; `results/phase3/logs/run_metadata.json` | Verified |
 | PyTorch | 2.15.0 | both lock files; `run_metadata.json`; `representations/metadata.json` | Verified |
 | Transformers | 5.23.0 | lock files; metadata | Verified |
-| PEFT | 0.22.0 | `requirements-phase4-lock.txt:49`; `venv/.../peft-0.22.0.dist-info` | Verified |
+| PEFT | 0.22.0 | `reports/phase4/environment-lock.txt:49`; `venv/.../peft-0.22.0.dist-info` | Verified |
 | accelerate / datasets / sacrebleu / rouge_score / numpy | 1.16.0 / 5.1.0 / 2.6.0 / 0.1.2 / 2.5.5 | lock files | Verified |
 | mlx / mlx-metal | 0.32.4 (installed, never imported) | lock files; grep | Verified |
 | Not installed | pytest, COMET/unbabel-comet, evaluate, bitsandbytes, wandb/tensorboard/mlflow | `venv/lib/python3.14/site-packages` listing | Verified |
@@ -677,12 +677,12 @@ All runs were zero-shot. The model was FP16 on MPS, decoding was greedy, the cha
 
 - **Git status at start:** `fatal: not a git repository (or any of the parent directories): .git`. The project isn't under version control.
 - **Git status at end:** see the final line of this section. It's re-checked after writing this report.
-- **Substitute integrity check:** because git wasn't available, I fingerprinted every non-`venv/` file by path, size and mtime (SHA-256 of the sorted `stat` listing) before the audit. The start fingerprint was `e8b61c70b2237bf7d3d03788c5a519ebbca7d523e47a418685282d36ab4195cb` over 141 files. The same fingerprint, excluding the new `audit_readonly/` directory, is recomputed at the end.
+- **Substitute integrity check:** because git wasn't available, I fingerprinted every non-`venv/` file by path, size and mtime (SHA-256 of the sorted `stat` listing) before the audit. The start fingerprint was `e8b61c70b2237bf7d3d03788c5a519ebbca7d523e47a418685282d36ab4195cb` over 141 files. The same fingerprint, excluding the new `reports/audits/` directory, is recomputed at the end.
 - **Actions taken during the audit:**
   - Read-only shell commands: `ls`, `cat`, `head`, `wc`, `stat`, `du`, `diff`, `shasum` (including `shasum -c` on the manifest), `strings` on one `.pyc`, and `grep`.
   - In-memory Python reads of artifacts with `python -B`, run from outside the project with no imports from the project. No bytecode or temporary files were written.
   - No project script was executed, nothing was installed or downloaded, and no environment variables were changed persistently.
-- **Only file created:** `audit_readonly/BHASHAPROBE_CODEBASE_AUDIT.md`.
+- **Only file created:** `reports/audits/BHASHAPROBE_CODEBASE_AUDIT.md`.
 
 ### Phase completion table
 
@@ -697,6 +697,6 @@ All runs were zero-shot. The model was FP16 on MPS, decoding was greedy, the cha
 
 **End-of-audit integrity result:**
 - `git status` gives the same result as at the start: `fatal: not a git repository`. Unchanged.
-- The path, size and mtime fingerprint of all non-`venv/` files (excluding `audit_readonly/`) is `e8b61c70b2237bf7d3d03788c5a519ebbca7d523e47a418685282d36ab4195cb` over 141 files. That's **identical to the start**.
+- The path, size and mtime fingerprint of all non-`venv/` files (excluding `reports/audits/`) is `e8b61c70b2237bf7d3d03788c5a519ebbca7d523e47a418685282d36ab4195cb` over 141 files. That's **identical to the start**.
 - No existing file is newer than this report.
-- **No existing project file was created, modified, or deleted.** The only addition is `audit_readonly/BHASHAPROBE_CODEBASE_AUDIT.md`.
+- **No existing project file was created, modified, or deleted.** The only addition is `reports/audits/BHASHAPROBE_CODEBASE_AUDIT.md`.

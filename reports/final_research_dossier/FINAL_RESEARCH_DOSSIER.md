@@ -1,15 +1,15 @@
 # BhashaProbe: Final Research Dossier
 
-*Document 6 of 6: the entry point to the dossier. It is a research record for a later writing session, **not** a manuscript: it has no abstract, introduction, related work or discussion section, and makes no novelty claim (no literature review has been done).*
+Summary and hypothesis assessment of the final programme. A research record for a later writing session, **not** a manuscript; no novelty is claimed (no literature review has been done).
 
 | Document | Content |
 |---|---|
-| `PROJECT_STATUS_AND_METHODOLOGY.md` | Question, hypotheses, phase history, fixed configuration, final-programme design |
-| `EXPERIMENT_COMPLETION_REPORT.md` | What ran, verification, deviations, completion gates |
-| `FINAL_RESULTS.md` | All results of Experiments A–E with sources |
-| `SCIENTIFIC_VALIDITY_AND_LIMITATIONS.md` | What the evidence can and cannot support; the control's failure mode |
-| `REPRODUCIBILITY_GUIDE.md` | Environment, commands, expected outputs, integrity checks |
-| `FINAL_RESEARCH_DOSSIER.md` | This summary and the hypothesis assessment |
+| `docs/EXPERIMENTAL_METHODOLOGY.md` | Question, hypotheses, phase history, fixed configuration, final-programme design |
+| `reports/final_research_dossier/EXPERIMENT_COMPLETION_REPORT.md` | What ran, verification, deviations, completion gates |
+| `docs/RESULTS.md` | Results with sources |
+| `docs/LIMITATIONS.md` | What the evidence can and cannot support; the control's failure mode |
+| `docs/REPRODUCIBILITY.md` | Environment, commands, expected outputs, integrity checks |
+| this file | Summary and hypothesis assessment |
 
 ## 1. Research question (unchanged)
 
@@ -47,9 +47,9 @@ Categories: **Supported**, **Partially supported**, **Not supported** (tested, n
 
 | ID | Hypothesis | Assessment | Evidence | Main caveat |
 |---|---|---|---|---|
-| H1 | Shared adaptation (format, domain, optimisation) explains a substantial part of the cross-language improvement | **Not testable** with the executed control. Where testable (EN target), **not supported**. | Control gain on EN ≈ 0 (−0.009), so no shared EN gain without word order (`FINAL_RESULTS.md` §4). For HI and BN the control corrupts characters (§4; `SCIENTIFIC_VALIDITY_AND_LIMITATIONS.md` §2). | The EN result is under a control that also trained on corrupted Indic text. A character-preserving or unrelated-language control is needed. |
+| H1 | Shared adaptation (format, domain, optimisation) explains a substantial part of the cross-language improvement | **Not testable** with the executed control. Where testable (EN target), **not supported**. | Control gain on EN ≈ 0 (−0.009), so no shared EN gain without word order (`docs/RESULTS.md` §4). For HI and BN the control corrupts characters (§4; `docs/LIMITATIONS.md` §2). | The EN result is under a control that also trained on corrupted Indic text. A character-preserving or unrelated-language control is needed. |
 | H2 | Language-specific transfer remains after adjusting for the control | **Partially supported**: EN target only | HI→EN and BN→EN minus the control = +0.156 BPB (5 / 5 seeds, p_holm < 1e-5). Because the control's EN gain is ≈ 0, this equals the total transfer into English. | Not interpretable for HI or BN targets. "Language-specific" here means "not explained by format and bag-of-tokens training with this control", not a causal decomposition. |
-| H3 | Representation similarity is associated with language-specific transfer | **Not supported** | 20 predeclared variants; every exact permutation p ≥ 0.34; base-CKA correlations all slightly negative (`FINAL_RESULTS.md` §7) | 6 directed pairs, 3 distinct base-CKA values: low power. Run with total transfer as the outcome, because the control-adjusted transfer is uninterpretable. |
+| H3 | Representation similarity is associated with language-specific transfer | **Not supported** | 20 predeclared variants; every exact permutation p ≥ 0.34; base-CKA correlations all slightly negative (`docs/RESULTS.md` §7) | 6 directed pairs, 3 distinct base-CKA values: low power. Run with total transfer as the outcome, because the control-adjusted transfer is uninterpretable. |
 | H4 | That association depends on the layer band | **Not supported** | No band shows an association (early, middle, late, final state, all states) | Same as H3. The *geometry change itself* does depend on the band (early −, middle +, late ±), but not its relation to transfer. |
 | H5 | Gradient-conflict dynamics relate to representation change | **Not testable** | Gradients exist at one checkpoint only (Phase 6A); no dynamics were measured | Would need gradient measurements during training (outside the scope lock) |
 | P6 | Removing conflicting gradient components (PCGrad) improves multilingual fine-tuning | **Not supported as a meaningful effect** | 9 / 9 seed-language cells improve by 0.0003–0.0005 BPB (≈0.05%); mechanism not established (Phase 6) | Consistent direction but negligible size |

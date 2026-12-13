@@ -1,5 +1,7 @@
 # Phase 7 Experimental Design
 
+> **Status:** design of 2026-12-07, before the final programme. The executed design is `reports/phase7/FINAL_PROGRAMME_ANALYSIS_PLAN.md`; the scripts this document plans around (`run_phase7_training.py`, `compare_schedule_matched.py`, `build_control_data.py`) produced only the pilot and the unused word-shuffled data, and `transfer_decomposition.py` was removed unused.
+
 **Status:** designed and implemented as infrastructure. One lightweight pilot has been run: comparison B, EN-only, seed 42 (§4a). No other Phase 7 training has been run. Machine-readable version: [`configs/phase7/experiment_design.yaml`](../../configs/phase7/experiment_design.yaml).
 
 **Objective.** Separate shared adaptation (format, domain, optimisation) from language-specific cross-lingual transfer in small-budget LoRA fine-tuning of Qwen3-4B on EN/HI/BN, and test whether representation geometry is associated with the language-specific part.

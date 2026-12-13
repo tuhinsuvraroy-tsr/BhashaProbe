@@ -1,5 +1,7 @@
 # BhashaProbe — Research Brief (not a manuscript)
 
+> **Status (2026-12-13): out of date.** Written on 2026-12-07, before the final programme (Phase 7, Experiments A–E). Several statements here are superseded, most importantly the matched-exposure comparison: with the learning-rate schedule matched, multilingual training is slightly *worse* than monolingual training. Use `docs/RESULTS.md`, `docs/LIMITATIONS.md` and `reports/final_research_dossier/FINAL_RESEARCH_DOSSIER.md` as the current record.
+
 *Status: evidence summary and plan for a future writing session. Hypotheses are labelled UNTESTED. No novelty is claimed: no literature review has been done and `refs.bib` is empty.*
 
 ## Problem Statement

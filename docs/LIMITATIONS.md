@@ -1,6 +1,6 @@
-# BhashaProbe: Scientific Validity and Limitations
+# Limitations
 
-*Final research dossier, document 4 of 6. What the final-programme evidence can and cannot support. Numbers are from `FINAL_RESULTS.md` and the files it cites.*
+What the evidence can and cannot support. Numbers are from `docs/RESULTS.md` and the files it cites.
 
 ## 1. What is solid
 

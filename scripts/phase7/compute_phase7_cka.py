@@ -46,8 +46,7 @@ from pathlib import Path
 
 import numpy as np
 
-from p7_common import (BASE_REPRESENTATIONS, LANGS, PAIRS, PHASE7_RESULTS, ROOT, relative,
-                       sha256_file)
+from p7_common import BASE_REPRESENTATIONS, LANGS, PAIRS, PHASE7_RESULTS, relative, sha256_file
 import cka_lib as ck
 from p4r_common import (abandon_output_dir, environment_info, finalize_output_dir, git_info,
                         new_output_dir, utc_now, write_json)
